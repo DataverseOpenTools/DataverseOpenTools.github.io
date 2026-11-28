@@ -15,6 +15,7 @@ const CORE_MANIFEST_PATH = path.resolve(SITE_ROOT, '..', 'dvot', 'tools', 'manif
 
 const SITE_ORIGIN = 'https://dataverseopentools.github.io';
 const GITHUB_DVOT_BLOB = 'https://github.com/DataverseOpenTools/dvot/blob/main';
+const FAVICON_TAG = `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2316213e'/%3E%3Cstop offset='100%25' stop-color='%230078d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M36 8L14 36h15l-3 20 24-28H35z' fill='%2360b4ff' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />`;
 
 function esc(s) {
   return String(s ?? '')
@@ -365,6 +366,7 @@ function buildToolPage(tool, guide, index, orderedTools, byId) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(tool.name)} — Dataverse User Guide | DV Open Tools</title>
+  ${FAVICON_TAG}
   <meta name="description" content="${esc(tool.description)}" />
   <link rel="canonical" href="${canonicalUrl}" />
   <meta property="og:type" content="article" />
@@ -507,6 +509,7 @@ function buildGuidesIndex(orderedTools, guides) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tool User Guides (All ${orderedTools.length} Dataverse Tools) | DV Open Tools</title>
+  ${FAVICON_TAG}
   <meta name="description" content="Complete user guides, required Dataverse privileges, step-by-step instructions, and Security Gateway notes for all ${orderedTools.length} DV Open Tools." />
   <link rel="canonical" href="${SITE_ORIGIN}/guides/" />
   <style>
