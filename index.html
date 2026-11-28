@@ -21,7 +21,7 @@
   <meta name="twitter:title" content="DV Open Tools — Zero-Dependency, Zero-Trust Dataverse Workbench" />
   <meta name="twitter:description" content="Zero-dependency, zero-trust HTML workbench for Microsoft Dataverse: FetchXML, SQL Query, Schema Browser, Plugin Traces, Flow Diagnostics, Security &amp; Solutions." />
   <meta name="twitter:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"DV Open Tools","url":"https://dataverseopentools.github.io/","potentialAction":{"@type":"SearchAction","target":"https://dataverseopentools.github.io/guides/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"SoftwareApplication","name":"DV Open Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser, macOS, Windows, Linux)","description":"39 zero-dependency, zero-trust single-file HTML developer tools for Microsoft Dataverse and Power Platform inside one unified tabbed workbench.","url":"https://dataverseopentools.github.io/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is DV Open Tools different from desktop tools like XrmToolBox?","acceptedAnswer":{"@type":"Answer","text":"DV Open Tools runs directly in any modern browser across macOS, Linux, and Windows with zero installation or NuGet dependencies. You can upload tools into Dynamics 365 as Web Resources or run from GitHub Pages paired with a local proxy."}},{"@type":"Question","name":"Are Dataverse credentials or OAuth tokens stored in the browser?","acceptedAnswer":{"@type":"Answer","text":"No. Inside Power Platform, the workbench uses your active Dynamics 365 browser session. Outside Power Platform, OAuth tokens from pac auth token or az cli stay strictly in your local dev-server process memory and never touch browser storage."}},{"@type":"Question","name":"How do Zero Trust and Safe Mode protect production Dataverse environments?","acceptedAnswer":{"@type":"Answer","text":"The Host Security Gateway intercepts every fetch() call from tool iframes before it leaves the browser. Under Zero Trust (STRICT) mode, every single API request—including GET reads—requires explicit approval with endpoint and payload inspection. Under Safe Mode (default), reads run immediately while POST, PATCH, PUT, and DELETE calls pause for confirmation."}},{"@type":"Question","name":"How do I deploy DV Open Tools within Dataverse Web Resource size limits?","acceptedAnswer":{"@type":"Answer","text":"Upload the standalone dvot_host.html file and use the Bundle Builder on this page to pack only the tools you need into a single dvot_bundle_*.html file under the 5 MB default Web Resource limit."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"DV Open Tools","url":"https://dataverseopentools.github.io/","potentialAction":{"@type":"SearchAction","target":"https://dataverseopentools.github.io/guides/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"SoftwareApplication","name":"DV Open Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser, macOS, Windows, Linux)","description":"39 zero-dependency, zero-trust single-file HTML developer tools for Microsoft Dataverse and Power Platform inside one unified tabbed workbench.","url":"https://dataverseopentools.github.io/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is DV Open Tools different from desktop tools like XrmToolBox?","acceptedAnswer":{"@type":"Answer","text":"DV Open Tools runs directly in any modern browser across macOS, Linux, and Windows with zero installation or NuGet dependencies. You can upload tools into Dynamics 365 as Web Resources or run from GitHub Pages paired with a local proxy."}},{"@type":"Question","name":"Are Dataverse credentials or OAuth tokens stored in the browser?","acceptedAnswer":{"@type":"Answer","text":"No. Inside Power Platform, the workbench uses your active Dynamics 365 browser session. Outside Power Platform, OAuth tokens from pac auth token or az cli stay strictly in your local dev-server process memory and never touch browser storage."}},{"@type":"Question","name":"How do Zero Trust and Safe Mode protect production Dataverse environments?","acceptedAnswer":{"@type":"Answer","text":"DV Open Tools enforces two layers: the browser Host Security Gateway intercepts every iframe fetch() call (requiring approval on every read and write in Zero Trust or writes in Safe Mode), while dev-server supports readOnly, minSecurityPolicy floor locking, and strict allowedOrigins enforcement at the local proxy."}},{"@type":"Question","name":"How do I deploy DV Open Tools within Dataverse Web Resource size limits?","acceptedAnswer":{"@type":"Answer","text":"Upload the standalone dvot_host.html file and use the Bundle Builder on this page to pack only the tools you need into a single dvot_bundle_*.html file under the 5 MB default Web Resource limit."}}]}]}</script>
   <style>
     :root {
       --bg: #f5f7fb;
@@ -465,7 +465,7 @@
           <div class="card">
             <div class="card-icon">🛡️</div>
             <h3>3. Zero-Trust Security &amp; Local Auth</h3>
-            <p>OAuth tokens (<code>pac auth token</code> or <code>az</code>) stay strictly inside local <code>dev-server/</code> memory. Every iframe <code>fetch()</code> passes through the Host Security Gateway—supporting <strong>Zero Trust</strong> (approve every call), <strong>Safe Mode</strong>, and full audit logs.</p>
+            <p>OAuth tokens stay strictly in local <code>dev-server/</code> memory with a strict Origin allowlist and optional <strong>Read-Only</strong> / policy floor (<code>minSecurityPolicy</code>) per profile, layered under the browser Host Security Gateway (<strong>Zero Trust</strong> / <strong>Safe Mode</strong>).</p>
           </div>
         </div>
 
@@ -494,7 +494,7 @@
                 <button type="button" id="btn-dl-ds-all" class="btn btn-sm btn-primary">📦 All Dev Servers (.zip · 114.4 KB)</button>
               </div>
             </div>
-            <div id="ds-dl-status" class="bundle-status">Supports JSON environment profiles: save template as <code>dev-server.config.json</code> (next to the server or repo root) and run with <code>--env dev</code> or no args for <code>defaultEnvironment</code>.</div>
+            <div id="ds-dl-status" class="bundle-status">Supports JSON profiles (<code>dev-server.config.json</code>) with per-environment <code>readOnly</code>, <code>minSecurityPolicy</code> (<code>SAFE</code>/<code>STRICT</code>), and <code>allowedOrigins</code> trust enforcement—run <code>--env prod</code> or no args for <code>defaultEnvironment</code>.</div>
           </div>
         </div>
       </div>
@@ -508,7 +508,7 @@
             <p>Download any single tool HTML, select tools to pack into a single bundle Web Resource, or download all 39 tools together alongside independent <code>dvot_host.html</code>.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a id="download-host-btn" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html" class="btn">⬇️ Download Host (<span id="host-size-lbl">159.8 KB</span>)</a>
+            <a id="download-host-btn" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html" class="btn">⬇️ Download Host (<span id="host-size-lbl">163.0 KB</span>)</a>
             <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn btn-primary">Launch Host Workbench →</a>
           </div>
         </div>
@@ -1593,7 +1593,7 @@
           </article>
           <article class="faq-item">
             <h3>How do Zero Trust and Safe Mode protect production Dataverse environments?</h3>
-            <p>The Host Security Gateway intercepts every <code>fetch()</code> call from tool iframes before it leaves the browser. Under <strong>Zero Trust (STRICT)</strong>, every single API request—including <code>GET</code> reads—pauses for explicit approval with endpoint and payload inspection. Under <strong>Safe Mode</strong> (default), reads run immediately while <code>POST</code>, <code>PATCH</code>, <code>PUT</code>, and <code>DELETE</code> calls pause for confirmation.</p>
+            <p>DV Open Tools enforces two layers: in the browser, the Host Security Gateway intercepts every iframe <code>fetch()</code> call (requiring approval on every read &amp; write in <strong>Zero Trust</strong>, or writes in <strong>Safe Mode</strong>). In <code>dev-server</code>, <code>readOnly: true</code>, <code>minSecurityPolicy</code>, and <code>allowedOrigins</code> block writes and untrusted browser origins at the local proxy.</p>
           </article>
           <article class="faq-item">
             <h3>How do I deploy within Dataverse's 5 MB Web Resource limit?</h3>
@@ -1619,7 +1619,7 @@
   </footer>
 
   <script>
-    let HOST_SIZE_BYTES = 163631;
+    let HOST_SIZE_BYTES = 166956;
     const DATAVERSE_DEFAULT_WR_LIMIT = 5 * 1024 * 1024;
     const CORE_BASE = (() => {
       const qp = new URLSearchParams(location.search).get('core');
