@@ -1,6 +1,6 @@
 # Dataverse Open Tools
 
-> 39 free, zero-dependency, zero-trust single-file HTML developer tools for Microsoft Dataverse & Power Platform.
+> 39 free, zero-trust single-file HTML developer tools for Microsoft Dataverse & Power Platform.
 
 - Public Site & Bundle Builder: https://dataverseopentools.github.io/
 - All Tool Guides: https://dataverseopentools.github.io/guides/

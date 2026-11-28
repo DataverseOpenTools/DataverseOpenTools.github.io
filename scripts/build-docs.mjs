@@ -393,7 +393,7 @@ function renderFooter(prefixToRoot) {
   return `
   <footer>
     <div class="container footer-inner">
-      <div>⚡ <strong>Dataverse Open Tools</strong> · Zero-dependency open workbench for Dataverse</div>
+      <div>⚡ <strong>Dataverse Open Tools</strong> · Zero-trust open workbench for Dataverse</div>
       <div class="footer-links">
         <a href="${prefixToRoot}guides/">All Tool Guides</a>
         <a href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html">Host Workbench</a>
@@ -420,7 +420,7 @@ function buildToolPage(tool, guide, index, orderedTools, byId) {
   const canonicalUrl = `${SITE_ORIGIN}/tools/${tool.id}/`;
   const launchRel = `dvot_host.html?tool=${encodeURIComponent(tool.id)}`;
   const seoTitle = `${tool.name} — Free Dataverse ${tool.category} Tool & Guide | Dataverse Open Tools`;
-  const seoDesc = `${tool.description} Free, zero-dependency Dataverse browser & Web Resource tool.`;
+  const seoDesc = `${tool.description} Free, zero-trust Dataverse browser & Web Resource tool.`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -667,7 +667,7 @@ ${renderSeoMeta({ title: seoTitle, description: info.summary, canonical: canonic
         <div>
           <div class="meta-row">
             <span class="badge badge-brand">${esc(category)} · ${toolsInCat.length} Tools</span>
-            <span class="badge badge-safe">Free &amp; Zero-Dependency</span>
+            <span class="badge badge-safe">Free &amp; Zero-Trust</span>
           </div>
           <h1>${esc(info.headline)}</h1>
           <p class="lead">${esc(info.summary)}</p>
@@ -790,7 +790,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
 
     <section class="guide-hero">
       <h1>Dataverse Open Tools — User Guides</h1>
-      <p class="lead">Step-by-step documentation, required Dataverse security privileges, Zero-Trust &amp; Safe Mode Security Gateway notes, and troubleshooting tips for all ${orderedTools.length} zero-dependency tools.</p>
+      <p class="lead">Step-by-step documentation, required Dataverse security privileges, Zero-Trust &amp; Safe Mode Security Gateway notes, and troubleshooting tips for all ${orderedTools.length} single-file tools.</p>
     </section>
 
     <div class="jump-bar" aria-label="Category hub pages">
@@ -864,7 +864,7 @@ function buildLlmsTxt(orderedTools, categories) {
   const lines = [
     '# Dataverse Open Tools',
     '',
-    `> ${orderedTools.length} free, zero-dependency, zero-trust single-file HTML developer tools for Microsoft Dataverse & Power Platform.`,
+    `> ${orderedTools.length} free, zero-trust single-file HTML developer tools for Microsoft Dataverse & Power Platform.`,
     '',
     `- Public Site & Bundle Builder: ${SITE_ORIGIN}/`,
     `- All Tool Guides: ${SITE_ORIGIN}/guides/`,
