@@ -3,15 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Environment Variables — Dataverse User Guide | DV Open Tools</title>
+  <title>Environment Variables — Free Dataverse Configuration Tool &amp; Guide | DV Open Tools</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2316213e'/%3E%3Cstop offset='100%25' stop-color='%230078d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M36 8L14 36h15l-3 20 24-28H35z' fill='%2360b4ff' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <meta name="description" content="Inspect Default vs Current Environment Variable values, validate JSON configs, spot missing values, and safely update overrides." />
+  <meta name="description" content="Inspect Default vs Current Environment Variable values, validate JSON configs, spot missing values, and safely update overrides. Free, zero-dependency Dataverse browser &amp; Web Resource tool." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0078d4" />
   <link rel="canonical" href="https://dataverseopentools.github.io/tools/env-vars/" />
+  <meta property="og:site_name" content="DV Open Tools" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Environment Variables — Dataverse User Guide | DV Open Tools" />
-  <meta property="og:description" content="Inspect Default vs Current Environment Variable values, validate JSON configs, spot missing values, and safely update overrides." />
+  <meta property="og:title" content="Environment Variables — Free Dataverse Configuration Tool &amp; Guide | DV Open Tools" />
+  <meta property="og:description" content="Inspect Default vs Current Environment Variable values, validate JSON configs, spot missing values, and safely update overrides. Free, zero-dependency Dataverse browser &amp; Web Resource tool." />
   <meta property="og:url" content="https://dataverseopentools.github.io/tools/env-vars/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Environment Variables — DV Open Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Web Browser","softwareVersion":"1.1.0","description":"Inspect Default vs Current Environment Variable values, validate JSON configs, spot missing values, and safely update overrides.","url":"https://dataverseopentools.github.io/tools/env-vars/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataverseopentools.github.io/"},{"@type":"ListItem","position":2,"name":"Tool Guides","item":"https://dataverseopentools.github.io/guides/"},{"@type":"ListItem","position":3,"name":"Environment Variables","item":"https://dataverseopentools.github.io/tools/env-vars/"}]}]}</script>
+  <meta property="og:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Environment Variables — Free Dataverse Configuration Tool &amp; Guide | DV Open Tools" />
+  <meta name="twitter:description" content="Inspect Default vs Current Environment Variable values, validate JSON configs, spot missing values, and safely update overrides. Free, zero-dependency Dataverse browser &amp; Web Resource tool." />
+  <meta name="twitter:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Environment Variables — DV Open Tools","applicationCategory":"DeveloperApplication","applicationSubCategory":"Microsoft Dataverse Configuration","operatingSystem":"Any (Web Browser)","softwareVersion":"1.1.0","description":"Inspect Default vs Current Environment Variable values, validate JSON configs, spot missing values, and safely update overrides.","url":"https://dataverseopentools.github.io/tools/env-vars/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"HowTo","name":"How to use Environment Variables in Microsoft Dataverse","description":"Compare Default vs. Current Environment Variable values (environmentvariabledefinitions and environmentvariablevalues), validate JSON-typed configurations, detect missing overrides, and safely edit or create environment overrides.","step":[{"@type":"HowToStep","position":1,"name":"Step 1","text":"Open Environment Variables; definitions and current override rows load automatically (↻ Refresh to re-query)."},{"@type":"HowToStep","position":2,"name":"Step 2","text":"Filter by schema name, display name, or value, and narrow by variable type (f-type) or override status (f-status: e.g. missing current value)."},{"@type":"HowToStep","position":3,"name":"Step 3","text":"Click ✏️ Edit on any variable row, enter the new override in Enter new current value…, and click Save Current Value."},{"@type":"HowToStep","position":4,"name":"Step 4","text":"Click 📥 Export JSON or 📥 Export CSV to export the full comparison inventory for release documentation."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataverseopentools.github.io/"},{"@type":"ListItem","position":2,"name":"Tool Guides","item":"https://dataverseopentools.github.io/guides/"},{"@type":"ListItem","position":3,"name":"Configuration","item":"https://dataverseopentools.github.io/categories/configuration/"},{"@type":"ListItem","position":4,"name":"Environment Variables","item":"https://dataverseopentools.github.io/tools/env-vars/"}]}]}</script>
   <style>
     :root {
       --bg: #f5f7fb;
@@ -129,9 +139,7 @@
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
     /* Jump bar */
-    .jump-bar {
-      display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0;
-    }
+    .jump-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
     .jump-link {
       font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
       background: var(--bg-elev); border: 1px solid var(--border); color: var(--text-sec);
@@ -164,11 +172,12 @@
     }
     .security-box.write { border-left-color: var(--warn); }
 
-    .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-    .rel-card {
-      display: flex; flex-direction: column; gap: 6px; padding: 14px;
-      border-radius: 10px; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    .related-grid, .guides-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .rel-card, .guide-card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 16px;
+      border-radius: 10px; background: var(--bg-elev); border: 1px solid var(--border); color: var(--text);
     }
+    .rel-card { background: var(--bg); }
     .rel-card:hover { border-color: var(--brand); text-decoration: none; }
     .rel-title { font-weight: 700; font-size: 14.5px; display: flex; align-items: center; gap: 7px; }
     .rel-desc { font-size: 12.5px; color: var(--text-sec); }
@@ -210,7 +219,7 @@
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="../../">Home</a><span class="sep">/</span>
       <a href="../../guides/">Tool Guides</a><span class="sep">/</span>
-      <span>Configuration</span><span class="sep">/</span>
+      <a href="../../categories/configuration/">Configuration</a><span class="sep">/</span>
       <strong>Environment Variables</strong>
     </nav>
 
@@ -219,7 +228,7 @@
         <div class="tool-hero-ico">⚙️</div>
         <div>
           <div class="meta-row">
-            <span class="badge badge-brand">Configuration</span>
+            <a class="badge badge-brand" href="../../categories/configuration/">Configuration</a>
             <span class="badge badge-write">🟡 Read + Controlled Write</span>
             <span class="badge"><code>dvot_envvars.html</code> · v1.1.0 · 11.9 KB</span>
           </div>

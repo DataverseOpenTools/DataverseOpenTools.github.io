@@ -12,10 +12,70 @@ const GUIDES_PATH = path.join(SITE_ROOT, 'data', 'tool-guides.json');
 const CATALOG_PATH = path.join(SITE_ROOT, 'data', 'catalog.json');
 const INDEX_HTML_PATH = path.join(SITE_ROOT, 'index.html');
 const CORE_MANIFEST_PATH = path.resolve(SITE_ROOT, '..', 'dvot', 'tools', 'manifest.json');
+const CORE_SITE_META_PATH = path.resolve(SITE_ROOT, '..', 'dvot', 'tools', 'site-meta.json');
 
 const SITE_ORIGIN = 'https://dataverseopentools.github.io';
+const CORE_ORIGIN = 'https://dataverseopentools.github.io/dvot';
 const GITHUB_DVOT_BLOB = 'https://github.com/DataverseOpenTools/dvot/blob/main';
+const OG_IMAGE_URL = `${SITE_ORIGIN}/assets/og-cover.png`;
 const FAVICON_TAG = `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2316213e'/%3E%3Cstop offset='100%25' stop-color='%230078d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M36 8L14 36h15l-3 20 24-28H35z' fill='%2360b4ff' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />`;
+
+const CATEGORY_INFO = {
+  Configuration: {
+    slug: 'configuration',
+    icon: '⚙️',
+    headline: 'Dataverse Configuration, Apps, Views & Environment Variables Tools',
+    summary: 'Inspect and manage Model-Driven Apps, SiteMaps, Environment Variables, User Settings, and cross-user Personal Views, Charts, and Dashboards in Microsoft Dataverse.'
+  },
+  Data: {
+    slug: 'data',
+    icon: '📊',
+    headline: 'Dataverse Data Import, Bulk Operations & Storage Analysis Tools',
+    summary: 'Inspect any hidden record fields, count rows across custom and standard tables, detect duplicates, import CSV/JSON records, analyze storage bloat, and execute safe bulk updates.'
+  },
+  Diagnostics: {
+    slug: 'diagnostics',
+    icon: '🕵️',
+    headline: 'Dataverse Audit History, Plugin Traces & Automation Diagnostics Tools',
+    summary: 'Trace multi-hop automation cascades, correlate Audits, Plugin Traces, Flow Runs, and System Jobs on a unified timeline, and map all automation per table.'
+  },
+  Extensibility: {
+    slug: 'extensibility',
+    icon: '🧩',
+    headline: 'Dataverse Plugins, Custom APIs, Webhooks & Web Resource Tools',
+    summary: 'Manage SDK Message Processing Steps, run Custom APIs and Actions, search or edit Web Resources inline, inspect Command Bar & Ribbon XML, and debug Webhooks.'
+  },
+  Flow: {
+    slug: 'flow',
+    icon: '🔄',
+    headline: 'Power Automate Cloud Flow Diagnostics, Schedules & CodeView Tools',
+    summary: 'Visualize Cloud Flow run calendars, decode Peek-Code/clientdata JSON with resolved labels and GUIDs, audit scheduled flow timelines, and detect broken Connection References.'
+  },
+  Metadata: {
+    slug: 'metadata',
+    icon: '📐',
+    headline: 'Dataverse Schema Browser, ERD Diagram, FormXML & Translation Tools',
+    summary: 'Explore EntityDefinitions and Global OptionSets, render pure-SVG ERD diagrams (or copy Mermaid), audit FormXML & ViewXML, and export multi-language labels.'
+  },
+  Query: {
+    slug: 'query',
+    icon: '🔍',
+    headline: 'Dataverse FetchXML, SQL Query & OData Web API Tools',
+    summary: 'Build FetchXML visually, execute FetchXML with paging-cookie pagination, run read-only T-SQL queries (?sql=), and test CRUD OData Web API requests with snippets.'
+  },
+  Security: {
+    slug: 'security',
+    icon: '🛡️',
+    headline: 'Dataverse Security Role Matrix, Access Checker & Column Security Tools',
+    summary: 'Diagnose effective record permissions via RetrievePrincipalAccess, compare Security Role privilege matrices side-by-side, manage Column Security Profiles, and explore Business Units & Queues.'
+  },
+  Solutions: {
+    slug: 'solutions',
+    icon: '📦',
+    headline: 'Dataverse Solution Inspector, Missing Dependencies & Solution Layers Tools',
+    summary: 'Inspect Managed vs. Active Unmanaged solution component layers, check delete blockers and missing dependencies, audit Solution History, and export solution ZIPs.'
+  }
+};
 
 function esc(s) {
   return String(s ?? '')
@@ -23,6 +83,10 @@ function esc(s) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function stripMd(s) {
+  return String(s ?? '').replace(/`([^`]+)`/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1').trim();
 }
 
 function renderInline(s) {
@@ -37,6 +101,10 @@ function formatBytes(bytes) {
   if (n < 1024) return `${n} B`;
   if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
   return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function categorySlug(cat) {
+  return CATEGORY_INFO[cat]?.slug || String(cat || 'general').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 }
 
 function loadCatalog() {
@@ -66,6 +134,27 @@ function loadCatalog() {
     ...t,
     wrName: t.file.replace(/^tools\//, '')
   }));
+}
+
+function renderSeoMeta({ title, description, canonical, ogType = 'website' }) {
+  return `  <title>${esc(title)}</title>
+  ${FAVICON_TAG}
+  <meta name="description" content="${esc(description)}" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0078d4" />
+  <link rel="canonical" href="${esc(canonical)}" />
+  <meta property="og:site_name" content="DV Open Tools" />
+  <meta property="og:type" content="${esc(ogType)}" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(description)}" />
+  <meta property="og:url" content="${esc(canonical)}" />
+  <meta property="og:image" content="${OG_IMAGE_URL}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${esc(title)}" />
+  <meta name="twitter:description" content="${esc(description)}" />
+  <meta name="twitter:image" content="${OG_IMAGE_URL}" />`;
 }
 
 const SHARED_CSS = `
@@ -185,9 +274,7 @@ const SHARED_CSS = `
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
     /* Jump bar */
-    .jump-bar {
-      display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0;
-    }
+    .jump-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
     .jump-link {
       font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
       background: var(--bg-elev); border: 1px solid var(--border); color: var(--text-sec);
@@ -220,11 +307,12 @@ const SHARED_CSS = `
     }
     .security-box.write { border-left-color: var(--warn); }
 
-    .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-    .rel-card {
-      display: flex; flex-direction: column; gap: 6px; padding: 14px;
-      border-radius: 10px; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    .related-grid, .guides-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .rel-card, .guide-card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 16px;
+      border-radius: 10px; background: var(--bg-elev); border: 1px solid var(--border); color: var(--text);
     }
+    .rel-card { background: var(--bg); }
     .rel-card:hover { border-color: var(--brand); text-decoration: none; }
     .rel-title { font-weight: 700; font-size: 14.5px; display: flex; align-items: center; gap: 7px; }
     .rel-desc { font-size: 12.5px; color: var(--text-sec); }
@@ -247,7 +335,7 @@ const THEME_AND_CORE_SCRIPT = `
       if (qp) return qp.replace(/\\/+$/, '');
       if (location.hostname.endsWith('.github.io')) return '/dvot';
       if (location.port === '8787') return '';
-      return 'https://dataverseopentools.github.io/dvot';
+      return '${CORE_ORIGIN}';
     })();
     function coreUrl(rel) {
       const clean = String(rel || '').replace(/^\\/+/, '');
@@ -295,7 +383,7 @@ function renderNav(prefixToRoot, activeKey) {
       </nav>
       <div class="nav-actions">
         <button id="theme-toggle" class="btn icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">🌙</button>
-        <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn btn-primary">Open Host →</a>
+        <a href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" class="btn btn-primary">Open Host →</a>
       </div>
     </div>
   </header>`;
@@ -308,7 +396,7 @@ function renderFooter(prefixToRoot) {
       <div>⚡ <strong>DV Open Tools</strong> · Zero-dependency open workbench for Dataverse</div>
       <div class="footer-links">
         <a href="${prefixToRoot}guides/">All Tool Guides</a>
-        <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html">Host Workbench</a>
+        <a href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html">Host Workbench</a>
         <a href="${GITHUB_DVOT_BLOB}/tools/dvot_template.html" target="_blank" rel="noopener">Tool Template</a>
         <a href="${GITHUB_DVOT_BLOB}/dev-server/README.md" target="_blank" rel="noopener">Local Proxy Servers</a>
         <a href="${GITHUB_DVOT_BLOB}/DV-Open-Tools-Developer-Guide.md" target="_blank" rel="noopener">Developer Guide</a>
@@ -318,13 +406,21 @@ function renderFooter(prefixToRoot) {
   </footer>`;
 }
 
+function validateInlineScripts(html, filename) {
+  const scripts = [...html.matchAll(/<script(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]);
+  for (const s of scripts) new vm.Script(s, { filename });
+}
+
 function buildToolPage(tool, guide, index, orderedTools, byId) {
   const prev = index > 0 ? orderedTools[index - 1] : null;
   const next = index < orderedTools.length - 1 ? orderedTools[index + 1] : null;
   const isReadOnly = guide.securityMode === 'Read-Only';
   const sizeLabel = formatBytes(tool.sizeBytes);
+  const catSlug = categorySlug(tool.category);
   const canonicalUrl = `${SITE_ORIGIN}/tools/${tool.id}/`;
   const launchRel = `dvot_host.html?tool=${encodeURIComponent(tool.id)}`;
+  const seoTitle = `${tool.name} — Free Dataverse ${tool.category} Tool & Guide | DV Open Tools`;
+  const seoDesc = `${tool.description} Free, zero-dependency Dataverse browser & Web Resource tool.`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -333,18 +429,32 @@ function buildToolPage(tool, guide, index, orderedTools, byId) {
         '@type': 'SoftwareApplication',
         name: `${tool.name} — DV Open Tools`,
         applicationCategory: 'DeveloperApplication',
-        operatingSystem: 'Web Browser',
+        applicationSubCategory: `Microsoft Dataverse ${tool.category}`,
+        operatingSystem: 'Any (Web Browser)',
         softwareVersion: tool.version,
         description: tool.description,
         url: canonicalUrl,
+        isAccessibleForFree: true,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+      },
+      {
+        '@type': 'HowTo',
+        name: `How to use ${tool.name} in Microsoft Dataverse`,
+        description: stripMd(guide.summary),
+        step: guide.steps.map((s, idx) => ({
+          '@type': 'HowToStep',
+          position: idx + 1,
+          name: `Step ${idx + 1}`,
+          text: stripMd(s)
+        }))
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
           { '@type': 'ListItem', position: 2, name: 'Tool Guides', item: `${SITE_ORIGIN}/guides/` },
-          { '@type': 'ListItem', position: 3, name: tool.name, item: canonicalUrl }
+          { '@type': 'ListItem', position: 3, name: tool.category, item: `${SITE_ORIGIN}/categories/${catSlug}/` },
+          { '@type': 'ListItem', position: 4, name: tool.name, item: canonicalUrl }
         ]
       }
     ]
@@ -365,14 +475,7 @@ function buildToolPage(tool, guide, index, orderedTools, byId) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${esc(tool.name)} — Dataverse User Guide | DV Open Tools</title>
-  ${FAVICON_TAG}
-  <meta name="description" content="${esc(tool.description)}" />
-  <link rel="canonical" href="${canonicalUrl}" />
-  <meta property="og:type" content="article" />
-  <meta property="og:title" content="${esc(tool.name)} — Dataverse User Guide | DV Open Tools" />
-  <meta property="og:description" content="${esc(tool.description)}" />
-  <meta property="og:url" content="${canonicalUrl}" />
+${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl, ogType: 'article' })}
   <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
   <style>${SHARED_CSS}</style>
 </head>
@@ -383,7 +486,7 @@ function buildToolPage(tool, guide, index, orderedTools, byId) {
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="../../">Home</a><span class="sep">/</span>
       <a href="../../guides/">Tool Guides</a><span class="sep">/</span>
-      <span>${esc(tool.category)}</span><span class="sep">/</span>
+      <a href="../../categories/${esc(catSlug)}/">${esc(tool.category)}</a><span class="sep">/</span>
       <strong>${esc(tool.name)}</strong>
     </nav>
 
@@ -392,15 +495,15 @@ function buildToolPage(tool, guide, index, orderedTools, byId) {
         <div class="tool-hero-ico">${tool.icon}</div>
         <div>
           <div class="meta-row">
-            <span class="badge badge-brand">${esc(tool.category)}</span>
+            <a class="badge badge-brand" href="../../categories/${esc(catSlug)}/">${esc(tool.category)}</a>
             <span class="badge ${isReadOnly ? 'badge-safe' : 'badge-write'}">${isReadOnly ? '🟢' : '🟡'} ${esc(guide.securityMode)}</span>
             <span class="badge"><code>${esc(tool.wrName)}</code> · v${esc(tool.version)} · ${esc(sizeLabel)}</span>
           </div>
           <h1>${esc(tool.name)} User Guide</h1>
           <p class="lead">${renderInline(guide.summary)}</p>
           <div class="hero-actions">
-            <a href="https://dataverseopentools.github.io/dvot/${launchRel}" data-core-href="${launchRel}" class="btn btn-primary">🚀 Open in Workbench →</a>
-            <a href="https://dataverseopentools.github.io/dvot/${esc(tool.file)}" data-core-href="${esc(tool.file)}" download="${esc(tool.wrName)}" class="btn">⬇ Download ${esc(tool.wrName)} (${esc(sizeLabel)})</a>
+            <a href="${CORE_ORIGIN}/${launchRel}" data-core-href="${launchRel}" class="btn btn-primary">🚀 Open in Workbench →</a>
+            <a href="${CORE_ORIGIN}/${esc(tool.file)}" data-core-href="${esc(tool.file)}" download="${esc(tool.wrName)}" class="btn">⬇ Download ${esc(tool.wrName)} (${esc(sizeLabel)})</a>
             <a href="${GITHUB_DVOT_BLOB}/${esc(tool.file)}" target="_blank" rel="noopener" class="btn">View Source on GitHub</a>
           </div>
         </div>
@@ -471,34 +574,187 @@ function buildToolPage(tool, guide, index, orderedTools, byId) {
 </body>
 </html>
 `;
-  const scripts = [...html.matchAll(/<script(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]);
-  for (const s of scripts) new vm.Script(s, { filename: `tools/${tool.id}/index.html` });
+  validateInlineScripts(html, `tools/${tool.id}/index.html`);
+  return html;
+}
+
+function buildCategoryPage(category, toolsInCat, allCategories, guides) {
+  const info = CATEGORY_INFO[category] || { slug: categorySlug(category), icon: '🔧', headline: `Dataverse ${category} Tools`, summary: `Free single-file Dataverse tools in the ${category} category.` };
+  const canonicalUrl = `${SITE_ORIGIN}/categories/${info.slug}/`;
+  const seoTitle = `${info.headline} | DV Open Tools`;
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        name: info.headline,
+        description: info.summary,
+        url: canonicalUrl
+      },
+      {
+        '@type': 'ItemList',
+        itemListElement: toolsInCat.map((t, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: t.name,
+          url: `${SITE_ORIGIN}/tools/${t.id}/`
+        }))
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Tool Guides', item: `${SITE_ORIGIN}/guides/` },
+          { '@type': 'ListItem', position: 3, name: category, item: canonicalUrl }
+        ]
+      }
+    ]
+  };
+
+  const cardsHtml = toolsInCat.map(t => {
+    const g = guides[t.id];
+    const isReadOnly = g.securityMode === 'Read-Only';
+    const launchRel = `dvot_host.html?tool=${encodeURIComponent(t.id)}`;
+    return `
+      <article class="guide-card">
+        <div>
+          <div class="meta-row" style="justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:22px;">${t.icon}</span>
+              <h2 style="font-size:16px;margin:0;">${esc(t.name)}</h2>
+            </div>
+            <span class="badge ${isReadOnly ? 'badge-safe' : 'badge-write'}">${esc(g.securityMode)}</span>
+          </div>
+          <div class="meta-row" style="margin-top:8px;">
+            <span class="badge"><code>${esc(t.wrName)}</code> · ${esc(formatBytes(t.sizeBytes))}</span>
+          </div>
+          <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">${esc(t.description)}</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../../tools/${esc(t.id)}/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="${CORE_ORIGIN}/${launchRel}" data-core-href="${launchRel}">Open Tool →</a>
+        </div>
+      </article>`;
+  }).join('\n');
+
+  const otherCats = allCategories
+    .map(c => `<a class="jump-link" style="${c === category ? 'border-color:var(--brand);color:var(--text);' : ''}" href="../${esc(categorySlug(c))}/">${CATEGORY_INFO[c]?.icon || '🔧'} ${esc(c)}</a>`)
+    .join('\n      ');
+
+  const html = `<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+${renderSeoMeta({ title: seoTitle, description: info.summary, canonical: canonicalUrl, ogType: 'website' })}
+  <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
+  <style>${SHARED_CSS}</style>
+</head>
+<body>
+  ${renderNav('../../', 'guides')}
+
+  <main class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../">Home</a><span class="sep">/</span>
+      <a href="../../guides/">Tool Guides</a><span class="sep">/</span>
+      <strong>${esc(category)}</strong>
+    </nav>
+
+    <section class="guide-hero">
+      <div class="hero-top">
+        <div class="tool-hero-ico">${info.icon}</div>
+        <div>
+          <div class="meta-row">
+            <span class="badge badge-brand">${esc(category)} · ${toolsInCat.length} Tools</span>
+            <span class="badge badge-safe">Free &amp; Zero-Dependency</span>
+          </div>
+          <h1>${esc(info.headline)}</h1>
+          <p class="lead">${esc(info.summary)}</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="jump-bar" aria-label="Browse categories">
+      ${otherCats}
+    </div>
+
+    <div class="guides-grid" style="margin-bottom:36px;">
+      ${cardsHtml}
+    </div>
+  </main>
+
+  ${renderFooter('../../')}
+  ${THEME_AND_CORE_SCRIPT}
+</body>
+</html>
+`;
+  validateInlineScripts(html, `categories/${info.slug}/index.html`);
   return html;
 }
 
 function buildGuidesIndex(orderedTools, guides) {
   const categories = ['All', ...new Set(orderedTools.map(t => t.category))];
+  const realCategories = categories.filter(c => c !== 'All');
+  const canonicalUrl = `${SITE_ORIGIN}/guides/`;
+  const seoTitle = `Tool User Guides (All ${orderedTools.length} Dataverse Tools) | DV Open Tools`;
+  const seoDesc = `Step-by-step user guides, required Dataverse security privileges, and Security Gateway notes for all ${orderedTools.length} free browser-based DV Open Tools.`;
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        name: seoTitle,
+        description: seoDesc,
+        url: canonicalUrl
+      },
+      {
+        '@type': 'ItemList',
+        itemListElement: orderedTools.map((t, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: t.name,
+          url: `${SITE_ORIGIN}/tools/${t.id}/`
+        }))
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Tool Guides', item: canonicalUrl }
+        ]
+      }
+    ]
+  };
+
+  const categoryHubLinks = realCategories
+    .map(c => `<a class="jump-link" href="../categories/${esc(categorySlug(c))}/">${CATEGORY_INFO[c]?.icon || '🔧'} ${esc(c)}</a>`)
+    .join('\n      ');
+
   const cardsHtml = orderedTools.map(t => {
     const g = guides[t.id];
     const isReadOnly = g.securityMode === 'Read-Only';
     const launchRel = `dvot_host.html?tool=${encodeURIComponent(t.id)}`;
     return `
       <article class="card guide-card" data-cat="${esc(t.category)}" data-mode="${isReadOnly ? 'read' : 'write'}" data-search="${esc(`${t.name} ${t.category} ${t.description} ${g.summary} ${t.wrName}`.toLowerCase())}">
-        <div class="meta-row" style="justify-content:space-between;">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span style="font-size:22px;">${t.icon}</span>
-            <h2 style="font-size:16px;margin:0;">${esc(t.name)}</h2>
+        <div>
+          <div class="meta-row" style="justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:22px;">${t.icon}</span>
+              <h2 style="font-size:16px;margin:0;">${esc(t.name)}</h2>
+            </div>
+            <span class="badge ${isReadOnly ? 'badge-safe' : 'badge-write'}">${esc(g.securityMode)}</span>
           </div>
-          <span class="badge ${isReadOnly ? 'badge-safe' : 'badge-write'}">${esc(g.securityMode)}</span>
+          <div class="meta-row" style="margin-top:8px;">
+            <a class="badge badge-brand" href="../categories/${esc(categorySlug(t.category))}/">${esc(t.category)}</a>
+            <span class="badge"><code>${esc(t.wrName)}</code></span>
+          </div>
+          <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">${esc(t.description)}</p>
         </div>
-        <div class="meta-row" style="margin-top:8px;">
-          <span class="badge badge-brand">${esc(t.category)}</span>
-          <span class="badge"><code>${esc(t.wrName)}</code></span>
-        </div>
-        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">${esc(t.description)}</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn btn-sm btn-primary" href="../tools/${esc(t.id)}/">📖 Read User Guide</a>
-          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/${launchRel}" data-core-href="${launchRel}">Open Tool →</a>
+          <a class="btn btn-sm" href="${CORE_ORIGIN}/${launchRel}" data-core-href="${launchRel}">Open Tool →</a>
         </div>
       </article>`;
   }).join('\n');
@@ -508,13 +764,11 @@ function buildGuidesIndex(orderedTools, guides) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tool User Guides (All ${orderedTools.length} Dataverse Tools) | DV Open Tools</title>
-  ${FAVICON_TAG}
-  <meta name="description" content="Complete user guides, required Dataverse privileges, step-by-step instructions, and Security Gateway notes for all ${orderedTools.length} DV Open Tools." />
-  <link rel="canonical" href="${SITE_ORIGIN}/guides/" />
+${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl, ogType: 'website' })}
+  <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
   <style>
     ${SHARED_CSS}
-    .guides-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 20px 0 16px; }
+    .guides-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 16px 0; }
     .search-box { flex: 1; min-width: 240px; max-width: 380px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text); font-size: 13.5px; outline: none; }
     .search-box:focus { border-color: var(--brand); }
     .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -539,6 +793,10 @@ function buildGuidesIndex(orderedTools, guides) {
       <p class="lead">Step-by-step documentation, required Dataverse security privileges, Security Gateway notes, and troubleshooting tips for all ${orderedTools.length} single-file tools.</p>
     </section>
 
+    <div class="jump-bar" aria-label="Category hub pages">
+      ${categoryHubLinks}
+    </div>
+
     <div class="guides-toolbar">
       <input id="guide-search" class="search-box" type="search" placeholder="Search ${orderedTools.length} tool guides by name, API, or keyword…" />
       <div class="pill-group" id="guide-cats">
@@ -555,9 +813,14 @@ function buildGuidesIndex(orderedTools, guides) {
   ${THEME_AND_CORE_SCRIPT}
   <script>
     (function () {
-      let activeCat = 'All';
+      const params = new URLSearchParams(location.search);
+      let activeCat = params.get('cat') || 'All';
       const searchEl = document.getElementById('guide-search');
+      if (params.get('q')) searchEl.value = params.get('q');
       const cards = [...document.querySelectorAll('.guide-card')];
+      function syncButtons() {
+        document.querySelectorAll('#guide-cats .cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === activeCat));
+      }
       function applyFilters() {
         const q = (searchEl.value || '').trim().toLowerCase();
         for (const c of cards) {
@@ -570,29 +833,115 @@ function buildGuidesIndex(orderedTools, guides) {
       document.querySelectorAll('#guide-cats .cat-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           activeCat = btn.dataset.cat;
-          document.querySelectorAll('#guide-cats .cat-btn').forEach(b => b.classList.toggle('active', b === btn));
+          syncButtons();
           applyFilters();
         });
       });
+      syncButtons();
+      applyFilters();
     })();
   </script>
 </body>
 </html>
 `;
-  const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]);
-  for (const s of scripts) new vm.Script(s, { filename: 'guides/index.html' });
+  validateInlineScripts(html, 'guides/index.html');
   return html;
 }
 
-function buildSitemap(orderedTools) {
+function buildSitemap(orderedTools, categories) {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
     { loc: `${SITE_ORIGIN}/`, priority: '1.0', changefreq: 'weekly' },
     { loc: `${SITE_ORIGIN}/guides/`, priority: '0.9', changefreq: 'weekly' },
+    ...categories.map(c => ({ loc: `${SITE_ORIGIN}/categories/${categorySlug(c)}/`, priority: '0.85', changefreq: 'weekly' })),
     ...orderedTools.map(t => ({ loc: `${SITE_ORIGIN}/tools/${t.id}/`, priority: '0.8', changefreq: 'monthly' }))
   ];
   const entries = urls.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+}
+
+function buildLlmsTxt(orderedTools, categories) {
+  const lines = [
+    '# DV Open Tools',
+    '',
+    `> ${orderedTools.length} free, zero-dependency, single-file HTML developer tools for Microsoft Dataverse & Power Platform.`,
+    '',
+    `- Public Site & Bundle Builder: ${SITE_ORIGIN}/`,
+    `- All Tool Guides: ${SITE_ORIGIN}/guides/`,
+    `- Hosted Workbench: ${CORE_ORIGIN}/dvot_host.html`,
+    `- Core Source Repository: https://github.com/DataverseOpenTools/dvot`,
+    '',
+    '## Categories',
+    ...categories.map(c => `- [${c}](${SITE_ORIGIN}/categories/${categorySlug(c)}/): ${CATEGORY_INFO[c]?.summary || ''}`),
+    '',
+    '## Tools',
+    ...orderedTools.map(t => `- [${t.name}](${SITE_ORIGIN}/tools/${t.id}/) (${t.category}) — ${t.description} | Launch: ${CORE_ORIGIN}/dvot_host.html?tool=${t.id}`)
+  ];
+  return lines.join('\n') + '\n';
+}
+
+function syncHomeHtml(orderedTools, guides, categories) {
+  if (!fs.existsSync(INDEX_HTML_PATH)) return;
+  let html = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
+
+  const ssrCats = ['All', ...categories].map(c => {
+    const count = c === 'All' ? orderedTools.length : orderedTools.filter(t => t.category === c).length;
+    return `<button class="cat-pill${c === 'All' ? ' active' : ''}" data-cat="${esc(c)}">${esc(c)} (${count})</button>`;
+  }).join('');
+
+  const ssrCards = orderedTools.map(t => {
+    const fileName = t.wrName;
+    const sizeLbl = formatBytes(t.sizeBytes);
+    const launchUrl = `${CORE_ORIGIN}/dvot_host.html?tool=${encodeURIComponent(t.id)}`;
+    const fileUrl = `${CORE_ORIGIN}/${t.file}`;
+    return `
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">${t.icon}</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">${esc(t.name)}</span>
+                  <span class="tool-cat">${esc(t.category)}</span>
+                  <span class="tool-size">${esc(sizeLbl)}</span>
+                </div>
+                <p class="tool-desc">${esc(t.description)}</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="${esc(t.id)}" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="${esc(t.file)}">${esc(fileName)} · v${esc(t.version)}</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/${encodeURIComponent(t.id)}/" title="Read user guide for ${esc(t.name)}">📖 Guide</a>
+              <a class="btn btn-sm" href="${esc(fileUrl)}" download="${esc(fileName)}" title="Download single HTML file (${esc(sizeLbl)})">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="${esc(launchUrl)}">Open →</a>
+            </div>
+          </div>
+        </article>`;
+  }).join('');
+
+  html = html.replace(
+    /<!-- SSR_CATS_START -->[\s\S]*?<!-- SSR_CATS_END -->/,
+    `<!-- SSR_CATS_START -->${ssrCats}<!-- SSR_CATS_END -->`
+  );
+  html = html.replace(
+    /<!-- SSR_TOOLS_START -->[\s\S]*?<!-- SSR_TOOLS_END -->/,
+    `<!-- SSR_TOOLS_START -->${ssrCards}\n        <!-- SSR_TOOLS_END -->`
+  );
+
+  if (fs.existsSync(CORE_SITE_META_PATH)) {
+    const meta = JSON.parse(fs.readFileSync(CORE_SITE_META_PATH, 'utf8'));
+    if (typeof meta.hostSizeBytes === 'number' && meta.hostSizeBytes > 0) {
+      html = html.replace(/let HOST_SIZE_BYTES = \d+;/, `let HOST_SIZE_BYTES = ${meta.hostSizeBytes};`);
+      html = html.replace(/(<span id="host-size-lbl">)[^<]*(<\/span>)/, `$1${formatBytes(meta.hostSizeBytes)}$2`);
+    }
+  }
+
+  validateInlineScripts(html, 'index.html');
+  fs.writeFileSync(INDEX_HTML_PATH, html, 'utf8');
 }
 
 function main() {
@@ -600,6 +949,7 @@ function main() {
   const guides = JSON.parse(fs.readFileSync(GUIDES_PATH, 'utf8'));
   const orderedTools = [...catalog].sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
   const byId = new Map(orderedTools.map(t => [t.id, t]));
+  const categories = [...new Set(orderedTools.map(t => t.category))];
 
   for (const t of orderedTools) {
     assert(guides[t.id], `Missing guide entry in data/tool-guides.json for tool ID: ${t.id}`);
@@ -617,13 +967,24 @@ function main() {
     fs.writeFileSync(path.join(outDir, 'index.html'), buildToolPage(tool, guides[tool.id], i, orderedTools, byId), 'utf8');
   }
 
+  for (const cat of categories) {
+    const slug = categorySlug(cat);
+    const outDir = path.join(SITE_ROOT, 'categories', slug);
+    fs.mkdirSync(outDir, { recursive: true });
+    const toolsInCat = orderedTools.filter(t => t.category === cat);
+    fs.writeFileSync(path.join(outDir, 'index.html'), buildCategoryPage(cat, toolsInCat, categories, guides), 'utf8');
+  }
+
   const guidesDir = path.join(SITE_ROOT, 'guides');
   fs.mkdirSync(guidesDir, { recursive: true });
   fs.writeFileSync(path.join(guidesDir, 'index.html'), buildGuidesIndex(orderedTools, guides), 'utf8');
 
-  fs.writeFileSync(path.join(SITE_ROOT, 'sitemap.xml'), buildSitemap(orderedTools), 'utf8');
+  fs.writeFileSync(path.join(SITE_ROOT, 'sitemap.xml'), buildSitemap(orderedTools, categories), 'utf8');
+  fs.writeFileSync(path.join(SITE_ROOT, 'llms.txt'), buildLlmsTxt(orderedTools, categories), 'utf8');
 
-  console.log(`PASS: Built ${orderedTools.length} tool guide pages, guides/index.html, and sitemap.xml (${orderedTools.length + 2} URLs).`);
+  syncHomeHtml(orderedTools, guides, categories);
+
+  console.log(`PASS: Built ${orderedTools.length} tool guides, ${categories.length} category hubs, guides/index.html, llms.txt, and sitemap.xml (${orderedTools.length + categories.length + 2} URLs).`);
 }
 
 main();

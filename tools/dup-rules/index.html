@@ -3,15 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Duplicate Rules Auditor — Dataverse User Guide | DV Open Tools</title>
+  <title>Duplicate Rules Auditor — Free Dataverse Data Tool &amp; Guide | DV Open Tools</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2316213e'/%3E%3Cstop offset='100%25' stop-color='%230078d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M36 8L14 36h15l-3 20 24-28H35z' fill='%2360b4ff' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <meta name="description" content="Inspect all Dataverse Duplicate Detection Rules, match conditions, operator parameters, case-sensitivity, and test records via RetrieveDuplicates." />
+  <meta name="description" content="Inspect all Dataverse Duplicate Detection Rules, match conditions, operator parameters, case-sensitivity, and test records via RetrieveDuplicates. Free, zero-dependency Dataverse browser &amp; Web Resource tool." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0078d4" />
   <link rel="canonical" href="https://dataverseopentools.github.io/tools/dup-rules/" />
+  <meta property="og:site_name" content="DV Open Tools" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Duplicate Rules Auditor — Dataverse User Guide | DV Open Tools" />
-  <meta property="og:description" content="Inspect all Dataverse Duplicate Detection Rules, match conditions, operator parameters, case-sensitivity, and test records via RetrieveDuplicates." />
+  <meta property="og:title" content="Duplicate Rules Auditor — Free Dataverse Data Tool &amp; Guide | DV Open Tools" />
+  <meta property="og:description" content="Inspect all Dataverse Duplicate Detection Rules, match conditions, operator parameters, case-sensitivity, and test records via RetrieveDuplicates. Free, zero-dependency Dataverse browser &amp; Web Resource tool." />
   <meta property="og:url" content="https://dataverseopentools.github.io/tools/dup-rules/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Duplicate Rules Auditor — DV Open Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Web Browser","softwareVersion":"1.0.0","description":"Inspect all Dataverse Duplicate Detection Rules, match conditions, operator parameters, case-sensitivity, and test records via RetrieveDuplicates.","url":"https://dataverseopentools.github.io/tools/dup-rules/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataverseopentools.github.io/"},{"@type":"ListItem","position":2,"name":"Tool Guides","item":"https://dataverseopentools.github.io/guides/"},{"@type":"ListItem","position":3,"name":"Duplicate Rules Auditor","item":"https://dataverseopentools.github.io/tools/dup-rules/"}]}]}</script>
+  <meta property="og:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Duplicate Rules Auditor — Free Dataverse Data Tool &amp; Guide | DV Open Tools" />
+  <meta name="twitter:description" content="Inspect all Dataverse Duplicate Detection Rules, match conditions, operator parameters, case-sensitivity, and test records via RetrieveDuplicates. Free, zero-dependency Dataverse browser &amp; Web Resource tool." />
+  <meta name="twitter:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Duplicate Rules Auditor — DV Open Tools","applicationCategory":"DeveloperApplication","applicationSubCategory":"Microsoft Dataverse Data","operatingSystem":"Any (Web Browser)","softwareVersion":"1.0.0","description":"Inspect all Dataverse Duplicate Detection Rules, match conditions, operator parameters, case-sensitivity, and test records via RetrieveDuplicates.","url":"https://dataverseopentools.github.io/tools/dup-rules/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"HowTo","name":"How to use Duplicate Rules Auditor in Microsoft Dataverse","description":"Audit all Dataverse Duplicate Detection Rules (duplicaterules and duplicateruleconditions), inspect base-to-match table conditions, operators, and case-sensitivity settings, and test any published rule against a real record using RetrieveDuplicates.","step":[{"@type":"HowToStep","position":1,"name":"Step 1","text":"Open Duplicate Rules Auditor to load all rules and conditions (↻ Refresh to reload, or 🧪 Sample for offline demonstration)."},{"@type":"HowToStep","position":2,"name":"Step 2","text":"Filter by rule name/table/column, base table (f-table), or published state (f-state)."},{"@type":"HowToStep","position":3,"name":"Step 3","text":"Click a rule row to inspect its condition fields, operators, and options (Case Sensitive, Exclude Inactive)."},{"@type":"HowToStep","position":4,"name":"Step 4","text":"To test a rule live, enter a Base Record GUID and click 🔎 Check Duplicates to invoke Dataverse RetrieveDuplicates and inspect detected matches."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataverseopentools.github.io/"},{"@type":"ListItem","position":2,"name":"Tool Guides","item":"https://dataverseopentools.github.io/guides/"},{"@type":"ListItem","position":3,"name":"Data","item":"https://dataverseopentools.github.io/categories/data/"},{"@type":"ListItem","position":4,"name":"Duplicate Rules Auditor","item":"https://dataverseopentools.github.io/tools/dup-rules/"}]}]}</script>
   <style>
     :root {
       --bg: #f5f7fb;
@@ -129,9 +139,7 @@
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
     /* Jump bar */
-    .jump-bar {
-      display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0;
-    }
+    .jump-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
     .jump-link {
       font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
       background: var(--bg-elev); border: 1px solid var(--border); color: var(--text-sec);
@@ -164,11 +172,12 @@
     }
     .security-box.write { border-left-color: var(--warn); }
 
-    .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-    .rel-card {
-      display: flex; flex-direction: column; gap: 6px; padding: 14px;
-      border-radius: 10px; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    .related-grid, .guides-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .rel-card, .guide-card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 16px;
+      border-radius: 10px; background: var(--bg-elev); border: 1px solid var(--border); color: var(--text);
     }
+    .rel-card { background: var(--bg); }
     .rel-card:hover { border-color: var(--brand); text-decoration: none; }
     .rel-title { font-weight: 700; font-size: 14.5px; display: flex; align-items: center; gap: 7px; }
     .rel-desc { font-size: 12.5px; color: var(--text-sec); }
@@ -210,7 +219,7 @@
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="../../">Home</a><span class="sep">/</span>
       <a href="../../guides/">Tool Guides</a><span class="sep">/</span>
-      <span>Data</span><span class="sep">/</span>
+      <a href="../../categories/data/">Data</a><span class="sep">/</span>
       <strong>Duplicate Rules Auditor</strong>
     </nav>
 
@@ -219,7 +228,7 @@
         <div class="tool-hero-ico">👯</div>
         <div>
           <div class="meta-row">
-            <span class="badge badge-brand">Data</span>
+            <a class="badge badge-brand" href="../../categories/data/">Data</a>
             <span class="badge badge-safe">🟢 Read-Only</span>
             <span class="badge"><code>dvot_duprules.html</code> · v1.0.0 · 14.0 KB</span>
           </div>

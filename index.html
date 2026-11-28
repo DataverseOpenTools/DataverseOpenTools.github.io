@@ -3,14 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DV Open Tools — Zero-Dependency Dataverse Workbench</title>
+  <title>DV Open Tools — 39 Free Dataverse &amp; Power Platform Developer Tools</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2316213e'/%3E%3Cstop offset='100%25' stop-color='%230078d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M36 8L14 36h15l-3 20 24-28H35z' fill='%2360b4ff' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <meta name="description" content="Open, single-file Dataverse & Power Platform developer tools: FetchXML, Schema Browser, Plugin Traces, ERD Visualizer, Role Matrix, Bulk Ops, and more." />
+  <meta name="description" content="39 free, zero-dependency, single-file HTML developer tools for Microsoft Dataverse &amp; Power Platform: FetchXML Builder, SQL Query, Schema Browser, Plugin Traces, ERD Visualizer, Role Matrix, Personal Views &amp; more." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0078d4" />
   <link rel="canonical" href="https://dataverseopentools.github.io/" />
+  <meta property="og:site_name" content="DV Open Tools" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="DV Open Tools — Zero-Dependency Dataverse Workbench" />
-  <meta property="og:description" content="Zero-dependency, single-file HTML developer tools for Microsoft Dataverse & Power Platform." />
+  <meta property="og:title" content="DV Open Tools — 39 Free Dataverse &amp; Power Platform Developer Tools" />
+  <meta property="og:description" content="Zero-dependency, single-file HTML workbench for Microsoft Dataverse. Run in Dynamics 365 as Web Resources or locally via PowerShell, .NET &amp; Node.js proxy." />
   <meta property="og:url" content="https://dataverseopentools.github.io/" />
+  <meta property="og:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DV Open Tools — 39 Free Dataverse &amp; Power Platform Developer Tools" />
+  <meta name="twitter:description" content="Zero-dependency, single-file HTML workbench for Microsoft Dataverse: FetchXML, SQL Query, Schema Browser, Plugin Traces, Flow Diagnostics, Security &amp; Solutions." />
+  <meta name="twitter:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"DV Open Tools","url":"https://dataverseopentools.github.io/","potentialAction":{"@type":"SearchAction","target":"https://dataverseopentools.github.io/guides/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"SoftwareApplication","name":"DV Open Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser, macOS, Windows, Linux)","description":"39 zero-dependency, single-file HTML developer tools for Microsoft Dataverse and Power Platform inside one unified tabbed workbench.","url":"https://dataverseopentools.github.io/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is DV Open Tools different from desktop tools like XrmToolBox?","acceptedAnswer":{"@type":"Answer","text":"DV Open Tools runs directly in any modern browser across macOS, Linux, and Windows with zero installation or NuGet dependencies. You can upload tools into Dynamics 365 as Web Resources or run from GitHub Pages paired with a local proxy."}},{"@type":"Question","name":"Are Dataverse credentials or OAuth tokens stored in the browser?","acceptedAnswer":{"@type":"Answer","text":"No. Inside Power Platform, the workbench uses your active Dynamics 365 browser session. Outside Power Platform, OAuth tokens from pac auth token or az cli stay strictly in your local dev-server process memory and never touch browser storage."}},{"@type":"Question","name":"How does Safe Mode protect production Dataverse environments?","acceptedAnswer":{"@type":"Answer","text":"The Host Security Gateway intercepts every fetch() call from tool iframes. Under Safe Mode (default), read queries execute immediately while POST, PATCH, PUT, and DELETE calls pause for your explicit confirmation."}},{"@type":"Question","name":"How do I deploy DV Open Tools within Dataverse Web Resource size limits?","acceptedAnswer":{"@type":"Answer","text":"Upload the standalone dvot_host.html file and use the Bundle Builder on this page to pack only the tools you need into a single dvot_bundle_*.html file under the 5 MB default Web Resource limit."}}]}]}</script>
   <style>
     :root {
       --bg: #f5f7fb;
@@ -333,6 +344,21 @@
     .bundle-status.ok { color: #0f766e; font-weight: 600; }
     .bundle-status.err { color: #dc2626; font-weight: 600; }
 
+    /* Category Hubs & FAQ */
+    .hub-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .hub-link {
+      font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text-sec);
+    }
+    .hub-link:hover { border-color: var(--brand); color: var(--text); text-decoration: none; }
+    .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .faq-item {
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 11px; padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .faq-item h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .faq-item p { font-size: 13.5px; color: var(--text-sec); }
+
     /* Footer */
     footer {
       padding: 32px 0;
@@ -342,7 +368,7 @@
     .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
 
     @media (max-width: 900px) {
-      .hero-grid, .grid-3 { grid-template-columns: 1fr; }
+      .hero-grid, .grid-3, .faq-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
   </style>
@@ -482,7 +508,7 @@
             <p>Download any single tool HTML, select tools to pack into a single bundle Web Resource, or download all 39 tools together alongside independent <code>dvot_host.html</code>.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a id="download-host-btn" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html" class="btn">⬇️ Download Host (<span id="host-size-lbl">142.1 KB</span>)</a>
+            <a id="download-host-btn" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html" class="btn">⬇️ Download Host (<span id="host-size-lbl">159.8 KB</span>)</a>
             <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn btn-primary">Launch Host Workbench →</a>
           </div>
         </div>
@@ -492,8 +518,21 @@
             <span class="search-ico">🔍</span>
             <input id="tool-search" class="search-input" type="search" placeholder="Filter tools by name, category, or keyword..." />
           </div>
-          <div id="cat-pills" class="cat-pills"></div>
+          <div id="cat-pills" class="cat-pills"><!-- SSR_CATS_START --><button class="cat-pill active" data-cat="All">All (39)</button><button class="cat-pill" data-cat="Configuration">Configuration (4)</button><button class="cat-pill" data-cat="Data">Data (6)</button><button class="cat-pill" data-cat="Diagnostics">Diagnostics (5)</button><button class="cat-pill" data-cat="Extensibility">Extensibility (6)</button><button class="cat-pill" data-cat="Flow">Flow (4)</button><button class="cat-pill" data-cat="Metadata">Metadata (4)</button><button class="cat-pill" data-cat="Query">Query (4)</button><button class="cat-pill" data-cat="Security">Security (4)</button><button class="cat-pill" data-cat="Solutions">Solutions (2)</button><!-- SSR_CATS_END --></div>
         </div>
+
+        <nav class="hub-links" aria-label="Browse tool category pages">
+          <span style="font-size:12.5px;font-weight:600;color:var(--text-sec);align-self:center;">Category Guides:</span>
+          <a class="hub-link" href="categories/query/">🔍 Query</a>
+          <a class="hub-link" href="categories/metadata/">📐 Metadata</a>
+          <a class="hub-link" href="categories/diagnostics/">🕵️ Diagnostics</a>
+          <a class="hub-link" href="categories/flow/">🔄 Flow</a>
+          <a class="hub-link" href="categories/security/">🛡️ Security</a>
+          <a class="hub-link" href="categories/data/">📊 Data</a>
+          <a class="hub-link" href="categories/extensibility/">🧩 Extensibility</a>
+          <a class="hub-link" href="categories/configuration/">⚙️ Configuration</a>
+          <a class="hub-link" href="categories/solutions/">📦 Solutions</a>
+        </nav>
 
         <div class="bundle-bar" aria-label="Tool Bundle Builder">
           <div class="bundle-row">
@@ -507,7 +546,7 @@
             <div class="bundle-right">
               <input id="bundle-name" class="bundle-name-input" type="text" value="dvot_bundle_custom" title="Web Resource filename prefix (saved as .html)" aria-label="Bundle filename" />
               <button type="button" id="btn-dl-selected" class="btn btn-sm btn-primary" disabled>📦 Download Selected (<span id="btn-sel-size">0 KB</span>)</button>
-              <button type="button" id="btn-dl-all" class="btn btn-sm btn-primary">📥 Download Complete Bundle (<span id="all-size-lbl">~766 KB</span>)</button>
+              <button type="button" id="btn-dl-all" class="btn btn-sm btn-primary">📥 Download Complete Bundle (<span id="all-size-lbl">~1.10 MB</span>)</button>
             </div>
           </div>
           <div class="size-meter" title="Estimated bundle size vs Dataverse 5 MB default Web Resource limit">
@@ -516,7 +555,1051 @@
           <div id="bundle-status" class="bundle-status">Tip: Upload independent <code>dvot_host.html</code> + one <code>dvot_bundle_*.html</code> file into Dataverse (or import the bundle directly in Host via <strong>Load Tool from File</strong>).</div>
         </div>
 
-        <div id="tools-grid" class="tools-grid"></div>
+        <div id="tools-grid" class="tools-grid"><!-- SSR_TOOLS_START -->
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🗺️</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">App &amp; Sitemap Auditor</span>
+                  <span class="tool-cat">Configuration</span>
+                  <span class="tool-size">10.1 KB</span>
+                </div>
+                <p class="tool-desc">Inspect Model-Driven Apps (appmodules), assigned Security Roles, app components, and parsed SiteMap XML navigation trees (Area → Group → SubArea &amp; privileges).</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="app-sitemap" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_appsitemap.html">dvot_appsitemap.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/app-sitemap/" title="Read user guide for App &amp; Sitemap Auditor">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_appsitemap.html" download="dvot_appsitemap.html" title="Download single HTML file (10.1 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=app-sitemap">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">⚙️</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Environment Variables</span>
+                  <span class="tool-cat">Configuration</span>
+                  <span class="tool-size">11.9 KB</span>
+                </div>
+                <p class="tool-desc">Inspect Default vs Current Environment Variable values, validate JSON configs, spot missing values, and safely update overrides.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="env-vars" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_envvars.html">dvot_envvars.html · v1.1.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/env-vars/" title="Read user guide for Environment Variables">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_envvars.html" download="dvot_envvars.html" title="Download single HTML file (11.9 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=env-vars">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🔭</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Personal Views</span>
+                  <span class="tool-cat">Configuration</span>
+                  <span class="tool-size">101.5 KB</span>
+                </div>
+                <p class="tool-desc">Discover, run FetchXML + LayoutXML, edit XML, manage sharing (GrantAccess/RevokeAccess), reassign, clone to users, or promote personal views, charts, and dashboards to System Views across all enabled users.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="personal-views" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_personalviews.html">dvot_personalviews.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/personal-views/" title="Read user guide for Personal Views">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_personalviews.html" download="dvot_personalviews.html" title="Download single HTML file (101.5 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=personal-views">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">👤</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">User Settings &amp; Views</span>
+                  <span class="tool-cat">Configuration</span>
+                  <span class="tool-size">20.9 KB</span>
+                </div>
+                <p class="tool-desc">Inspect and bulk-update User Settings (paging limit, timezone, UI language) and manage or reassign user-owned Personal Views and Personal Dashboards.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="user-settings" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_usersettings.html">dvot_usersettings.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/user-settings/" title="Read user guide for User Settings &amp; Views">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_usersettings.html" download="dvot_usersettings.html" title="Download single HTML file (20.9 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=user-settings">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">♻️</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Bulk Operations</span>
+                  <span class="tool-cat">Data</span>
+                  <span class="tool-size">10.7 KB</span>
+                </div>
+                <p class="tool-desc">Preview records with FetchXML and execute throttled bulk PATCH, state activation/deactivation, or DELETE operations safely under Host Security Gateway.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="bulk-ops" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_bulkops.html">dvot_bulkops.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/bulk-ops/" title="Read user guide for Bulk Operations">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_bulkops.html" download="dvot_bulkops.html" title="Download single HTML file (10.7 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=bulk-ops">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">📤</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">CSV / JSON Data Importer</span>
+                  <span class="tool-cat">Data</span>
+                  <span class="tool-size">15.4 KB</span>
+                </div>
+                <p class="tool-desc">Load a CSV or JSON file, map columns to Dataverse attributes (with Lookup @odata.bind wrapping, boolean/number parsing, and Alternate Key upserts), dry-run validate, and execute throttled creates or updates.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="data-importer" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_dataimporter.html">dvot_dataimporter.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/data-importer/" title="Read user guide for CSV / JSON Data Importer">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_dataimporter.html" download="dvot_dataimporter.html" title="Download single HTML file (15.4 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=data-importer">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">👯</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Duplicate Rules Auditor</span>
+                  <span class="tool-cat">Data</span>
+                  <span class="tool-size">14.0 KB</span>
+                </div>
+                <p class="tool-desc">Inspect all Dataverse Duplicate Detection Rules, match conditions, operator parameters, case-sensitivity, and test records via RetrieveDuplicates.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="dup-rules" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_duprules.html">dvot_duprules.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/dup-rules/" title="Read user guide for Duplicate Rules Auditor">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_duprules.html" download="dvot_duprules.html" title="Download single HTML file (14.0 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=dup-rules">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🔎</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Record Inspector</span>
+                  <span class="tool-cat">Data</span>
+                  <span class="tool-size">13.4 KB</span>
+                </div>
+                <p class="tool-desc">Inspect all fields (including hidden attributes) on any Dataverse record by pasting a URL or GUID, edit updatable values, or jump to Access Diagnostics.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="record-inspector" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_recordinspector.html">dvot_recordinspector.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/record-inspector/" title="Read user guide for Record Inspector">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_recordinspector.html" download="dvot_recordinspector.html" title="Download single HTML file (13.4 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=record-inspector">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">📊</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Row Counter</span>
+                  <span class="tool-cat">Data</span>
+                  <span class="tool-size">48.4 KB</span>
+                </div>
+                <p class="tool-desc">Count records across Dataverse tables (Total, Active, Inactive, Custom Filter) with HTTP headers inspection &amp; CSV export.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="row-counter" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_rowcounter.html">dvot_rowcounter.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/row-counter/" title="Read user guide for Row Counter">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_rowcounter.html" download="dvot_rowcounter.html" title="Download single HTML file (48.4 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=row-counter">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">💾</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Storage Analyzer</span>
+                  <span class="tool-cat">Data</span>
+                  <span class="tool-size">6.2 KB</span>
+                </div>
+                <p class="tool-desc">Identify Dataverse log and file storage bloat across AsyncOperations, Plugin Traces, Audits, Notes/Attachments, and Bulk Delete jobs.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="storage-analyzer" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_storage.html">dvot_storage.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/storage-analyzer/" title="Read user guide for Storage Analyzer">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_storage.html" download="dvot_storage.html" title="Download single HTML file (6.2 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=storage-analyzer">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🕵️</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Audit History Explorer</span>
+                  <span class="tool-cat">Diagnostics</span>
+                  <span class="tool-size">15.0 KB</span>
+                </div>
+                <p class="tool-desc">Search Dataverse audit logs, run RetrieveRecordChangeHistory on any record, inspect old-vs-new field value diffs via RetrieveAuditDetails, and check which tables have IsAuditEnabled turned on.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="audit-history" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_audithistory.html">dvot_audithistory.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/audit-history/" title="Read user guide for Audit History Explorer">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_audithistory.html" download="dvot_audithistory.html" title="Download single HTML file (15.0 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=audit-history">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🕒</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Environment Timeline</span>
+                  <span class="tool-cat">Diagnostics</span>
+                  <span class="tool-size">157.7 KB</span>
+                </div>
+                <p class="tool-desc">Unified chronological activity and event timeline across Dataverse: Audits, Plugin Traces, Flow Runs, System Jobs, Solution Operations, and Sync Logs.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="env-timeline" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_envtimeline.html">dvot_envtimeline.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/env-timeline/" title="Read user guide for Environment Timeline">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_envtimeline.html" download="dvot_envtimeline.html" title="Download single HTML file (157.7 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=env-timeline">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">📜</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Plugin Trace Logs</span>
+                  <span class="tool-cat">Diagnostics</span>
+                  <span class="tool-size">13.6 KB</span>
+                </div>
+                <p class="tool-desc">Stream and filter Dataverse plugintracelog entries, trace full correlation cascades by depth, inspect stack traces, and spot slow plugins.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="plugin-traces" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_plugintraces.html">dvot_plugintraces.html · v1.1.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/plugin-traces/" title="Read user guide for Plugin Trace Logs">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_plugintraces.html" download="dvot_plugintraces.html" title="Download single HTML file (13.6 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=plugin-traces">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🕸️</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Process Cascade Tracer</span>
+                  <span class="tool-cat">Diagnostics</span>
+                  <span class="tool-size">59.8 KB</span>
+                </div>
+                <p class="tool-desc">Trace multi-hop automation chains across Cloud Flows, Plugins, Webhooks, Classic Workflows, and Business Rules with an interactive Flowchart, Cascade Tree, Edge Table, and loop detection.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="process-chain" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_processchain.html">dvot_processchain.html · v1.1.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/process-chain/" title="Read user guide for Process Cascade Tracer">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_processchain.html" download="dvot_processchain.html" title="Download single HTML file (59.8 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=process-chain">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">⚡</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Table Automation Map</span>
+                  <span class="tool-cat">Diagnostics</span>
+                  <span class="tool-size">10.0 KB</span>
+                </div>
+                <p class="tool-desc">Unified view of every Plugin Step, Business Rule, Classic Workflow, Business Process Flow, Cloud Flow trigger, and Bound Custom API on any Dataverse table.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="table-map" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_tablemap.html">dvot_tablemap.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/table-map/" title="Read user guide for Table Automation Map">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_tablemap.html" download="dvot_tablemap.html" title="Download single HTML file (10.0 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=table-map">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🎀</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Command Bar &amp; Ribbon</span>
+                  <span class="tool-cat">Extensibility</span>
+                  <span class="tool-size">17.2 KB</span>
+                </div>
+                <p class="tool-desc">Inspect Modern Command Bar buttons (appactions Power Fx &amp; JavaScript) and Classic RibbonDiffXml diffs (ribbondiffs) per table.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="ribbon-inspector" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_ribbon.html">dvot_ribbon.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/ribbon-inspector/" title="Read user guide for Command Bar &amp; Ribbon">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_ribbon.html" download="dvot_ribbon.html" title="Download single HTML file (17.2 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=ribbon-inspector">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🧰</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Custom API &amp; Action Runner</span>
+                  <span class="tool-cat">Extensibility</span>
+                  <span class="tool-size">14.1 KB</span>
+                </div>
+                <p class="tool-desc">Browse Custom APIs (with Request Parameters, Response Properties &amp; linked Plugin Types) and Classic Actions, auto-build inputs, execute GET/POST requests, and copy snippets.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="custom-api" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_customapi.html">dvot_customapi.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/custom-api/" title="Read user guide for Custom API &amp; Action Runner">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_customapi.html" download="dvot_customapi.html" title="Download single HTML file (14.1 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=custom-api">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🧩</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Plugin Step Manager</span>
+                  <span class="tool-cat">Extensibility</span>
+                  <span class="tool-size">9.9 KB</span>
+                </div>
+                <p class="tool-desc">Browse registered Plugin Assemblies, Types, SDK Message Processing Steps, and Pre/Post Images, with 1-click step Enable/Disable.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="plugin-manager" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_plugins.html">dvot_plugins.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/plugin-manager/" title="Read user guide for Plugin Step Manager">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_plugins.html" download="dvot_plugins.html" title="Download single HTML file (9.9 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=plugin-manager">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🗂️</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Web Resource Manager</span>
+                  <span class="tool-cat">Extensibility</span>
+                  <span class="tool-size">49.9 KB</span>
+                </div>
+                <p class="tool-desc">Browse Dataverse Web Resources in a virtual folder tree, edit code inline or upload local files, preview images/SVGs, compare diffs, add to solutions, publish via PublishXml, and delete.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="wr-manager" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_wrmanager.html">dvot_wrmanager.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/wr-manager/" title="Read user guide for Web Resource Manager">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_wrmanager.html" download="dvot_wrmanager.html" title="Download single HTML file (49.9 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=wr-manager">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">💻</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Web Resource Search</span>
+                  <span class="tool-cat">Extensibility</span>
+                  <span class="tool-size">17.9 KB</span>
+                </div>
+                <p class="tool-desc">Decode and full-text / regex search across all JavaScript, HTML, CSS, XML, and ResX Web Resources to spot legacy Xrm.Page calls, hardcoded URLs/GUIDs, or field usage.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="wr-code-search" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_wrsearch.html">dvot_wrsearch.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/wr-code-search/" title="Read user guide for Web Resource Search">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_wrsearch.html" download="dvot_wrsearch.html" title="Download single HTML file (17.9 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=wr-code-search">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🪝</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Webhook Inspector</span>
+                  <span class="tool-cat">Extensibility</span>
+                  <span class="tool-size">11.3 KB</span>
+                </div>
+                <p class="tool-desc">Inspect Dataverse Service Endpoints and Webhooks, linked SDK Message Processing Steps, recent Async delivery failures, and build sample RemoteExecutionContext payloads.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="webhook-inspector" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_webhooks.html">dvot_webhooks.html · v1.1.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/webhook-inspector/" title="Read user guide for Webhook Inspector">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_webhooks.html" download="dvot_webhooks.html" title="Download single HTML file (11.3 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=webhook-inspector">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🔗</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Connection Audit</span>
+                  <span class="tool-cat">Flow</span>
+                  <span class="tool-size">7.9 KB</span>
+                </div>
+                <p class="tool-desc">Audit Connection References, map which Cloud Flows depend on each connection, and flag disconnected references or turned-off flows.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="conn-refs" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_connrefs.html">dvot_connrefs.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/conn-refs/" title="Read user guide for Connection Audit">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_connrefs.html" download="dvot_connrefs.html" title="Download single HTML file (7.9 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=conn-refs">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">📅</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Flow Calendar</span>
+                  <span class="tool-cat">Flow</span>
+                  <span class="tool-size">67.8 KB</span>
+                </div>
+                <p class="tool-desc">Visualise Power Automate cloud flow run history across a 7-day hourly timeline with response headers inspection.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="flow-calendar" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_flowcalendar.html">dvot_flowcalendar.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/flow-calendar/" title="Read user guide for Flow Calendar">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_flowcalendar.html" download="dvot_flowcalendar.html" title="Download single HTML file (67.8 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=flow-calendar">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🧬</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Flow CodeView Reader</span>
+                  <span class="tool-cat">Flow</span>
+                  <span class="tool-size">82.1 KB</span>
+                </div>
+                <p class="tool-desc">Decode Cloud Flow clientdata or Peek-Code JSON into a readable action tree by resolving OptionSet integer codes to labels and GUIDs to actual Dataverse record names.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="flow-codeview" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_flowcodeview.html">dvot_flowcodeview.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/flow-codeview/" title="Read user guide for Flow CodeView Reader">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_flowcodeview.html" download="dvot_flowcodeview.html" title="Download single HTML file (82.1 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=flow-codeview">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">⏰</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Scheduled Flows</span>
+                  <span class="tool-cat">Flow</span>
+                  <span class="tool-size">50.4 KB</span>
+                </div>
+                <p class="tool-desc">List all Scheduled Power Automate Cloud Flows by Solution with decoded recurrence timing, time zone, state, and a chronological Timeline view of upcoming runs.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="flow-schedules" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_flowschedules.html">dvot_flowschedules.html · v1.1.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/flow-schedules/" title="Read user guide for Scheduled Flows">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_flowschedules.html" download="dvot_flowschedules.html" title="Download single HTML file (50.4 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=flow-schedules">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">📐</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">ERD Visualizer</span>
+                  <span class="tool-cat">Metadata</span>
+                  <span class="tool-size">10.8 KB</span>
+                </div>
+                <p class="tool-desc">Select Dataverse tables to render an interactive pure-SVG Entity-Relationship diagram (1:N, N:1, N:N), export SVG, or copy Mermaid erDiagram.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="erd-visualizer" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_erd.html">dvot_erd.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/erd-visualizer/" title="Read user guide for ERD Visualizer">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_erd.html" download="dvot_erd.html" title="Download single HTML file (10.8 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=erd-visualizer">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">📋</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Form &amp; View XML</span>
+                  <span class="tool-cat">Metadata</span>
+                  <span class="tool-size">10.9 KB</span>
+                </div>
+                <p class="tool-desc">Audit FormXML JavaScript libraries, OnLoad/OnSave/OnChange handlers, tabs &amp; fields, plus SavedQuery view layouts and FetchXML.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="form-view" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_formview.html">dvot_formview.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/form-view/" title="Read user guide for Form &amp; View XML">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_formview.html" download="dvot_formview.html" title="Download single HTML file (10.9 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=form-view">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🌍</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Label Explorer</span>
+                  <span class="tool-cat">Metadata</span>
+                  <span class="tool-size">6.6 KB</span>
+                </div>
+                <p class="tool-desc">Inspect localized Display Labels across all provisioned Dataverse languages (RetrieveProvisionedLanguages) for Tables and Columns, and export translation CSVs.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="label-explorer" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_labels.html">dvot_labels.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/label-explorer/" title="Read user guide for Label Explorer">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_labels.html" download="dvot_labels.html" title="Download single HTML file (6.6 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=label-explorer">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">📖</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Schema Browser</span>
+                  <span class="tool-cat">Metadata</span>
+                  <span class="tool-size">20.7 KB</span>
+                </div>
+                <p class="tool-desc">Explore Dataverse EntityDefinitions, columns, OptionSet integer mappings, relationships, keys, and Global Option Sets.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="schema-browser" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_schemabrowser.html">dvot_schemabrowser.html · v1.1.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/schema-browser/" title="Read user guide for Schema Browser">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_schemabrowser.html" download="dvot_schemabrowser.html" title="Download single HTML file (20.7 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=schema-browser">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🔍</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">FetchXML Runner</span>
+                  <span class="tool-cat">Query</span>
+                  <span class="tool-size">20.1 KB</span>
+                </div>
+                <p class="tool-desc">Execute FetchXML queries (with paging-cookie pagination, aggregates, $batch fallback, XML formatting, JS/Xrm snippets, and CSV/JSON export).</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="fetchxml-playground" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_fetchxml.html">dvot_fetchxml.html · v1.2.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/fetchxml-playground/" title="Read user guide for FetchXML Runner">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_fetchxml.html" download="dvot_fetchxml.html" title="Download single HTML file (20.1 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=fetchxml-playground">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🌐</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">OData Web API</span>
+                  <span class="tool-cat">Query</span>
+                  <span class="tool-size">18.2 KB</span>
+                </div>
+                <p class="tool-desc">Execute GET, POST, PATCH, PUT, and DELETE Dataverse OData Web API requests with custom headers, JSON body editor, @odata.nextLink paging, JS/C# code snippets, and CSV/JSON export.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="webapi-playground" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_webapi.html">dvot_webapi.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/webapi-playground/" title="Read user guide for OData Web API">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_webapi.html" download="dvot_webapi.html" title="Download single HTML file (18.2 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=webapi-playground">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🗄️</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">SQL Query</span>
+                  <span class="tool-cat">Query</span>
+                  <span class="tool-size">27.3 KB</span>
+                </div>
+                <p class="tool-desc">Execute read-only T-SQL SELECT queries via Dataverse Web API (?sql=), auto-resolve FROM tables, expand SELECT * from metadata, follow @odata.nextLink paging, generate snippets, and export CSV/JSON.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="sql-playground" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_sql.html">dvot_sql.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/sql-playground/" title="Read user guide for SQL Query">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_sql.html" download="dvot_sql.html" title="Download single HTML file (27.3 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=sql-playground">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🧱</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Visual FetchXML Builder</span>
+                  <span class="tool-cat">Query</span>
+                  <span class="tool-size">31.4 KB</span>
+                </div>
+                <p class="tool-desc">Build Dataverse FetchXML visually (tables, columns, link-entity joins, AND/OR filters, ordering, aggregates) or reverse-parse FetchXML, preview rows, and send to FetchXML Runner or SQL Query.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="fetchxml-builder" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_fetchxmlbuilder.html">dvot_fetchxmlbuilder.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/fetchxml-builder/" title="Read user guide for Visual FetchXML Builder">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_fetchxmlbuilder.html" download="dvot_fetchxmlbuilder.html" title="Download single HTML file (31.4 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=fetchxml-builder">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🛡️</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Access Diagnostics</span>
+                  <span class="tool-cat">Security</span>
+                  <span class="tool-size">15.0 KB</span>
+                </div>
+                <p class="tool-desc">Diagnose effective record permissions via RetrievePrincipalAccess and inspect Security Roles, Team memberships, and record ownership.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="access-checker" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_accesschecker.html">dvot_accesschecker.html · v1.1.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/access-checker/" title="Read user guide for Access Diagnostics">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_accesschecker.html" download="dvot_accesschecker.html" title="Download single HTML file (15.0 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=access-checker">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🏢</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">BU &amp; Queue Explorer</span>
+                  <span class="tool-cat">Security</span>
+                  <span class="tool-size">16.1 KB</span>
+                </div>
+                <p class="tool-desc">Visualize Business Unit hierarchy trees, default teams &amp; divisions, plus inspect Public/Private Queues, email routing, and queue members.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="bu-queues" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_buqueues.html">dvot_buqueues.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/bu-queues/" title="Read user guide for BU &amp; Queue Explorer">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_buqueues.html" download="dvot_buqueues.html" title="Download single HTML file (16.1 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=bu-queues">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🔐</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Column Security Profiles</span>
+                  <span class="tool-cat">Security</span>
+                  <span class="tool-size">12.7 KB</span>
+                </div>
+                <p class="tool-desc">Compare Field Level Security permissions (Read / Create / Update) across Column Security Profiles, discover secured columns (IsSecured eq true), edit permissions, and inspect assigned users &amp; teams.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="field-security" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_fieldsecurity.html">dvot_fieldsecurity.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/field-security/" title="Read user guide for Column Security Profiles">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_fieldsecurity.html" download="dvot_fieldsecurity.html" title="Download single HTML file (12.7 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=field-security">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">🎭</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Role Matrix</span>
+                  <span class="tool-cat">Security</span>
+                  <span class="tool-size">8.3 KB</span>
+                </div>
+                <p class="tool-desc">Compare Dataverse Security Role table privileges side-by-side (Create, Read, Write, Delete, Append, Assign, Share) and export security audit CSVs.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="role-matrix" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_rolematrix.html">dvot_rolematrix.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/role-matrix/" title="Read user guide for Role Matrix">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_rolematrix.html" download="dvot_rolematrix.html" title="Download single HTML file (8.3 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=role-matrix">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">📦</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Solution Inspector &amp; History</span>
+                  <span class="tool-cat">Solutions</span>
+                  <span class="tool-size">13.3 KB</span>
+                </div>
+                <p class="tool-desc">Browse Dataverse Solutions, inspect Solution Components, run RetrieveMissingDependencies, audit Solution History / ImportJobs, and trigger ExportSolution ZIP downloads.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="solution-inspector" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_solutioninspector.html">dvot_solutioninspector.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/solution-inspector/" title="Read user guide for Solution Inspector &amp; History">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_solutioninspector.html" download="dvot_solutioninspector.html" title="Download single HTML file (13.3 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=solution-inspector">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">📦</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Solution Layers</span>
+                  <span class="tool-cat">Solutions</span>
+                  <span class="tool-size">14.6 KB</span>
+                </div>
+                <p class="tool-desc">Inspect managed vs Active unmanaged solution component layers (msdyn_componentlayer) and diagnose delete blockers via RetrieveDependenciesForDelete.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="solution-layers" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_solutionlayers.html">dvot_solutionlayers.html · v1.1.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/solution-layers/" title="Read user guide for Solution Layers">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_solutionlayers.html" download="dvot_solutionlayers.html" title="Download single HTML file (14.6 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=solution-layers">Open →</a>
+            </div>
+          </div>
+        </article>
+        <!-- SSR_TOOLS_END --></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Frequently Asked Questions</h2>
+            <p>How DV Open Tools works across Dynamics 365 Web Resources, macOS, Windows, and Linux.</p>
+          </div>
+        </div>
+        <div class="faq-grid">
+          <article class="faq-item">
+            <h3>How is DV Open Tools different from desktop tools like XrmToolBox?</h3>
+            <p>DV Open Tools runs directly in any modern browser across macOS, Linux, and Windows with zero installation or NuGet packages. Tools can run straight inside Dynamics 365 as Web Resources or externally through a lightweight local proxy.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Are Dataverse credentials or OAuth tokens stored in the browser?</h3>
+            <p>No. Inside Power Platform, the workbench uses your active Dynamics 365 session. Outside Power Platform, OAuth tokens from <code>pac auth token</code> or <code>az cli</code> stay strictly inside your local <code>dev-server</code> process memory.</p>
+          </article>
+          <article class="faq-item">
+            <h3>How does Safe Mode protect production Dataverse environments?</h3>
+            <p>The Host Security Gateway intercepts every <code>fetch()</code> call from tool iframes. Under <strong>Safe Mode</strong> (default), read queries run immediately while <code>POST</code>, <code>PATCH</code>, <code>PUT</code>, and <code>DELETE</code> operations pause for your explicit review.</p>
+          </article>
+          <article class="faq-item">
+            <h3>How do I deploy within Dataverse's 5 MB Web Resource limit?</h3>
+            <p>Upload the standalone <code>dvot_host.html</code> file and use the <strong>Bundle Builder</strong> above to pack only the tools you want into a single <code>dvot_bundle_*.html</code> Web Resource well under 5 MB.</p>
+          </article>
+        </div>
       </div>
     </section>
   </main>
@@ -536,7 +1619,7 @@
   </footer>
 
   <script>
-    let HOST_SIZE_BYTES = 162821;
+    let HOST_SIZE_BYTES = 163631;
     const DATAVERSE_DEFAULT_WR_LIMIT = 5 * 1024 * 1024;
     const CORE_BASE = (() => {
       const qp = new URLSearchParams(location.search).get('core');
