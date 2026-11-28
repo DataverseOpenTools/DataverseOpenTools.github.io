@@ -30,7 +30,7 @@
 
   <!-- Main Headline -->
   <text x="76" y="242" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="60" font-weight="800" letter-spacing="-1">Dataverse Open Tools</text>
-  <text x="76" y="304" fill="#d8e6f8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="32" font-weight="600">39 Zero-Trust Tools for Microsoft Dataverse</text>
+  <text x="76" y="304" fill="#d8e6f8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="32" font-weight="600">Zero-Trust Tools for Microsoft Dataverse</text>
   <text x="76" y="352" fill="#9fb0c7" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="24" font-weight="400">Run in Dynamics 365 as Web Resources or locally via PowerShell, .NET &amp; Node.js proxy</text>
 
   <!-- Feature Pills Row 1 -->

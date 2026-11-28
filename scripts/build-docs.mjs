@@ -931,6 +931,9 @@ function syncHomeHtml(orderedTools, guides, categories) {
     /<!-- SSR_TOOLS_START -->[\s\S]*?<!-- SSR_TOOLS_END -->/,
     `<!-- SSR_TOOLS_START -->${ssrCards}\n        <!-- SSR_TOOLS_END -->`
   );
+  html = html.replace(/(<strong id="hero-tools-count">)[^<]*(<\/strong>)/, `$1${orderedTools.length}$2`);
+  html = html.replace(/(<span id="tools-count">)[^<]*(<\/span>)/, `$1${orderedTools.length}$2`);
+  html = html.replace(/(<span id="all-count">)[^<]*(<\/span>)/, `$1${orderedTools.length}$2`);
 
   if (fs.existsSync(CORE_SITE_META_PATH)) {
     const meta = JSON.parse(fs.readFileSync(CORE_SITE_META_PATH, 'utf8'));
