@@ -408,7 +408,7 @@
             <a href="#local-proxy" class="btn btn-lg">Local Proxy Setup</a>
           </div>
           <div class="hero-stats">
-            <span><strong id="hero-tools-count">39</strong> Built-in Tools</span>
+            <span><strong id="hero-tools-count">40</strong> Built-in Tools</span>
             <span><strong>0</strong> Build Steps</span>
             <span><strong>Zero Trust</strong> Security Gateway</span>
             <span><strong>0</strong> Tokens in Browser</span>
@@ -504,7 +504,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Included Tools (<span id="tools-count">39</span>)</h2>
+            <h2>Included Tools (<span id="tools-count">40</span>)</h2>
             <p>Download any single tool HTML, select tools to pack into a single bundle Web Resource, or download the full suite together alongside independent <code>dvot_host.html</code>.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -518,7 +518,7 @@
             <span class="search-ico">🔍</span>
             <input id="tool-search" class="search-input" type="search" placeholder="Filter tools by name, category, or keyword..." />
           </div>
-          <div id="cat-pills" class="cat-pills"><!-- SSR_CATS_START --><button class="cat-pill active" data-cat="All">All (39)</button><button class="cat-pill" data-cat="Configuration">Configuration (4)</button><button class="cat-pill" data-cat="Data">Data (6)</button><button class="cat-pill" data-cat="Diagnostics">Diagnostics (5)</button><button class="cat-pill" data-cat="Extensibility">Extensibility (6)</button><button class="cat-pill" data-cat="Flow">Flow (4)</button><button class="cat-pill" data-cat="Metadata">Metadata (4)</button><button class="cat-pill" data-cat="Query">Query (4)</button><button class="cat-pill" data-cat="Security">Security (4)</button><button class="cat-pill" data-cat="Solutions">Solutions (2)</button><!-- SSR_CATS_END --></div>
+          <div id="cat-pills" class="cat-pills"><!-- SSR_CATS_START --><button class="cat-pill active" data-cat="All">All (40)</button><button class="cat-pill" data-cat="Configuration">Configuration (4)</button><button class="cat-pill" data-cat="Data">Data (6)</button><button class="cat-pill" data-cat="Diagnostics">Diagnostics (5)</button><button class="cat-pill" data-cat="Extensibility">Extensibility (6)</button><button class="cat-pill" data-cat="Flow">Flow (5)</button><button class="cat-pill" data-cat="Metadata">Metadata (4)</button><button class="cat-pill" data-cat="Query">Query (4)</button><button class="cat-pill" data-cat="Security">Security (4)</button><button class="cat-pill" data-cat="Solutions">Solutions (2)</button><!-- SSR_CATS_END --></div>
         </div>
 
         <nav class="hub-links" aria-label="Browse tool category pages">
@@ -538,7 +538,7 @@
           <div class="bundle-row">
             <div class="bundle-left">
               <strong>📦 Bundle Builder</strong>
-              <button type="button" id="btn-sel-all" class="btn btn-sm">Select All (<span id="all-count">39</span>)</button>
+              <button type="button" id="btn-sel-all" class="btn btn-sm">Select All (<span id="all-count">40</span>)</button>
               <button type="button" id="btn-sel-filtered" class="btn btn-sm">Select Filtered</button>
               <button type="button" id="btn-sel-none" class="btn btn-sm">Clear</button>
               <span id="bundle-size-pill" class="size-pill">0 selected · 0 KB</span>
@@ -1183,6 +1183,32 @@
         <article class="tool-card">
           <div>
             <div class="tool-top">
+              <div class="tool-ico">⚖️</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Flow State Diff</span>
+                  <span class="tool-cat">Flow</span>
+                  <span class="tool-size">53.1 KB</span>
+                </div>
+                <p class="tool-desc">Snapshot Cloud Flow states before deployment and run a 3-pass semantic diff (Turned Off, Turned On, Renamed, Replaced Same-Name, Added, Removed) against live Dataverse or timestamped JSON backups.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="flow-state-diff" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_flowstatediff.html">dvot_flowstatediff.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/flow-state-diff/" title="Read user guide for Flow State Diff">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_flowstatediff.html" download="dvot_flowstatediff.html" title="Download single HTML file (53.1 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=flow-state-diff">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
               <div class="tool-ico">⏰</div>
               <div>
                 <div class="tool-title-row">
@@ -1666,6 +1692,7 @@
       { id: 'env-timeline', file: 'tools/dvot_envtimeline.html', name: 'Environment Timeline', icon: '🕒', category: 'Diagnostics', version: '1.0.0', sizeBytes: 161523, description: 'Unified chronological activity and event timeline across Dataverse: Audits, Plugin Traces, Flow Runs, System Jobs, Solution Operations, and Sync Logs.' },
       { id: 'flow-calendar', file: 'tools/dvot_flowcalendar.html', name: 'Flow Calendar', icon: '📅', category: 'Flow', version: '1.0.0', sizeBytes: 69456, description: 'Visualise Power Automate cloud flow run history across a 7-day hourly timeline with response headers inspection.' },
       { id: 'flow-schedules', file: 'tools/dvot_flowschedules.html', name: 'Scheduled Flows', icon: '⏰', category: 'Flow', version: '1.1.0', sizeBytes: 51634, description: 'List all Scheduled Power Automate Cloud Flows by Solution with decoded recurrence timing, time zone, state, and a chronological Timeline view of upcoming runs.' },
+      { id: 'flow-state-diff', file: 'tools/dvot_flowstatediff.html', name: 'Flow State Diff', icon: '⚖️', category: 'Flow', version: '1.0.0', sizeBytes: 54340, description: 'Snapshot Cloud Flow states before deployment and run a 3-pass semantic diff (Turned Off, Turned On, Renamed, Replaced Same-Name, Added, Removed) against live Dataverse or timestamped JSON backups.' },
       { id: 'flow-codeview', file: 'tools/dvot_flowcodeview.html', name: 'Flow CodeView Reader', icon: '🧬', category: 'Flow', version: '1.0.0', sizeBytes: 84022, description: 'Decode Cloud Flow clientdata or Peek-Code JSON into a readable action tree by resolving OptionSet integer codes to labels and GUIDs to actual Dataverse record names.' },
       { id: 'conn-refs', file: 'tools/dvot_connrefs.html', name: 'Connection Audit', icon: '🔗', category: 'Flow', version: '1.0.0', sizeBytes: 8094, description: 'Audit Connection References, map which Cloud Flows depend on each connection, and flag disconnected references or turned-off flows.' },
       { id: 'plugin-manager', file: 'tools/dvot_plugins.html', name: 'Plugin Step Manager', icon: '🧩', category: 'Extensibility', version: '1.0.0', sizeBytes: 10148, description: 'Browse registered Plugin Assemblies, Types, SDK Message Processing Steps, and Pre/Post Images, with 1-click step Enable/Disable.' },

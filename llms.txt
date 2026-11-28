@@ -1,6 +1,6 @@
 # Dataverse Open Tools
 
-> 39 free, zero-trust single-file HTML developer tools for Microsoft Dataverse & Power Platform.
+> 40 free, zero-trust single-file HTML developer tools for Microsoft Dataverse & Power Platform.
 
 - Public Site & Bundle Builder: https://dataverseopentools.github.io/
 - All Tool Guides: https://dataverseopentools.github.io/guides/
@@ -43,6 +43,7 @@
 - [Connection Audit](https://dataverseopentools.github.io/tools/conn-refs/) (Flow) — Audit Connection References, map which Cloud Flows depend on each connection, and flag disconnected references or turned-off flows. | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=conn-refs
 - [Flow Calendar](https://dataverseopentools.github.io/tools/flow-calendar/) (Flow) — Visualise Power Automate cloud flow run history across a 7-day hourly timeline with response headers inspection. | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=flow-calendar
 - [Flow CodeView Reader](https://dataverseopentools.github.io/tools/flow-codeview/) (Flow) — Decode Cloud Flow clientdata or Peek-Code JSON into a readable action tree by resolving OptionSet integer codes to labels and GUIDs to actual Dataverse record names. | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=flow-codeview
+- [Flow State Diff](https://dataverseopentools.github.io/tools/flow-state-diff/) (Flow) — Snapshot Cloud Flow states before deployment and run a 3-pass semantic diff (Turned Off, Turned On, Renamed, Replaced Same-Name, Added, Removed) against live Dataverse or timestamped JSON backups. | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=flow-state-diff
 - [Scheduled Flows](https://dataverseopentools.github.io/tools/flow-schedules/) (Flow) — List all Scheduled Power Automate Cloud Flows by Solution with decoded recurrence timing, time zone, state, and a chronological Timeline view of upcoming runs. | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=flow-schedules
 - [ERD Visualizer](https://dataverseopentools.github.io/tools/erd-visualizer/) (Metadata) — Select Dataverse tables to render an interactive pure-SVG Entity-Relationship diagram (1:N, N:1, N:N), export SVG, or copy Mermaid erDiagram. | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=erd-visualizer
 - [Form & View XML](https://dataverseopentools.github.io/tools/form-view/) (Metadata) — Audit FormXML JavaScript libraries, OnLoad/OnSave/OnChange handlers, tabs & fields, plus SavedQuery view layouts and FetchXML. | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=form-view

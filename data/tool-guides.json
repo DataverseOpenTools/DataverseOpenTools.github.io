@@ -609,6 +609,30 @@
     ],
     "related": ["flow-calendar", "conn-refs", "flow-codeview"]
   },
+  "flow-state-diff": {
+    "summary": "Snapshot Cloud Flow (`category eq 5 and type eq 1`) states before a Dataverse deployment, download timestamped JSON backups, and run a 3-pass semantic diff against the live org or another backup to catch accidentally turned-off, renamed, replaced same-name, added, or removed flows.",
+    "prerequisites": [
+      "Read privileges on `workflow`, `solution`, and `solutioncomponent` (when capturing live environment snapshots)."
+    ],
+    "steps": [
+      "Before starting a deployment, optionally pick a Solution scope (`f-solution`) and click `📸 Snapshot & Download` to fetch current Cloud Flow states via OData Web API and save a timestamped `.json` backup (`flow-states_<org>_<scope>_YYYY-MM-DD_HH-mm-ss.json`).",
+      "Load your pre-deployment backup into the **Before (Baseline)** slot (auto-loaded if you just captured it, or drop any `.json` file into `#slot-a`).",
+      "After deployment completes, click `📡 Fetch Live & Compare` on the **After** slot — or drop a second timestamped `.json` backup into `#slot-b` to compare two offline snapshots.",
+      "Review **🚨 Turned Off (`On → Off`)**, **🔄 Replaced (Same Name)**, **🏷️ Renamed**, **⚠️ Turned On**, **➕ Added**, and **➖ Removed** flows, click any row for side-by-side GUID/state details, and export CSV, JSON, or a Markdown deployment sign-off summary."
+    ],
+    "features": [
+      "OData Web API capture (`workflows?$filter=category eq 5 and type eq 1`) with formatted state/status annotations and automatic `@odata.nextLink` paging.",
+      "3-pass semantic matching: Pass 1 matches `workflowid` / `workflowidunique` (detecting state changes and renames), Pass 2 pairs unmatched Before/After flows with the same normalized name (catching replaced flows cleanly), Pass 3 lists added/removed flows.",
+      "Supports comparing **Live vs Backup** or **two previously downloaded timestamped JSON backups** offline without multiple org connections."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Uses read-only `GET` queries against `workflows`, `solutions`, and `solutioncomponents`. Safe under Zero Trust and `--read-only` local proxy profiles.",
+    "tips": [
+      "Capture and download a backup right before importing your solution so even if a flow is deleted and recreated with the same name during deployment, Pass 2 flags whether its state changed from Activated to Draft.",
+      "Check **Show unchanged** when you want positive confirmation that untouched critical flows stayed Activated."
+    ],
+    "related": ["flow-schedules", "conn-refs", "solution-inspector"]
+  },
   "erd-visualizer": {
     "summary": "Select any set of Dataverse tables from `EntityDefinitions` and render an interactive pure-SVG Entity-Relationship Diagram showing `1:N`, `N:1`, and `N:N` relationships, export the diagram as SVG, or copy a Mermaid `erDiagram`.",
     "prerequisites": [

@@ -264,6 +264,17 @@
     "description": "Decode Cloud Flow clientdata or Peek-Code JSON into a readable action tree by resolving OptionSet integer codes to labels and GUIDs to actual Dataverse record names."
   },
   {
+    "id": "flow-state-diff",
+    "wrName": "dvot_flowstatediff.html",
+    "file": "tools/dvot_flowstatediff.html",
+    "name": "Flow State Diff",
+    "icon": "⚖️",
+    "category": "Flow",
+    "version": "1.0.0",
+    "sizeBytes": 54340,
+    "description": "Snapshot Cloud Flow states before deployment and run a 3-pass semantic diff (Turned Off, Turned On, Renamed, Replaced Same-Name, Added, Removed) against live Dataverse or timestamped JSON backups."
+  },
+  {
     "id": "flow-schedules",
     "wrName": "dvot_flowschedules.html",
     "file": "tools/dvot_flowschedules.html",

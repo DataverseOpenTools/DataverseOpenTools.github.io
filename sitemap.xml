@@ -211,6 +211,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://dataverseopentools.github.io/tools/flow-state-diff/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://dataverseopentools.github.io/tools/flow-schedules/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
