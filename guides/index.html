@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tool User Guides (All 39 Dataverse Tools) | DV Open Tools</title>
+  <meta name="description" content="Complete user guides, required Dataverse privileges, step-by-step instructions, and Security Gateway notes for all 39 DV Open Tools." />
+  <link rel="canonical" href="https://dataverseopentools.github.io/guides/" />
+  <style>
+    
+    :root {
+      --bg: #f5f7fb;
+      --bg-elev: #ffffff;
+      --bg-muted: #eef2f8;
+      --text: #162032;
+      --text-sec: #526077;
+      --border: #dce3ee;
+      --brand: #0078d4;
+      --brand-hover: #005a9e;
+      --brand-soft: rgba(0, 120, 212, 0.1);
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --code-bg: #111827;
+      --code-fg: #e5edf8;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #0e141f;
+      --bg-elev: #151e2e;
+      --bg-muted: #1b273b;
+      --text: #eaf0f8;
+      --text-sec: #9fb0c7;
+      --border: #27364e;
+      --brand: #4aa3f3;
+      --brand-hover: #6cb8ff;
+      --brand-soft: rgba(74, 163, 243, 0.15);
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --code-bg: #0a0f18;
+      --code-fg: #dbe6f5;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em; padding: 1px 5px; border-radius: 5px;
+      background: var(--bg-muted); border: 1px solid var(--border);
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+
+    /* Navbar */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 62px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .brand-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: linear-gradient(135deg, #0078d4, #0f766e);
+      color: #fff; display: grid; place-items: center; font-size: 17px;
+      box-shadow: 0 4px 12px rgba(0, 120, 212, 0.25);
+    }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 13.5px; font-weight: 500; }
+    .nav-links a { color: var(--text-sec); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: 8px; font-size: 13.5px; font-weight: 600;
+      padding: 9px 15px; border: 1px solid var(--border);
+      background: var(--bg-elev); color: var(--text);
+      cursor: pointer; transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; border-color: var(--brand); transform: translateY(-1px); }
+    .btn-primary { background: var(--brand); color: #fff; border-color: var(--brand); box-shadow: 0 6px 18px rgba(0, 120, 212, 0.24); }
+    .btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 6px; }
+    .icon-btn { width: 36px; height: 36px; padding: 0; font-size: 16px; }
+
+    /* Breadcrumb */
+    .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--text-sec); margin: 22px 0 14px; }
+    .crumbs span.sep { opacity: 0.5; }
+
+    /* Header hero */
+    .guide-hero {
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px 26px; box-shadow: var(--shadow-sm);
+    }
+    .hero-top { display: flex; align-items: flex-start; gap: 16px; }
+    .tool-hero-ico {
+      width: 54px; height: 54px; border-radius: 13px;
+      background: var(--brand-soft); border: 1px solid var(--border);
+      display: grid; place-items: center; font-size: 28px; flex-shrink: 0;
+    }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--bg-muted); border: 1px solid var(--border); color: var(--text-sec);
+    }
+    .badge-brand { background: var(--brand-soft); border-color: transparent; color: var(--brand); }
+    .badge-safe { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+    .badge-write { background: var(--warn-soft); border-color: transparent; color: var(--warn); }
+    h1 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 10px; }
+    .lead { font-size: 15.5px; color: var(--text-sec); max-width: 820px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+    /* Jump bar */
+    .jump-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0;
+    }
+    .jump-link {
+      font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+      background: var(--bg-elev); border: 1px solid var(--border); color: var(--text-sec);
+    }
+    .jump-link:hover { color: var(--text); border-color: var(--brand); text-decoration: none; }
+
+    /* Content cards */
+    .guide-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 28px; }
+    .card {
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow-sm);
+    }
+    .card h2 { font-size: 18px; font-weight: 750; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .step-list { list-style: none; display: flex; flex-direction: column; gap: 12px; counter-reset: step; }
+    .step-list li {
+      counter-increment: step; display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 14px; border-radius: 9px; background: var(--bg); border: 1px solid var(--border);
+    }
+    .step-list li::before {
+      content: counter(step); width: 26px; height: 26px; border-radius: 50%;
+      background: var(--brand); color: #fff; font-size: 12.5px; font-weight: 700;
+      display: grid; place-items: center; flex-shrink: 0; margin-top: 1px;
+    }
+    .bullet-list { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .bullet-list li { color: var(--text); }
+    .security-box {
+      padding: 14px 16px; border-radius: 9px;
+      background: var(--bg); border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .security-box.write { border-left-color: var(--warn); }
+
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .rel-card {
+      display: flex; flex-direction: column; gap: 6px; padding: 14px;
+      border-radius: 10px; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    }
+    .rel-card:hover { border-color: var(--brand); text-decoration: none; }
+    .rel-title { font-weight: 700; font-size: 14.5px; display: flex; align-items: center; gap: 7px; }
+    .rel-desc { font-size: 12.5px; color: var(--text-sec); }
+
+    .pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 12px 0 36px; }
+    footer { padding: 28px 0; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-sec); }
+    .footer-inner { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .hero-top { flex-direction: column; }
+    }
+
+    .guides-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 20px 0 16px; }
+    .search-box { flex: 1; min-width: 240px; max-width: 380px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text); font-size: 13.5px; outline: none; }
+    .search-box:focus { border-color: var(--brand); }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cat-btn { padding: 6px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-sec); cursor: pointer; }
+    .cat-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .guides-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .guide-card { display: flex; flex-direction: column; justify-content: space-between; padding: 18px; }
+    .guide-card.hidden { display: none; }
+  </style>
+</head>
+<body>
+  
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="../" class="brand">
+        <span class="brand-icon">⚡</span>
+        <span>DV Open Tools</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../#how-it-works">How It Works</a>
+        <a href="../#tools">Tools Catalog</a>
+        <a href="../guides/" class="active">Tool Guides</a>
+        <a href="https://github.com/DataverseOpenTools/dvot/blob/main/DV-Open-Tools-Developer-Guide.md" target="_blank" rel="noopener">Developer Guide</a>
+        <a href="https://github.com/DataverseOpenTools/dvot/blob/main/tools/dvot_template.html" target="_blank" rel="noopener">Tool Template</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="btn icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">🌙</button>
+        <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn btn-primary">Open Host →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../">Home</a><span class="sep">/</span>
+      <strong>Tool Guides (39)</strong>
+    </nav>
+
+    <section class="guide-hero">
+      <h1>Dataverse Open Tools — User Guides</h1>
+      <p class="lead">Step-by-step documentation, required Dataverse security privileges, Security Gateway notes, and troubleshooting tips for all 39 single-file tools.</p>
+    </section>
+
+    <div class="guides-toolbar">
+      <input id="guide-search" class="search-box" type="search" placeholder="Search 39 tool guides by name, API, or keyword…" />
+      <div class="pill-group" id="guide-cats">
+        <button type="button" class="cat-btn active" data-cat="All">All</button>
+        <button type="button" class="cat-btn" data-cat="Configuration">Configuration</button>
+        <button type="button" class="cat-btn" data-cat="Data">Data</button>
+        <button type="button" class="cat-btn" data-cat="Diagnostics">Diagnostics</button>
+        <button type="button" class="cat-btn" data-cat="Extensibility">Extensibility</button>
+        <button type="button" class="cat-btn" data-cat="Flow">Flow</button>
+        <button type="button" class="cat-btn" data-cat="Metadata">Metadata</button>
+        <button type="button" class="cat-btn" data-cat="Query">Query</button>
+        <button type="button" class="cat-btn" data-cat="Security">Security</button>
+        <button type="button" class="cat-btn" data-cat="Solutions">Solutions</button>
+      </div>
+    </div>
+
+    <div class="guides-grid" id="guides-grid">
+      
+      <article class="card guide-card" data-cat="Configuration" data-mode="read" data-search="app &amp; sitemap auditor configuration inspect model-driven apps (appmodules), assigned security roles, app components, and parsed sitemap xml navigation trees (area → group → subarea &amp; privileges). audit model-driven apps (`appmodules`), inspect assigned security roles, review included app components (`appmodulecomponents`), and browse parsed sitemap xml navigation trees (`area -&gt; group -&gt; subarea`) along with entity/privilege requirements. dvot_appsitemap.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🗺️</span>
+            <h2 style="font-size:16px;margin:0;">App &amp; Sitemap Auditor</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Configuration</span>
+          <span class="badge"><code>dvot_appsitemap.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Inspect Model-Driven Apps (appmodules), assigned Security Roles, app components, and parsed SiteMap XML navigation trees (Area → Group → SubArea &amp; privileges).</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/app-sitemap/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=app-sitemap" data-core-href="dvot_host.html?tool=app-sitemap">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Configuration" data-mode="write" data-search="environment variables configuration inspect default vs current environment variable values, validate json configs, spot missing values, and safely update overrides. compare default vs. current environment variable values (`environmentvariabledefinitions` and `environmentvariablevalues`), validate json-typed configurations, detect missing overrides, and safely edit or create environment overrides. dvot_envvars.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">⚙️</span>
+            <h2 style="font-size:16px;margin:0;">Environment Variables</h2>
+          </div>
+          <span class="badge badge-write">Read + Controlled Write</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Configuration</span>
+          <span class="badge"><code>dvot_envvars.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Inspect Default vs Current Environment Variable values, validate JSON configs, spot missing values, and safely update overrides.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/env-vars/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=env-vars" data-core-href="dvot_host.html?tool=env-vars">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Configuration" data-mode="write" data-search="personal views configuration discover, run fetchxml + layoutxml, edit xml, manage sharing (grantaccess/revokeaccess), reassign, clone to users, or promote personal views, charts, and dashboards to system views across all enabled users. enterprise personal views, charts, and dashboards manager across all enabled dataverse users using `mscrmcallerid` impersonation—discover items, execute fetchxml + layoutxml previews, edit xml, manage sharing (`grantaccess` / `revokeaccess`), reassign, clone across users, or promote to system views. dvot_personalviews.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🔭</span>
+            <h2 style="font-size:16px;margin:0;">Personal Views</h2>
+          </div>
+          <span class="badge badge-write">Read + Controlled Write</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Configuration</span>
+          <span class="badge"><code>dvot_personalviews.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Discover, run FetchXML + LayoutXML, edit XML, manage sharing (GrantAccess/RevokeAccess), reassign, clone to users, or promote personal views, charts, and dashboards to System Views across all enabled users.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/personal-views/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=personal-views" data-core-href="dvot_host.html?tool=personal-views">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Configuration" data-mode="write" data-search="user settings &amp; views configuration inspect and bulk-update user settings (paging limit, timezone, ui language) and manage or reassign user-owned personal views and personal dashboards. inspect and bulk-update dataverse user settings (`usersettingscollection` — paging limit, time zone code, ui language, help language, advanced find mode) and audit or reassign user-owned personal views (`userqueries`) and personal dashboards (`userforms`). dvot_usersettings.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">👤</span>
+            <h2 style="font-size:16px;margin:0;">User Settings &amp; Views</h2>
+          </div>
+          <span class="badge badge-write">Read + Controlled Write</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Configuration</span>
+          <span class="badge"><code>dvot_usersettings.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Inspect and bulk-update User Settings (paging limit, timezone, UI language) and manage or reassign user-owned Personal Views and Personal Dashboards.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/user-settings/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=user-settings" data-core-href="dvot_host.html?tool=user-settings">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Data" data-mode="write" data-search="bulk operations data preview records with fetchxml and execute throttled bulk patch, state activation/deactivation, or delete operations safely under host security gateway. preview dataverse records with fetchxml and execute throttled, row-selected bulk `patch` updates, state activation/deactivation, or `delete` operations under host security gateway. dvot_bulkops.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">♻️</span>
+            <h2 style="font-size:16px;margin:0;">Bulk Operations</h2>
+          </div>
+          <span class="badge badge-write">Write / Destructive Capable</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Data</span>
+          <span class="badge"><code>dvot_bulkops.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Preview records with FetchXML and execute throttled bulk PATCH, state activation/deactivation, or DELETE operations safely under Host Security Gateway.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/bulk-ops/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=bulk-ops" data-core-href="dvot_host.html?tool=bulk-ops">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Data" data-mode="write" data-search="csv / json data importer data load a csv or json file, map columns to dataverse attributes (with lookup @odata.bind wrapping, boolean/number parsing, and alternate key upserts), dry-run validate, and execute throttled creates or updates. load csv files or json arrays, map columns to dataverse attributes (including lookup `@odata.bind` wrapping, boolean/number parsing, and alternate key upserts), run dry-run validation, and execute throttled parallel creates/updates with failed-row csv export. dvot_dataimporter.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">📤</span>
+            <h2 style="font-size:16px;margin:0;">CSV / JSON Data Importer</h2>
+          </div>
+          <span class="badge badge-write">Write Capable</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Data</span>
+          <span class="badge"><code>dvot_dataimporter.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Load a CSV or JSON file, map columns to Dataverse attributes (with Lookup @odata.bind wrapping, boolean/number parsing, and Alternate Key upserts), dry-run validate, and execute throttled creates or updates.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/data-importer/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=data-importer" data-core-href="dvot_host.html?tool=data-importer">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Data" data-mode="read" data-search="duplicate rules auditor data inspect all dataverse duplicate detection rules, match conditions, operator parameters, case-sensitivity, and test records via retrieveduplicates. audit all dataverse duplicate detection rules (`duplicaterules` and `duplicateruleconditions`), inspect base-to-match table conditions, operators, and case-sensitivity settings, and test any published rule against a real record using `retrieveduplicates`. dvot_duprules.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">👯</span>
+            <h2 style="font-size:16px;margin:0;">Duplicate Rules Auditor</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Data</span>
+          <span class="badge"><code>dvot_duprules.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Inspect all Dataverse Duplicate Detection Rules, match conditions, operator parameters, case-sensitivity, and test records via RetrieveDuplicates.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/dup-rules/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=dup-rules" data-core-href="dvot_host.html?tool=dup-rules">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Data" data-mode="write" data-search="record inspector data inspect all fields (including hidden attributes) on any dataverse record by pasting a url or guid, edit updatable values, or jump to access diagnostics. inspect every attribute on any dataverse record—including fields hidden from forms—by pasting a dynamics 365/power apps url or entering table + guid, view both formatted and raw values, edit updatable fields inline via `patch`, or jump directly to access diagnostics. dvot_recordinspector.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🔎</span>
+            <h2 style="font-size:16px;margin:0;">Record Inspector</h2>
+          </div>
+          <span class="badge badge-write">Read + Controlled Write</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Data</span>
+          <span class="badge"><code>dvot_recordinspector.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Inspect all fields (including hidden attributes) on any Dataverse record by pasting a URL or GUID, edit updatable values, or jump to Access Diagnostics.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/record-inspector/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=record-inspector" data-core-href="dvot_host.html?tool=record-inspector">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Data" data-mode="read" data-search="row counter data count records across dataverse tables (total, active, inactive, custom filter) with http headers inspection &amp; csv export. count total, active, and inactive records across dataverse tables using `retrievetotalrecordcount` and fetchxml aggregate counts, filter standard vs. custom tables, inspect http headers, and export csv reports. dvot_rowcounter.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">📊</span>
+            <h2 style="font-size:16px;margin:0;">Row Counter</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Data</span>
+          <span class="badge"><code>dvot_rowcounter.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Count records across Dataverse tables (Total, Active, Inactive, Custom Filter) with HTTP headers inspection &amp; CSV export.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/row-counter/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=row-counter" data-core-href="dvot_host.html?tool=row-counter">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Data" data-mode="read" data-search="storage analyzer data identify dataverse log and file storage bloat across asyncoperations, plugin traces, audits, notes/attachments, and bulk delete jobs. identify dataverse capacity and log bloat across asyncoperations (system jobs), plugin trace logs, audit summary/logs, notes/attachments (`annotations`), email attachments (`activitymimeattachments`), and bulk delete jobs. dvot_storage.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">💾</span>
+            <h2 style="font-size:16px;margin:0;">Storage Analyzer</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Data</span>
+          <span class="badge"><code>dvot_storage.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Identify Dataverse log and file storage bloat across AsyncOperations, Plugin Traces, Audits, Notes/Attachments, and Bulk Delete jobs.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/storage-analyzer/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=storage-analyzer" data-core-href="dvot_host.html?tool=storage-analyzer">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Diagnostics" data-mode="read" data-search="audit history explorer diagnostics search dataverse audit logs, run retrieverecordchangehistory on any record, inspect old-vs-new field value diffs via retrieveauditdetails, and check which tables have isauditenabled turned on. browse recent dataverse audit events (`audits`), run `retrieverecordchangehistory` on any specific record guid, expand old-vs-new attribute diffs via `retrieveauditdetails`, and inspect which tables have `isauditenabled` enabled. dvot_audithistory.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🕵️</span>
+            <h2 style="font-size:16px;margin:0;">Audit History Explorer</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Diagnostics</span>
+          <span class="badge"><code>dvot_audithistory.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Search Dataverse audit logs, run RetrieveRecordChangeHistory on any record, inspect old-vs-new field value diffs via RetrieveAuditDetails, and check which tables have IsAuditEnabled turned on.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/audit-history/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=audit-history" data-core-href="dvot_host.html?tool=audit-history">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Diagnostics" data-mode="read" data-search="environment timeline diagnostics unified chronological activity and event timeline across dataverse: audits, plugin traces, flow runs, system jobs, solution operations, and sync logs. unified chronological event timeline across dataverse—combining audits, plugin trace logs, power automate cloud flow runs, system jobs (`asyncoperations`), solution history (`msdyn_solutionhistories`), import jobs, and sync errors in one filterable window. dvot_envtimeline.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🕒</span>
+            <h2 style="font-size:16px;margin:0;">Environment Timeline</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Diagnostics</span>
+          <span class="badge"><code>dvot_envtimeline.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Unified chronological activity and event timeline across Dataverse: Audits, Plugin Traces, Flow Runs, System Jobs, Solution Operations, and Sync Logs.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/env-timeline/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=env-timeline" data-core-href="dvot_host.html?tool=env-timeline">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Diagnostics" data-mode="read" data-search="plugin trace logs diagnostics stream and filter dataverse plugintracelog entries, trace full correlation cascades by depth, inspect stack traces, and spot slow plugins. stream and filter dataverse `plugintracelogs`, trace full multi-depth correlation cascades by `correlationid`, inspect stack traces &amp; message blocks, spot slow plugins (`min ms`), and export formatted reports. dvot_plugintraces.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">📜</span>
+            <h2 style="font-size:16px;margin:0;">Plugin Trace Logs</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Diagnostics</span>
+          <span class="badge"><code>dvot_plugintraces.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Stream and filter Dataverse plugintracelog entries, trace full correlation cascades by depth, inspect stack traces, and spot slow plugins.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/plugin-traces/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=plugin-traces" data-core-href="dvot_host.html?tool=plugin-traces">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Diagnostics" data-mode="read" data-search="process cascade tracer diagnostics trace multi-hop automation chains across cloud flows, plugins, webhooks, classic workflows, and business rules with an interactive flowchart, cascade tree, edge table, and loop detection. trace multi-hop downstream automation cascades across cloud flows, plugin steps, webhooks, classic workflows, and business rules starting from a table + event + field(s) or a specific flow/workflow—rendered as an interactive svg flowchart, cascade tree, or edge table with loop detection. dvot_processchain.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🕸️</span>
+            <h2 style="font-size:16px;margin:0;">Process Cascade Tracer</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Diagnostics</span>
+          <span class="badge"><code>dvot_processchain.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Trace multi-hop automation chains across Cloud Flows, Plugins, Webhooks, Classic Workflows, and Business Rules with an interactive Flowchart, Cascade Tree, Edge Table, and loop detection.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/process-chain/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=process-chain" data-core-href="dvot_host.html?tool=process-chain">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Diagnostics" data-mode="read" data-search="table automation map diagnostics unified view of every plugin step, business rule, classic workflow, business process flow, cloud flow trigger, and bound custom api on any dataverse table. get an instant, single-screen automation inventory for any dataverse table—listing every plugin step (`sdkmessageprocessingsteps`), business rule, classic workflow, business process flow, cloud flow trigger, and bound custom api. dvot_tablemap.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">⚡</span>
+            <h2 style="font-size:16px;margin:0;">Table Automation Map</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Diagnostics</span>
+          <span class="badge"><code>dvot_tablemap.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Unified view of every Plugin Step, Business Rule, Classic Workflow, Business Process Flow, Cloud Flow trigger, and Bound Custom API on any Dataverse table.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/table-map/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=table-map" data-core-href="dvot_host.html?tool=table-map">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Extensibility" data-mode="read" data-search="command bar &amp; ribbon extensibility inspect modern command bar buttons (appactions power fx &amp; javascript) and classic ribbondiffxml diffs (ribbondiffs) per table. inspect modern command bar buttons (`appactions`, including power fx `visible` formulas and javascript web resource calls) alongside classic `ribbondiffxml` customizations (`ribbondiffs`) per table. dvot_ribbon.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🎀</span>
+            <h2 style="font-size:16px;margin:0;">Command Bar &amp; Ribbon</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Extensibility</span>
+          <span class="badge"><code>dvot_ribbon.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Inspect Modern Command Bar buttons (appactions Power Fx &amp; JavaScript) and Classic RibbonDiffXml diffs (ribbondiffs) per table.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/ribbon-inspector/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=ribbon-inspector" data-core-href="dvot_host.html?tool=ribbon-inspector">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Extensibility" data-mode="write" data-search="custom api &amp; action runner extensibility browse custom apis (with request parameters, response properties &amp; linked plugin types) and classic actions, auto-build inputs, execute get/post requests, and copy snippets. browse all custom apis (`customapis`, with request parameters, response properties, and linked plugin types) and classic custom actions (`workflows`), auto-generate typed request inputs/json payloads, execute `get` functions or `post` actions live, and copy javascript snippets. dvot_customapi.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🧰</span>
+            <h2 style="font-size:16px;margin:0;">Custom API &amp; Action Runner</h2>
+          </div>
+          <span class="badge badge-write">Read + Action Execution</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Extensibility</span>
+          <span class="badge"><code>dvot_customapi.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Browse Custom APIs (with Request Parameters, Response Properties &amp; linked Plugin Types) and Classic Actions, auto-build inputs, execute GET/POST requests, and copy snippets.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/custom-api/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=custom-api" data-core-href="dvot_host.html?tool=custom-api">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Extensibility" data-mode="write" data-search="plugin step manager extensibility browse registered plugin assemblies, types, sdk message processing steps, and pre/post images, with 1-click step enable/disable. browse registered plugin assemblies (`pluginassemblies`), plugin types, sdk message processing steps (`sdkmessageprocessingsteps`), and pre/post images (`sdkmessageprocessingstepimages`), with one-click step enable/disable. dvot_plugins.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🧩</span>
+            <h2 style="font-size:16px;margin:0;">Plugin Step Manager</h2>
+          </div>
+          <span class="badge badge-write">Read + Controlled Write</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Extensibility</span>
+          <span class="badge"><code>dvot_plugins.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Browse registered Plugin Assemblies, Types, SDK Message Processing Steps, and Pre/Post Images, with 1-click step Enable/Disable.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/plugin-manager/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=plugin-manager" data-core-href="dvot_host.html?tool=plugin-manager">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Extensibility" data-mode="write" data-search="web resource manager extensibility browse dataverse web resources in a virtual folder tree, edit code inline or upload local files, preview images/svgs, compare diffs, add to solutions, publish via publishxml, and delete. browse dataverse web resources (`webresourceset`) in a virtual folder tree, edit code inline or replace from local files, preview images/svgs, compare local changes vs. server (`diff vs server`), add to solutions (`addsolutioncomponent`), publish via `publishxml`, and create or delete web resources. dvot_wrmanager.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🗂️</span>
+            <h2 style="font-size:16px;margin:0;">Web Resource Manager</h2>
+          </div>
+          <span class="badge badge-write">Read + Write / Publish / Delete</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Extensibility</span>
+          <span class="badge"><code>dvot_wrmanager.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Browse Dataverse Web Resources in a virtual folder tree, edit code inline or upload local files, preview images/SVGs, compare diffs, add to solutions, publish via PublishXml, and delete.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/wr-manager/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=wr-manager" data-core-href="dvot_host.html?tool=wr-manager">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Extensibility" data-mode="read" data-search="web resource search extensibility decode and full-text / regex search across all javascript, html, css, xml, and resx web resources to spot legacy xrm.page calls, hardcoded urls/guids, or field usage. decode base64 web resource payloads (`webresourceset`) and run full-text or regex searches across javascript, html, css, xml, and resx files to locate legacy `xrm.page` usage, hardcoded org urls/guids, sync xhr, direct web api calls, or debug statements. dvot_wrsearch.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">💻</span>
+            <h2 style="font-size:16px;margin:0;">Web Resource Search</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Extensibility</span>
+          <span class="badge"><code>dvot_wrsearch.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Decode and full-text / regex search across all JavaScript, HTML, CSS, XML, and ResX Web Resources to spot legacy Xrm.Page calls, hardcoded URLs/GUIDs, or field usage.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/wr-code-search/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=wr-code-search" data-core-href="dvot_host.html?tool=wr-code-search">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Extensibility" data-mode="write" data-search="webhook inspector extensibility inspect dataverse service endpoints and webhooks, linked sdk message processing steps, recent async delivery failures, and build sample remoteexecutioncontext payloads. inspect dataverse service endpoints and webhooks (`serviceendpoints`), view linked sdk message processing steps (`serviceendpoint_sdkmessageprocessingstep`), audit recent async delivery failures (`asyncoperations`), generate sample `remoteexecutioncontext` json payloads, and send browser test `post` requests. dvot_webhooks.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🪝</span>
+            <h2 style="font-size:16px;margin:0;">Webhook Inspector</h2>
+          </div>
+          <span class="badge badge-write">Read + Optional External Test POST</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Extensibility</span>
+          <span class="badge"><code>dvot_webhooks.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Inspect Dataverse Service Endpoints and Webhooks, linked SDK Message Processing Steps, recent Async delivery failures, and build sample RemoteExecutionContext payloads.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/webhook-inspector/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=webhook-inspector" data-core-href="dvot_host.html?tool=webhook-inspector">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Flow" data-mode="read" data-search="connection audit flow audit connection references, map which cloud flows depend on each connection, and flag disconnected references or turned-off flows. audit power platform connection references (`connectionreferences`), map which cloud flows (`workflows`) depend on each reference, and flag disconnected references (missing connection id) or turned-off dependent flows. dvot_connrefs.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🔗</span>
+            <h2 style="font-size:16px;margin:0;">Connection Audit</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Flow</span>
+          <span class="badge"><code>dvot_connrefs.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Audit Connection References, map which Cloud Flows depend on each connection, and flag disconnected references or turned-off flows.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/conn-refs/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=conn-refs" data-core-href="dvot_host.html?tool=conn-refs">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Flow" data-mode="read" data-search="flow calendar flow visualise power automate cloud flow run history across a 7-day hourly timeline with response headers inspection. visualize power automate cloud flow run history across an interactive 7-day hourly calendar timeline (`succeeded`, `failed`, `running`, `cancelled`, `timedout`), inspect run details, copy flow/run ids, and view http response headers. dvot_flowcalendar.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">📅</span>
+            <h2 style="font-size:16px;margin:0;">Flow Calendar</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Flow</span>
+          <span class="badge"><code>dvot_flowcalendar.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Visualise Power Automate cloud flow run history across a 7-day hourly timeline with response headers inspection.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/flow-calendar/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=flow-calendar" data-core-href="dvot_host.html?tool=flow-calendar">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Flow" data-mode="read" data-search="flow codeview reader flow decode cloud flow clientdata or peek-code json into a readable action tree by resolving optionset integer codes to labels and guids to actual dataverse record names. decode power automate cloud flow `clientdata` or pasted peek-code json into a readable action tree, automatically resolving dataverse optionset integer codes to display labels and guids to actual record names. dvot_flowcodeview.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🧬</span>
+            <h2 style="font-size:16px;margin:0;">Flow CodeView Reader</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Flow</span>
+          <span class="badge"><code>dvot_flowcodeview.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Decode Cloud Flow clientdata or Peek-Code JSON into a readable action tree by resolving OptionSet integer codes to labels and GUIDs to actual Dataverse record names.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/flow-codeview/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=flow-codeview" data-core-href="dvot_host.html?tool=flow-codeview">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Flow" data-mode="read" data-search="scheduled flows flow list all scheduled power automate cloud flows by solution with decoded recurrence timing, time zone, state, and a chronological timeline view of upcoming runs. list all scheduled power automate cloud flows (`workflows`) grouped with solution info, decode recurrence schedules (frequency, interval, days/hours, time zone, state), and project upcoming run times in a chronological timeline view. dvot_flowschedules.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">⏰</span>
+            <h2 style="font-size:16px;margin:0;">Scheduled Flows</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Flow</span>
+          <span class="badge"><code>dvot_flowschedules.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">List all Scheduled Power Automate Cloud Flows by Solution with decoded recurrence timing, time zone, state, and a chronological Timeline view of upcoming runs.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/flow-schedules/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=flow-schedules" data-core-href="dvot_host.html?tool=flow-schedules">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Metadata" data-mode="read" data-search="erd visualizer metadata select dataverse tables to render an interactive pure-svg entity-relationship diagram (1:n, n:1, n:n), export svg, or copy mermaid erdiagram. select any set of dataverse tables from `entitydefinitions` and render an interactive pure-svg entity-relationship diagram showing `1:n`, `n:1`, and `n:n` relationships, export the diagram as svg, or copy a mermaid `erdiagram`. dvot_erd.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">📐</span>
+            <h2 style="font-size:16px;margin:0;">ERD Visualizer</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Metadata</span>
+          <span class="badge"><code>dvot_erd.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Select Dataverse tables to render an interactive pure-SVG Entity-Relationship diagram (1:N, N:1, N:N), export SVG, or copy Mermaid erDiagram.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/erd-visualizer/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=erd-visualizer" data-core-href="dvot_host.html?tool=erd-visualizer">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Metadata" data-mode="read" data-search="form &amp; view xml metadata audit formxml javascript libraries, onload/onsave/onchange handlers, tabs &amp; fields, plus savedquery view layouts and fetchxml. audit dataverse formxml (`systemforms` — javascript libraries, `onload`/`onsave`/`onchange` event handlers, tabs, sections, and read-only fields) alongside system views (`savedqueries` — layout columns, widths, and fetchxml) with one-click launch into fetchxml runner. dvot_formview.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">📋</span>
+            <h2 style="font-size:16px;margin:0;">Form &amp; View XML</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Metadata</span>
+          <span class="badge"><code>dvot_formview.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Audit FormXML JavaScript libraries, OnLoad/OnSave/OnChange handlers, tabs &amp; fields, plus SavedQuery view layouts and FetchXML.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/form-view/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=form-view" data-core-href="dvot_host.html?tool=form-view">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Metadata" data-mode="read" data-search="label explorer metadata inspect localized display labels across all provisioned dataverse languages (retrieveprovisionedlanguages) for tables and columns, and export translation csvs. inspect localized display labels across every provisioned dataverse language (`retrieveprovisionedlanguages`) for tables and columns side-by-side, identify missing translations, and export translation csvs. dvot_labels.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🌍</span>
+            <h2 style="font-size:16px;margin:0;">Label Explorer</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Metadata</span>
+          <span class="badge"><code>dvot_labels.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Inspect localized Display Labels across all provisioned Dataverse languages (RetrieveProvisionedLanguages) for Tables and Columns, and export translation CSVs.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/label-explorer/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=label-explorer" data-core-href="dvot_host.html?tool=label-explorer">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Metadata" data-mode="read" data-search="schema browser metadata explore dataverse entitydefinitions, columns, optionset integer mappings, relationships, keys, and global option sets. explore dataverse `entitydefinitions` across all or custom tables—inspect column logical names, types, max lengths, optionset integer-to-label mappings, alternate keys, `1:n`/`n:1`/`n:n` relationships, global option sets (`globaloptionsetdefinitions`), export schema csvs, or open a starter fetchxml query. dvot_schemabrowser.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">📖</span>
+            <h2 style="font-size:16px;margin:0;">Schema Browser</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Metadata</span>
+          <span class="badge"><code>dvot_schemabrowser.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Explore Dataverse EntityDefinitions, columns, OptionSet integer mappings, relationships, keys, and Global Option Sets.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/schema-browser/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=schema-browser" data-core-href="dvot_host.html?tool=schema-browser">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Query" data-mode="read" data-search="fetchxml runner query execute fetchxml queries (with paging-cookie pagination, aggregates, $batch fallback, xml formatting, js/xrm snippets, and csv/json export). write, format, save, and execute dataverse fetchxml queries with automatic entityset resolution, paging-cookie pagination (`next page →`), aggregate/grouping support, `$batch` fallback for huge queries, javascript/`xrm.webapi` code snippet generation, and csv/json export. dvot_fetchxml.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🔍</span>
+            <h2 style="font-size:16px;margin:0;">FetchXML Runner</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Query</span>
+          <span class="badge"><code>dvot_fetchxml.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Execute FetchXML queries (with paging-cookie pagination, aggregates, $batch fallback, XML formatting, JS/Xrm snippets, and CSV/JSON export).</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/fetchxml-playground/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=fetchxml-playground" data-core-href="dvot_host.html?tool=fetchxml-playground">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Query" data-mode="write" data-search="odata web api query execute get, post, patch, put, and delete dataverse odata web api requests with custom headers, json body editor, @odata.nextlink paging, js/c# code snippets, and csv/json export. compose and execute dataverse odata web api requests (`get`, `post`, `patch`, `put`, `delete`) with custom headers, json body formatting, `@odata.nextlink` pagination, saved presets &amp; history, js/c# code snippets, and csv/json export. dvot_webapi.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🌐</span>
+            <h2 style="font-size:16px;margin:0;">OData Web API</h2>
+          </div>
+          <span class="badge badge-write">Full CRUD (Method-Dependent)</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Query</span>
+          <span class="badge"><code>dvot_webapi.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Execute GET, POST, PATCH, PUT, and DELETE Dataverse OData Web API requests with custom headers, JSON body editor, @odata.nextLink paging, JS/C# code snippets, and CSV/JSON export.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/webapi-playground/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=webapi-playground" data-core-href="dvot_host.html?tool=webapi-playground">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Query" data-mode="read" data-search="sql query query execute read-only t-sql select queries via dataverse web api (?sql=), auto-resolve from tables, expand select * from metadata, follow @odata.nextlink paging, generate snippets, and export csv/json. execute read-only t-sql `select` queries directly against the dataverse web api (`?sql=` endpoint), automatically resolve `from` table entityset names and expand `select *` from `entitydefinitions`, inspect table columns, follow `@odata.nextlink` paging, open in web api, and export csv/json. dvot_sql.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🗄️</span>
+            <h2 style="font-size:16px;margin:0;">SQL Query</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Query</span>
+          <span class="badge"><code>dvot_sql.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Execute read-only T-SQL SELECT queries via Dataverse Web API (?sql=), auto-resolve FROM tables, expand SELECT * from metadata, follow @odata.nextLink paging, generate snippets, and export CSV/JSON.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/sql-playground/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=sql-playground" data-core-href="dvot_host.html?tool=sql-playground">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Query" data-mode="read" data-search="visual fetchxml builder query build dataverse fetchxml visually (tables, columns, link-entity joins, and/or filters, ordering, aggregates) or reverse-parse fetchxml, preview rows, and send to fetchxml runner or sql query. visually construct dataverse fetchxml queries (pick tables, select columns, add `link-entity` joins, build `and`/`or` filter conditions, configure sorting, top n, distinct, and aggregates), reverse-parse existing fetchxml back into the visual ui, preview live rows, and send straight to fetchxml runner or sql query. dvot_fetchxmlbuilder.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🧱</span>
+            <h2 style="font-size:16px;margin:0;">Visual FetchXML Builder</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Query</span>
+          <span class="badge"><code>dvot_fetchxmlbuilder.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Build Dataverse FetchXML visually (tables, columns, link-entity joins, AND/OR filters, ordering, aggregates) or reverse-parse FetchXML, preview rows, and send to FetchXML Runner or SQL Query.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/fetchxml-builder/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=fetchxml-builder" data-core-href="dvot_host.html?tool=fetchxml-builder">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Security" data-mode="read" data-search="access diagnostics security diagnose effective record permissions via retrieveprincipalaccess and inspect security roles, team memberships, and record ownership. diagnose effective dataverse record permissions (`read`, `write`, `delete`, `append`, `appendto`, `assign`, `share`) for any user or team via `retrieveprincipalaccess`, while inspecting record ownership, business unit alignment, security roles, and team memberships. dvot_accesschecker.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🛡️</span>
+            <h2 style="font-size:16px;margin:0;">Access Diagnostics</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Security</span>
+          <span class="badge"><code>dvot_accesschecker.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Diagnose effective record permissions via RetrievePrincipalAccess and inspect Security Roles, Team memberships, and record ownership.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/access-checker/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=access-checker" data-core-href="dvot_host.html?tool=access-checker">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Security" data-mode="read" data-search="bu &amp; queue explorer security visualize business unit hierarchy trees, default teams &amp; divisions, plus inspect public/private queues, email routing, and queue members. visualize the organization's business unit hierarchy tree (`businessunits`) with default teams and divisions, and audit public/private queues (`queues`), email routing settings, and queue members (`queuemembership_association`). dvot_buqueues.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🏢</span>
+            <h2 style="font-size:16px;margin:0;">BU &amp; Queue Explorer</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Security</span>
+          <span class="badge"><code>dvot_buqueues.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Visualize Business Unit hierarchy trees, default teams &amp; divisions, plus inspect Public/Private Queues, email routing, and queue members.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/bu-queues/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=bu-queues" data-core-href="dvot_host.html?tool=bu-queues">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Security" data-mode="write" data-search="column security profiles security compare field level security permissions (read / create / update) across column security profiles, discover secured columns (issecured eq true), edit permissions, and inspect assigned users &amp; teams. compare column-level security (`read` / `create` / `update`) across all column security profiles (`fieldsecurityprofiles` and `fieldpermissions`), scan `entitydefinitions` for all secured columns (`issecured eq true`), edit permissions inline, and inspect assigned users &amp; teams. dvot_fieldsecurity.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🔐</span>
+            <h2 style="font-size:16px;margin:0;">Column Security Profiles</h2>
+          </div>
+          <span class="badge badge-write">Read + Controlled Write</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Security</span>
+          <span class="badge"><code>dvot_fieldsecurity.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Compare Field Level Security permissions (Read / Create / Update) across Column Security Profiles, discover secured columns (IsSecured eq true), edit permissions, and inspect assigned users &amp; teams.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/field-security/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=field-security" data-core-href="dvot_host.html?tool=field-security">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Security" data-mode="read" data-search="role matrix security compare dataverse security role table privileges side-by-side (create, read, write, delete, append, assign, share) and export security audit csvs. compare table-level security privileges (`create`, `read`, `write`, `delete`, `append`, `appendto`, `assign`, `share`) side-by-side between two dataverse security roles (`roles` / `roleprivilegescollection`), highlight differences (`chk-diff`), and export security audit csvs. dvot_rolematrix.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">🎭</span>
+            <h2 style="font-size:16px;margin:0;">Role Matrix</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Security</span>
+          <span class="badge"><code>dvot_rolematrix.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Compare Dataverse Security Role table privileges side-by-side (Create, Read, Write, Delete, Append, Assign, Share) and export security audit CSVs.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/role-matrix/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=role-matrix" data-core-href="dvot_host.html?tool=role-matrix">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Solutions" data-mode="write" data-search="solution inspector &amp; history solutions browse dataverse solutions, inspect solution components, run retrievemissingdependencies, audit solution history / importjobs, and trigger exportsolution zip downloads. browse managed and unmanaged solutions (`solutions`), inspect included solution components (`solutioncomponents`), run `retrievemissingdependencies`, audit solution history (`msdyn_solutionhistories`) and `importjobs` globally or per solution, and trigger `exportsolution` zip downloads. dvot_solutioninspector.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">📦</span>
+            <h2 style="font-size:16px;margin:0;">Solution Inspector &amp; History</h2>
+          </div>
+          <span class="badge badge-write">Read + Controlled Export Action</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Solutions</span>
+          <span class="badge"><code>dvot_solutioninspector.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Browse Dataverse Solutions, inspect Solution Components, run RetrieveMissingDependencies, audit Solution History / ImportJobs, and trigger ExportSolution ZIP downloads.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/solution-inspector/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=solution-inspector" data-core-href="dvot_host.html?tool=solution-inspector">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="card guide-card" data-cat="Solutions" data-mode="read" data-search="solution layers solutions inspect managed vs active unmanaged solution component layers (msdyn_componentlayer) and diagnose delete blockers via retrievedependenciesfordelete. inspect the ordered managed vs. active unmanaged solution component layer stack (`msdyn_componentlayer`) for any component in a solution (or by component guid) and diagnose delete blockers using `retrievedependenciesfordelete` and `retrievedependentcomponents`. dvot_solutionlayers.html">
+        <div class="meta-row" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:22px;">📦</span>
+            <h2 style="font-size:16px;margin:0;">Solution Layers</h2>
+          </div>
+          <span class="badge badge-safe">Read-Only</span>
+        </div>
+        <div class="meta-row" style="margin-top:8px;">
+          <span class="badge badge-brand">Solutions</span>
+          <span class="badge"><code>dvot_solutionlayers.html</code></span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Inspect managed vs Active unmanaged solution component layers (msdyn_componentlayer) and diagnose delete blockers via RetrieveDependenciesForDelete.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../tools/solution-layers/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=solution-layers" data-core-href="dvot_host.html?tool=solution-layers">Open Tool →</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  
+  <footer>
+    <div class="container footer-inner">
+      <div>⚡ <strong>DV Open Tools</strong> · Zero-dependency open workbench for Dataverse</div>
+      <div class="footer-links">
+        <a href="../guides/">All Tool Guides</a>
+        <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html">Host Workbench</a>
+        <a href="https://github.com/DataverseOpenTools/dvot/blob/main/tools/dvot_template.html" target="_blank" rel="noopener">Tool Template</a>
+        <a href="https://github.com/DataverseOpenTools/dvot/blob/main/dev-server/README.md" target="_blank" rel="noopener">Local Proxy Servers</a>
+        <a href="https://github.com/DataverseOpenTools/dvot/blob/main/DV-Open-Tools-Developer-Guide.md" target="_blank" rel="noopener">Developer Guide</a>
+        <a href="https://github.com/DataverseOpenTools/dvot" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </div>
+  </footer>
+  
+  <script>
+    const CORE_BASE = (() => {
+      const qp = new URLSearchParams(location.search).get('core');
+      if (qp) return qp.replace(/\/+$/, '');
+      if (location.hostname.endsWith('.github.io')) return '/dvot';
+      if (location.port === '8787') return '';
+      return 'https://dataverseopentools.github.io/dvot';
+    })();
+    function coreUrl(rel) {
+      const clean = String(rel || '').replace(/^\/+/, '');
+      return CORE_BASE ? CORE_BASE + '/' + clean : clean;
+    }
+    document.querySelectorAll('[data-core-href]').forEach(el => {
+      el.setAttribute('href', coreUrl(el.dataset.coreHref));
+    });
+
+    const themeBtn = document.getElementById('theme-toggle');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeBtn) themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+      try { localStorage.setItem('dvopentools::homeTheme', theme); } catch {}
+    }
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+    }
+    try {
+      const saved = localStorage.getItem('dvopentools::homeTheme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        applyTheme('dark');
+      }
+    } catch {}
+  </script>
+
+  <script>
+    (function () {
+      let activeCat = 'All';
+      const searchEl = document.getElementById('guide-search');
+      const cards = [...document.querySelectorAll('.guide-card')];
+      function applyFilters() {
+        const q = (searchEl.value || '').trim().toLowerCase();
+        for (const c of cards) {
+          const catOk = activeCat === 'All' || c.dataset.cat === activeCat;
+          const qOk = !q || (c.dataset.search || '').includes(q);
+          c.classList.toggle('hidden', !(catOk && qOk));
+        }
+      }
+      searchEl.addEventListener('input', applyFilters);
+      document.querySelectorAll('#guide-cats .cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          document.querySelectorAll('#guide-cats .cat-btn').forEach(b => b.classList.toggle('active', b === btn));
+          applyFilters();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

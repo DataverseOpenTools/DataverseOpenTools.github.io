@@ -1,0 +1,952 @@
+{
+  "app-sitemap": {
+    "summary": "Audit Model-Driven Apps (`appmodules`), inspect assigned Security Roles, review included app components (`appmodulecomponents`), and browse parsed SiteMap XML navigation trees (`Area -> Group -> SubArea`) along with entity/privilege requirements.",
+    "prerequisites": [
+      "Read privilege on Model-Driven Apps (`appmodule`), SiteMaps (`sitemap`), App Module Components (`appmodulecomponent`), and Security Roles (`role`).",
+      "Works both inside Dynamics 365 as a Web Resource and externally via a local `dev-server` proxy."
+    ],
+    "steps": [
+      "Open **App & Sitemap Auditor**; the tool automatically loads all Model-Driven Apps and SiteMaps from the connected environment (use `↻ Reload` to refresh).",
+      "Filter by app display name or unique name using `Search Model-Driven Apps or Sitemaps…`, or pick a standalone SiteMap from `sel-sitemap`.",
+      "Click an app in the left pane to load its metadata, state, assigned Security Roles (`appmoduleroles_association`), and navigation tree.",
+      "Expand **Area → Group → SubArea** nodes to inspect target tables, URLs, client visibility, and configured privileges."
+    ],
+    "features": [
+      "Parses `sitemaps` XML (`sitemapxml`) into an interactive collapsible hierarchy (`Area`, `Group`, `SubArea`).",
+      "Lists all Security Roles mapped to the selected Model-Driven App.",
+      "Displays app component counts and component bindings side-by-side with navigation structure."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Performs only `GET` metadata/query calls against `appmodules`, `sitemaps`, `appmodulecomponents`, and `appmoduleroles_association`. Safe to run under Safe Mode or Zero Trust.",
+    "tips": [
+      "If a newly published app or SiteMap change does not appear immediately, publish customizations in Power Apps and click `↻ Reload`.",
+      "Pair with **Role Matrix** or **Access Diagnostics** when troubleshooting why a user cannot see a specific SubArea."
+    ],
+    "related": ["role-matrix", "form-view", "solution-inspector"]
+  },
+  "env-vars": {
+    "summary": "Compare Default vs. Current Environment Variable values (`environmentvariabledefinitions` and `environmentvariablevalues`), validate JSON-typed configurations, detect missing overrides, and safely edit or create environment overrides.",
+    "prerequisites": [
+      "Read privilege on `environmentvariabledefinition` and `environmentvariablevalue`.",
+      "Write/Create privilege on `environmentvariablevalue` when updating overrides."
+    ],
+    "steps": [
+      "Open **Environment Variables**; definitions and current override rows load automatically (`↻ Refresh` to re-query).",
+      "Filter by schema name, display name, or value, and narrow by variable type (`f-type`) or override status (`f-status`: e.g. missing current value).",
+      "Click `✏️ Edit` on any variable row, enter the new override in `Enter new current value…`, and click `Save Current Value`.",
+      "Click `📥 Export JSON` or `📥 Export CSV` to export the full comparison inventory for release documentation."
+    ],
+    "features": [
+      "Side-by-side Default Value vs. Current Value (Env Override) comparison with missing-override highlighting.",
+      "Inline JSON syntax validation for JSON-typed Environment Variables before saving.",
+      "Exports complete inventory cleanly to JSON or CSV."
+    ],
+    "securityMode": "Read + Controlled Write",
+    "securityNote": "Browsing and exporting are `GET`-only. Clicking `Save Current Value` issues a `POST` (new override) or `PATCH` (existing override) on `environmentvariablevalues`, paused for confirmation in Host Safe Mode.",
+    "tips": [
+      "Avoid editing managed Default Values directly across environments; always set the Current Value override so ALM imports preserve target-environment settings.",
+      "Remember to clear or update dependent Cloud Flow caches if a flow reads Environment Variables only at connection/activation time."
+    ],
+    "related": ["conn-refs", "solution-inspector", "solution-layers"]
+  },
+  "personal-views": {
+    "summary": "Enterprise Personal Views, Charts, and Dashboards manager across all enabled Dataverse users using `MSCRMCallerID` impersonation—discover items, execute FetchXML + LayoutXML previews, edit XML, manage sharing (`GrantAccess` / `RevokeAccess`), reassign, clone across users, or promote to System Views.",
+    "prerequisites": [
+      "Impersonation privilege (`prvActOnBehalfOfAnotherUser` / System Administrator) to query personal items owned by other users via `MSCRMCallerID`.",
+      "All three local proxies (`dev-server.js`, `Program.cs`, `dev-server.ps1`) forward `MSCRMCallerID` and `CallerObjectId` headers automatically.",
+      "Read/Write privileges on `userquery`, `userqueryvisualization`, `userform`, and `savedquery` (for promotion)."
+    ],
+    "steps": [
+      "Select a target user or **All Enabled Users** in the caller/impersonation selector and choose scan concurrency (`sel-concurrency`), then click `↻ Scan / Load` (or `🧪 Sample` to preview offline).",
+      "Switch between `📋 Views`, `📊 Charts`, and `🖼️ Dashboards` tabs and filter by search text (`Name, table, owner, FetchXML, GUID…`), table (`sel-entity`), owner (`sel-owner`), or state (`sel-state`).",
+      "Click any item to inspect its FetchXML/LayoutXML in `📝 XML & Details`, test-execute it via `▶ Run View` (with `sel-run-as` and `sel-page-size`), or inspect who it is shared with in `👥 Sharing` (`RetrieveSharedPrincipalsAndAccess`).",
+      "Use row or bulk actions in `🛠️ Actions` to share (`👥 Bulk Share` / `GrantAccess`), revoke sharing (`RevokeAccess`), reassign owner (`🔄 Bulk Reassign`), `✅ Activate` / `⏸️ Deactivate`, clone to another user, or promote a personal view to a System View (`savedqueries`)."
+    ],
+    "features": [
+      "Multi-user parallel scanner across `userqueries`, `userqueryvisualizations`, and `userforms` using `MSCRMCallerID`.",
+      "Live FetchXML + LayoutXML execution preview with Quick Find / page filter and Open in FetchXML Runner.",
+      "Sharing matrix with `GrantAccess` / `RevokeAccess`, bulk reassign, clone-to-user, and Promote to System View (+ optional Add to Solution & `PublishXml`)."
+    ],
+    "securityMode": "Read + Controlled Write",
+    "securityNote": "Scanning and preview execution use read calls, while `Save XML`, `GrantAccess`, `RevokeAccess`, `Reassign`, `Activate`/`Deactivate`, `Delete`, and `Promote` trigger `POST`/`PATCH`/`DELETE` calls gated by Host Safe Mode.",
+    "tips": [
+      "Start with a single user or moderate concurrency (`3–5`) in very large orgs with thousands of users before scanning all enabled users.",
+      "Use `🧪 Sample` to explore UI capabilities safely before running against production."
+    ],
+    "related": ["user-settings", "fetchxml-playground", "access-checker"]
+  },
+  "user-settings": {
+    "summary": "Inspect and bulk-update Dataverse User Settings (`usersettingscollection` — paging limit, time zone code, UI language, help language, Advanced Find mode) and audit or reassign user-owned Personal Views (`userqueries`) and Personal Dashboards (`userforms`).",
+    "prerequisites": [
+      "System Administrator or Read/Write privileges on `systemuser`, `usersettings`, `userquery`, and `userform`."
+    ],
+    "steps": [
+      "Open **User Settings & Views** to load enabled users alongside their `usersettingscollection` settings and personal views/dashboards (`↻ Refresh` to reload, or `🧪 Sample` for sample data).",
+      "On the `⚙️ User Settings` tab, filter users, select one or more rows, set target `Paging`, `TimeZone Code` (e.g. `190` IST, `85` GMT), `UI Language` (e.g. `1033`), `Help Language`, or `Adv. Find Mode`, and click `💾 Update Selected Users`.",
+      "Switch to `📋 Personal Views & Dashboards`, filter by type (`pv-kind`) or search text, inspect XML via `📄 XML`, or select items and a target user (`reassign-user`) to click `🔁 Reassign Selected`.",
+      "Click `📥 Export CSV` to export the current tab's rows."
+    ],
+    "features": [
+      "Bulk User Settings editor for paging size, locale/LCID, time zone, and Advanced Find preferences.",
+      "Personal View & Dashboard inventory with XML modal preview and ownership reassignment.",
+      "Offline `🧪 Sample` dataset and one-click CSV export."
+    ],
+    "securityMode": "Read + Controlled Write",
+    "securityNote": "Loading and CSV export are `GET`-only. `💾 Update Selected Users` and `🔁 Reassign Selected` send `PATCH` requests to `usersettingscollection`, `userqueries`, or `userforms` under Host Security Gateway confirmation.",
+    "tips": [
+      "For cross-user `MSCRMCallerID` scanning, sharing management (`GrantAccess`/`RevokeAccess`), and promoting personal views to System Views, use the dedicated **Personal Views** tool.",
+      "Standardize `Paging` (rows per page) and `TimeZone Code` for newly onboarded user batches using bulk selection."
+    ],
+    "related": ["personal-views", "bu-queues", "access-checker"]
+  },
+  "bulk-ops": {
+    "summary": "Preview Dataverse records with FetchXML and execute throttled, row-selected bulk `PATCH` updates, state activation/deactivation, or `DELETE` operations under Host Security Gateway.",
+    "prerequisites": [
+      "Read and corresponding Write/Delete privileges on the target table.",
+      "Host Security Gateway set to **Safe Mode** (recommended) or **Audit Only** when running large batches."
+    ],
+    "steps": [
+      "Paste or edit a FetchXML query in `fetch-input` selecting the exact records to target.",
+      "Click `🔍 1. Dry-Run Preview` to execute the FetchXML and load matching records (`Pick`, `Primary Name`, `Record ID`) without modifying anything.",
+      "Choose an operation in `op-type` (`PATCH` JSON payload, Activate/Deactivate state, or `DELETE`) and enter the JSON body in `patch-body` if patching.",
+      "Review and check the target rows, then click `⚡ 2. Execute Selected` (use `⏹ Stop` anytime to halt remaining items)."
+    ],
+    "features": [
+      "Mandatory Dry-Run Preview step before any bulk mutation is allowed.",
+      "Row-level checkboxes (`chk-all` select/unselect) and real-time per-row `Status` feedback.",
+      "Supports aborting mid-run via `⏹ Stop`."
+    ],
+    "securityMode": "Write / Destructive Capable",
+    "securityNote": "Dry-Run Preview is read-only. Executing bulk operations issues `PATCH` or `DELETE` calls per selected record; Host Safe Mode prompts for confirmation (with optional session approval per tab).",
+    "tips": [
+      "Always include `<filter>` conditions and verify the returned record count in Dry-Run Preview before switching `op-type` to `DELETE`.",
+      "If you need to design complex joins/filters visually first, build the query in **Visual FetchXML Builder** and paste the XML here."
+    ],
+    "related": ["fetchxml-builder", "data-importer", "record-inspector"]
+  },
+  "data-importer": {
+    "summary": "Load CSV files or JSON arrays, map columns to Dataverse attributes (including Lookup `@odata.bind` wrapping, boolean/number parsing, and Alternate Key upserts), run dry-run validation, and execute throttled parallel creates/updates with failed-row CSV export.",
+    "prerequisites": [
+      "Metadata read access (`EntityDefinitions`) and Create/Update privileges on the target Dataverse table."
+    ],
+    "steps": [
+      "Upload a `.csv`/`.json` file via `file-input`, paste raw CSV/JSON text and click `Parse Text`, or click `🧪 Sample CSV` to test with sample data.",
+      "Select the target table (`entity-select`), operation mode (`op-mode`: Create, Update by GUID, or Upsert via Alternate Key `key-select`).",
+      "Map source columns to target attributes in **2. Column Mapping** (for Lookup columns, provide the target EntitySet name such as `contacts` so `@odata.bind` is formatted automatically).",
+      "Click `✓ Dry-Run Validate` to catch type or mapping issues, then click `▶ Import Rows`. If any rows fail, click `📥 Download Failed Rows CSV` to retry only failed rows."
+    ],
+    "features": [
+      "Dual CSV & JSON parser with live **1. Source Preview**.",
+      "Automatic type coercion (integers, decimals, booleans, lookups via `@odata.bind`, and Alternate Key upsert URLs).",
+      "Concurrent 4-worker throttled importer with per-row **3. Execution Log** and failed-row CSV download."
+    ],
+    "securityMode": "Write Capable",
+    "securityNote": "Metadata loading and `✓ Dry-Run Validate` do not write records. `▶ Import Rows` sends `POST` or `PATCH` calls per row through the Host Security Gateway.",
+    "tips": [
+      "Always run `✓ Dry-Run Validate` on a small sample before importing hundreds of rows.",
+      "Lookup fields require the plural EntitySet name (e.g. `accounts`, `contacts`, `systemusers`) rather than the singular logical name."
+    ],
+    "related": ["bulk-ops", "schema-browser", "record-inspector"]
+  },
+  "dup-rules": {
+    "summary": "Audit all Dataverse Duplicate Detection Rules (`duplicaterules` and `duplicateruleconditions`), inspect base-to-match table conditions, operators, and case-sensitivity settings, and test any published rule against a real record using `RetrieveDuplicates`.",
+    "prerequisites": [
+      "Read privilege on Duplicate Detection Rules (`duplicaterule`, `duplicaterulecondition`) and on the base/matching tables when testing."
+    ],
+    "steps": [
+      "Open **Duplicate Rules Auditor** to load all rules and conditions (`↻ Refresh` to reload, or `🧪 Sample` for offline demonstration).",
+      "Filter by rule name/table/column, base table (`f-table`), or published state (`f-state`).",
+      "Click a rule row to inspect its condition fields, operators, and options (`Case Sensitive`, `Exclude Inactive`).",
+      "To test a rule live, enter a Base Record GUID and click `🔎 Check Duplicates` to invoke Dataverse `RetrieveDuplicates` and inspect detected matches."
+    ],
+    "features": [
+      "Displays full `duplicateruleconditions` (`Base -> Match Table`, field mappings, operators, ignore blank/case flags).",
+      "Live `RetrieveDuplicates` tester directly from any rule detail view.",
+      "Exports full rule audit table to CSV (`📥 Export CSV`)."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Queries `duplicaterules`, `duplicateruleconditions`, and runs read-only `RetrieveDuplicates` function calls without modifying records.",
+    "tips": [
+      "Only **Published** rules evaluate in `RetrieveDuplicates`; unpublished draft rules show in the auditor so you can review them before publishing.",
+      "Use **Record Inspector** to grab a record GUID quickly from a Dynamics 365 URL."
+    ],
+    "related": ["record-inspector", "bulk-ops", "schema-browser"]
+  },
+  "record-inspector": {
+    "summary": "Inspect every attribute on any Dataverse record—including fields hidden from forms—by pasting a Dynamics 365/Power Apps URL or entering Table + GUID, view both formatted and raw values, edit updatable fields inline via `PATCH`, or jump directly to Access Diagnostics.",
+    "prerequisites": [
+      "Read privilege on the target record and metadata read access (`EntityDefinitions`).",
+      "Write privilege on the target record when updating fields."
+    ],
+    "steps": [
+      "Paste any Dynamics 365 / Model-Driven App record URL into `Paste Dynamics / Power Apps record URL…` and click `Parse URL`—or select a table (`ent-select`) and enter a `Record GUID` (or click `Pick Recent`).",
+      "Click `🔎 Inspect Record` to retrieve all fields and formatted annotations (`OData.Community.Display.V1.FormattedValue`).",
+      "Use `Filter fields or values…` or toggle `chk-nonnull` (non-null fields only) to find attributes quickly.",
+      "Click `✏️` on any updatable field to `Update Field (PATCH)`, `📋 Copy JSON` to copy the raw payload, or `🛡️ Check Access` to launch **Access Diagnostics** pre-filled with that record."
+    ],
+    "features": [
+      "Extracts `etn` and `id` directly from full Model-Driven App URLs.",
+      "Displays Logical Name, Display Name, Attribute Type, Formatted Value, and Raw Value side-by-side.",
+      "Inline single-field `PATCH` editor and deep-link integration with **Access Diagnostics**."
+    ],
+    "securityMode": "Read + Controlled Write",
+    "securityNote": "Inspecting records is `GET`-only. Clicking `Update Field (PATCH)` sends a single-attribute `PATCH` guarded by Host Safe Mode.",
+    "tips": [
+      "Toggle `chk-nonnull` off when you need to confirm whether a field is truly `null` vs. hidden on the form.",
+      "Works seamlessly as a jump target from **Audit History Explorer** and **Flow CodeView Reader**."
+    ],
+    "related": ["access-checker", "audit-history", "schema-browser"]
+  },
+  "row-counter": {
+    "summary": "Count total, active, and inactive records across Dataverse tables using `RetrieveTotalRecordCount` and FetchXML aggregate counts, filter Standard vs. Custom tables, inspect HTTP headers, and export CSV reports.",
+    "prerequisites": [
+      "Metadata read access (`EntityDefinitions`) and Read privileges on tables being counted."
+    ],
+    "steps": [
+      "Open **Row Counter** to load environment tables (`↻` to reload metadata, or `🧪 Sample Data` to demo offline).",
+      "Switch scopes (`All Tables`, `Custom Only`, `Standard Only`, `Counted Only`) or search by table display/logical name.",
+      "Click `⚡ Count` on individual tables, `Count Custom Only`, or `▶ Count Visible` to count filtered tables in sequence (with Active vs. Inactive breakdown).",
+      "Click `🌐 HTTP Headers` to inspect the latest response headers, or `📥 Export CSV` to save table counts."
+    ],
+    "features": [
+      "Distinguishes Total, Active (`statecode eq 0`), and Inactive counts alongside the counting method used.",
+      "Fast scope filters for Custom vs. Standard tables.",
+      "Supports custom FetchXML count filters and CSV export."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Uses `RetrieveTotalRecordCount` and FetchXML `aggregate` read queries (`POST $batch` fallback only for large FetchXML queries, read-only). Zero data mutations.",
+    "tips": [
+      "`RetrieveTotalRecordCount` returns fast cached snapshot counts from Dataverse; row-level `⚡ Count` computes exact Active/Inactive splits.",
+      "Combine with **Storage Analyzer** to correlate high-volume tables with database capacity usage."
+    ],
+    "related": ["storage-analyzer", "schema-browser", "fetchxml-playground"]
+  },
+  "storage-analyzer": {
+    "summary": "Identify Dataverse capacity and log bloat across AsyncOperations (System Jobs), Plugin Trace Logs, Audit summary/logs, Notes/Attachments (`annotations`), Email Attachments (`activitymimeattachments`), and Bulk Delete jobs.",
+    "prerequisites": [
+      "Read privileges on `asyncoperation`, `plugintracelog`, `audit`, `annotation`, `activitymimeattachment`, and `bulkdeleteoperation` (System Administrator recommended)."
+    ],
+    "steps": [
+      "Open **Storage Analyzer** and click `↻ Scan Environment`.",
+      "Review record counts and top attachment/file sizes across Notes (`annotations`) and Email Attachments (`activitymimeattachments`), including MIME type and parent table.",
+      "Review failing or completed System Jobs and Bulk Delete operations to spot cleanup backlogs.",
+      "Click `📥 Export CSV` to share the storage bloat breakdown with environment admins."
+    ],
+    "features": [
+      "Scans largest `annotations` and `activitymimeattachments` payloads by byte size and parent entity.",
+      "Surfaces `asyncoperations`, `plugintracelogs`, `audits`, and `bulkdeleteoperations` counts.",
+      "One-click CSV export for capacity optimization reviews."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Executes read-only `GET` queries and `RetrieveTotalRecordCount`. Does not delete attachments or logs.",
+    "tips": [
+      "Check **Plugin Trace Logs** and **Environment Timeline** next if `plugintracelogs` or `asyncoperations` show runaway counts.",
+      "Large `activitymimeattachments` or `annotations` often explain unexpected Dataverse File vs. Database capacity consumption."
+    ],
+    "related": ["row-counter", "plugin-traces", "audit-history"]
+  },
+  "audit-history": {
+    "summary": "Browse recent Dataverse audit events (`audits`), run `RetrieveRecordChangeHistory` on any specific record GUID, expand old-vs-new attribute diffs via `RetrieveAuditDetails`, and inspect which tables have `IsAuditEnabled` enabled.",
+    "prerequisites": [
+      "Dataverse Auditing enabled at the environment/table level (`IsAuditEnabled`).",
+      "Read Audit Summary and Read Audit History privileges (`prvReadAuditSummary`, `prvReadRecordAuditHistory`, System Administrator / Auditor)."
+    ],
+    "steps": [
+      "Use the mode tabs to switch between `📜 Recent Audits`, `🔎 Record History`, and `⚙️ Table Audit Config`.",
+      "In `📜 Recent Audits`, filter by operation (`sel-op`) or search text (`Filter user, action, table, GUID…`) and click `↻ Load`.",
+      "In `🔎 Record History`, choose the table (`sel-entity`), enter a `Record GUID`, and click `↻ Load` (`RetrieveRecordChangeHistory`).",
+      "Click any audit event row to inspect exact attribute-level **Old Value → New Value** diffs via `RetrieveAuditDetails`, click `🔎 Record Inspector` to open the live record, or click `📥 CSV` to export."
+    ],
+    "features": [
+      "Calls `RetrieveRecordChangeHistory` and `RetrieveAuditDetails` for accurate attribute change diffs.",
+      "Table Audit Config tab inspects `EntityDefinitions` (`IsAuditEnabled`) across all tables.",
+      "Deep-link button (`🔎 Record Inspector`) jumps straight to the audited record."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Executes only read queries against `audits`, `EntityDefinitions`, `RetrieveRecordChangeHistory`, and `RetrieveAuditDetails`.",
+    "tips": [
+      "If `🔎 Record History` returns empty results, verify on the `⚙️ Table Audit Config` tab that `IsAuditEnabled` is `true` for that table.",
+      "Use **Environment Timeline** when you want to correlate Audits alongside Plugin Traces and Cloud Flow runs in the same time window."
+    ],
+    "related": ["env-timeline", "record-inspector", "storage-analyzer"]
+  },
+  "env-timeline": {
+    "summary": "Unified chronological event timeline across Dataverse—combining Audits, Plugin Trace Logs, Power Automate Cloud Flow Runs, System Jobs (`asyncoperations`), Solution History (`msdyn_solutionhistories`), Import Jobs, and Sync Errors in one filterable window.",
+    "prerequisites": [
+      "Read privileges on the selected diagnostic sources (`audit`, `plugintracelog`, `asyncoperation`, `msdyn_solutionhistory`, `importjob`, `workflow`).",
+      "Flow Run discovery also queries environment/flow run APIs using your authenticated Dataverse session or local proxy."
+    ],
+    "steps": [
+      "Pick a `Preset Time Window` or custom Start/End local date & time, then click `Apply` (or `⏱️ Now` / `↻ Refresh`, or `🧪 Sample Data` offline).",
+      "Toggle source checkboxes (`chk-audit`, `chk-plugin`, `chk-flow`, `chk-workflow`, `chk-action`, `chk-job`, `chk-solution`) to include or exclude event streams.",
+      "Filter using quick chips (`All Events`, `🔴 Errors Only`, `🟡 Warnings`), Actions dropdown, Tables dropdown, or text search (`Search event, user, entity, error…`).",
+      "Click any event row to inspect its full details, correlation context, Flow Run ID / Offset, or drill down into a narrower window (`← Restore Full Window` to zoom back out)."
+    ],
+    "features": [
+      "Correlates 7 operational telemetry streams into one unified chronological timeline.",
+      "Interactive drilldown window, error/warning filter chips, and multi-select Action/Table filters.",
+      "Inspects HTTP response headers (`🌐 HTTP Headers`) and exports filtered events via `📥 Export CSV`."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Performs only `GET` queries and read-only `RetrieveCurrentOrganization` / `RetrieveAuditDetails` calls.",
+    "tips": [
+      "Keep the initial time window tight (e.g. 15–60 minutes) in busy production environments before widening it.",
+      "Use **Errors Only** immediately after reproducing a bug to isolate the failing plugin step, flow action, or async job."
+    ],
+    "related": ["plugin-traces", "audit-history", "flow-calendar"]
+  },
+  "plugin-traces": {
+    "summary": "Stream and filter Dataverse `plugintracelogs`, trace full multi-depth correlation cascades by `correlationid`, inspect stack traces & message blocks, spot slow plugins (`Min ms`), and export formatted reports.",
+    "prerequisites": [
+      "Dataverse System Settings **Plug-in and custom workflow activity tracing** set to *Exception* or *All*.",
+      "Read privilege on `plugintracelog`."
+    ],
+    "steps": [
+      "Open **Plugin Trace Logs** and choose time range (`f-range`), execution mode (`f-mode`: Sync/Async), error filter (`f-errors`), or `Min ms` duration threshold.",
+      "Filter by plugin type, entity, message, trace text, or paste a `Correlation ID`, and click `↻ Refresh` (or toggle `auto-poll` to live-tail incoming traces).",
+      "Click any trace row to view the full `messageblock`, exception details, and execution duration.",
+      "Click `🔗 Trace Cascade` on any trace to filter the entire correlation chain sorted by `depth`, or click `📋 Copy Report` / `📥 CSV`."
+    ],
+    "features": [
+      "One-click `🔗 Trace Cascade` groups every plugin step fired inside the same `correlationid` by depth.",
+      "Live `auto-poll` mode for real-time debugging while testing forms or API calls.",
+      "`Min ms` threshold highlights slow synchronous plugins."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Reads `plugintracelogs` exclusively via `GET`. No mutations are performed.",
+    "tips": [
+      "Remember to turn off *All* plugin tracing in production after troubleshooting so `plugintracelogs` storage doesn't grow unnecessarily.",
+      "Use `Min ms` (e.g. `500`) to catch synchronous plugins hurting form save responsiveness."
+    ],
+    "related": ["env-timeline", "plugin-manager", "process-chain"]
+  },
+  "process-chain": {
+    "summary": "Trace multi-hop downstream automation cascades across Cloud Flows, Plugin Steps, Webhooks, Classic Workflows, and Business Rules starting from a Table + Event + Field(s) or a specific Flow/Workflow—rendered as an interactive SVG Flowchart, Cascade Tree, or Edge Table with loop detection.",
+    "prerequisites": [
+      "Read privileges on `sdkmessageprocessingstep`, `workflow`, `customapi`, and `EntityDefinitions`."
+    ],
+    "steps": [
+      "Wait for org process metadata to load (`↻ Reload Org Metadata`, or click `🧪 Sample Cascade` to explore with sample data).",
+      "Choose a starting mode: `🎯 Start from Table / Field` (enter table, message e.g. `Update`, optional filtering fields like `statuscode, creditlimit`) or `⚡ Start from Flow / Workflow` (`start-flow`).",
+      "Configure `max-hops`, `chk-active-only`, and `chk-hide-msft` (hide Microsoft system steps), then click `🕸️ Trace Chain`.",
+      "Inspect the cascade across `🔀 Flowchart` (zoom `−`/`+`/`Fit`, `📥 SVG`), `🪜 Cascade Tree`, and `📊 Edge Table` views, or jump into a flow's actions with `🧬 Open in Flow CodeView`."
+    ],
+    "features": [
+      "Detects potential infinite update loops and highlights multi-hop side effects across flows, plugins, and classic workflows.",
+      "Interactive SVG Flowchart export (`📥 SVG`), hierarchical Cascade Tree, and tabular Edge Table + CSV export.",
+      "Deep-links Cloud Flows directly into **Flow CodeView Reader**."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Analyzes process definitions and workflow metadata strictly via `GET`. Does not execute or trigger any flows or plugins.",
+    "tips": [
+      "Enable `chk-hide-msft` to cut out noisy out-of-the-box Microsoft internal steps and focus on your custom automation.",
+      "If you only want a quick flat list of all automation on a single table without multi-hop tracing, use **Table Automation Map**."
+    ],
+    "related": ["table-map", "flow-codeview", "plugin-manager"]
+  },
+  "table-map": {
+    "summary": "Get an instant, single-screen automation inventory for any Dataverse table—listing every Plugin Step (`sdkmessageprocessingsteps`), Business Rule, Classic Workflow, Business Process Flow, Cloud Flow trigger, and Bound Custom API.",
+    "prerequisites": [
+      "Read privileges on `sdkmessageprocessingstep`, `workflow`, `customapi`, and `EntityDefinitions`."
+    ],
+    "steps": [
+      "Open **Table Automation Map**; org metadata and process registrations cache automatically (`↻ Reload Cache` to refresh).",
+      "Search and select a table in `ent-select` (`Filter table…`) and click `⚡ Map Automation`.",
+      "Review summary counts and sectioned tables covering Plugin Steps (Stage, Rank, Mode, Message, Filtering Attributes), Cloud Flows, Business Rules, Classic Workflows, BPFs, and Bound Custom APIs."
+    ],
+    "features": [
+      "Categorizes all 6 automation types per table in one view.",
+      "Shows exact `Stage`, `Rank`, `Mode` (Sync/Async), `Message`, and `Filtering Attributes` for plugin steps.",
+      "Caches org automation metadata for instant switching between tables."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Queries `sdkmessageprocessingsteps`, `workflows`, `customapis`, and `EntityDefinitions` with read-only `GET` requests.",
+    "tips": [
+      "Check **Filtering Attributes** on `Update` plugin steps here—missing filtering attributes are a frequent cause of slow saves and unintended triggers.",
+      "Follow up with **Process Cascade Tracer** when a workflow updates another table and you need to see multi-hop downstream effects."
+    ],
+    "related": ["process-chain", "plugin-manager", "custom-api"]
+  },
+  "ribbon-inspector": {
+    "summary": "Inspect Modern Command Bar buttons (`appactions`, including Power Fx `Visible` formulas and JavaScript Web Resource calls) alongside Classic `RibbonDiffXml` customizations (`ribbondiffs`) per table.",
+    "prerequisites": [
+      "Read privileges on `appaction`, `ribbondiff`, and `EntityDefinitions`."
+    ],
+    "steps": [
+      "Open **Command Bar & Ribbon** (`↻ Refresh` to load live data, or `🧪 Sample` for offline preview).",
+      "Switch between `⚡ Modern Commands` (`appactions`) and `📜 Classic RibbonDiffXml` (`ribbondiffs`).",
+      "Filter by table (`ent-select`) or search text (`Filter by label, function, Power Fx, button ID…`).",
+      "Click any button or RibbonDiff row to inspect the full Power Fx formula, JS function/Web Resource binding, or raw XML diff, and export via `📥 Export CSV`."
+    ],
+    "features": [
+      "Side-by-side audit of both Modern Designer Commands (`appactions`) and Classic Workbench XML (`ribbondiffs`).",
+      "Displays Action Type, JS Function / Web Resource name, Power Fx visibility formula, Location, and State.",
+      "Includes `🧪 Sample` data mode and CSV export."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Performs only `GET` queries against `appactions`, `ribbondiffs`, and `EntityDefinitions`.",
+    "tips": [
+      "When troubleshooting why a command bar button is hidden, check whether it is implemented in Modern Commands (`appactions`) or Classic `RibbonDiffXml` before debugging JavaScript/Power Fx.",
+      "Use **Web Resource Search** to inspect the referenced JavaScript function body."
+    ],
+    "related": ["form-view", "wr-code-search", "app-sitemap"]
+  },
+  "custom-api": {
+    "summary": "Browse all Custom APIs (`customapis`, with Request Parameters, Response Properties, and linked Plugin Types) and Classic Custom Actions (`workflows`), auto-generate typed request inputs/JSON payloads, execute `GET` functions or `POST` actions live, and copy JavaScript snippets.",
+    "prerequisites": [
+      "Read privileges on `customapi`, `customapirequestparameter`, `customapiresponseproperty`, `workflow`, and `plugintype`.",
+      "Execute privileges required by the specific Custom API or Action you invoke."
+    ],
+    "steps": [
+      "Open **Custom API & Action Runner** (`↻ Load` to refresh).",
+      "Search by unique name, bound table, or action (`sel-kind` to filter Custom APIs vs. Classic Actions).",
+      "Select an API/Action to inspect binding type, linked Plugin Type, Request Parameters, and Response Properties.",
+      "Fill in the auto-generated parameter inputs (or edit `txt-payload` JSON), click `📋 Copy JS` for a ready-to-use `fetch` snippet, or click `▶ Execute GET` / `▶ Execute POST` to run it live."
+    ],
+    "features": [
+      "Inspects both Bound and Unbound Custom APIs plus Classic Custom Actions (`workflows`).",
+      "Auto-builds typed JSON request bodies from `customapirequestparameters` metadata.",
+      "Copies dynamic API-version `fetch` code snippets (`📋 Copy JS`) using your environment URL."
+    ],
+    "securityMode": "Read + Action Execution",
+    "securityNote": "Browsing metadata is read-only. Executing a `POST` Custom API or Action runs server-side business logic and is gated by Host Safe Mode confirmation.",
+    "tips": [
+      "Check **IsFunction** (`GET`) vs. Action (`POST`) in the execute button label—Dataverse functions require URL parameters via `GET`, while actions use JSON `POST`.",
+      "If bound to a table, provide a valid target record GUID in the binding input before executing."
+    ],
+    "related": ["webapi-playground", "plugin-manager", "table-map"]
+  },
+  "plugin-manager": {
+    "summary": "Browse registered Plugin Assemblies (`pluginassemblies`), Plugin Types, SDK Message Processing Steps (`sdkmessageprocessingsteps`), and Pre/Post Images (`sdkmessageprocessingstepimages`), with one-click step Enable/Disable.",
+    "prerequisites": [
+      "Read privileges on `pluginassembly`, `plugintype`, `sdkmessageprocessingstep`, and `sdkmessageprocessingstepimage`.",
+      "System Administrator / Customizer write privilege on `sdkmessageprocessingstep` when toggling Enable/Disable."
+    ],
+    "steps": [
+      "Open **Plugin Step Manager** (`↻ Refresh` to reload, or click `Show All Assemblies` to browse assembly-level registrations).",
+      "Search by assembly, class, step name, table, or message, and filter by stage (`f-stage`) or state (`f-state`: Enabled/Disabled).",
+      "Inspect Stage, Mode (Sync/Async), Rank, Filtering Attributes, and registered Pre/Post Images.",
+      "Click `⏸ Disable` or `▶ Enable` on a step row to toggle its `statecode`/`statuscode` live, or click `📥 Export CSV`."
+    ],
+    "features": [
+      "Unified table of Plugin Steps with Assembly, Type, Message, Entity, Stage/Mode/Rank, Filtering Attrs, and Images.",
+      "One-click Enable/Disable (`PATCH` on `sdkmessageprocessingsteps`).",
+      "CSV export for plugin architecture audits."
+    ],
+    "securityMode": "Read + Controlled Write",
+    "securityNote": "Loading steps and exporting CSV are `GET`-only. Clicking `⏸ Disable` or `▶ Enable` sends a `PATCH` to `sdkmessageprocessingsteps` requiring approval in Host Safe Mode.",
+    "tips": [
+      "Prefer disabling non-critical steps temporarily in dev/test rather than deleting registrations.",
+      "Pair with **Plugin Trace Logs** to verify trace output immediately after re-enabling a step."
+    ],
+    "related": ["plugin-traces", "table-map", "webhook-inspector"]
+  },
+  "wr-manager": {
+    "summary": "Browse Dataverse Web Resources (`webresourceset`) in a virtual folder tree, edit code inline or replace from local files, preview images/SVGs, compare local changes vs. server (`Diff vs Server`), add to solutions (`AddSolutionComponent`), publish via `PublishXml`, and create or delete Web Resources.",
+    "prerequisites": [
+      "Read, Create, Write, Delete, and Publish privileges on `webresource` (`prvReadWebResource`, `prvWriteWebResource`, `prvPublishCustomization`) and `solutioncomponent`."
+    ],
+    "steps": [
+      "Open **Web Resource Manager** (`↻ Reload` to load org Web Resources, or `🧪 Sample` offline); filter by Solution, Type, Managed/Unmanaged status, or path prefix (e.g. `new_/`).",
+      "Navigate the collapsible virtual folder tree (`⊞`/`⊟`) and select a Web Resource to view it in `Editor`, `Preview` (HTML/SVG/PNG/JPEG/GIF), or `Diff vs Server`.",
+      "Edit code inline or click `📤 Upload Local File`, then click `💾 Save` or `🚀 Save & Publish` (`PublishXml`).",
+      "Use `➕ New` to create and publish a new Web Resource, `📦 Add to Solution` to add it via `AddSolutionComponent`, `⬇️ Download` to save locally, or `🗑️ Delete`."
+    ],
+    "features": [
+      "Virtual folder explorer grouped by `/` path segments.",
+      "Inline code editor, visual image/SVG preview, and side-by-side Diff vs. Server.",
+      "End-to-end ALM actions: Save, `PublishXml`, `AddSolutionComponent`, Create, Upload Replace, and Delete."
+    ],
+    "securityMode": "Read + Write / Publish / Delete",
+    "securityNote": "Reading, previewing, and diffing are `GET`-only. `Save`, `Save & Publish`, `Create`, `Add to Solution`, and `Delete` execute `POST`/`PATCH`/`DELETE` requests protected by Host Safe Mode.",
+    "tips": [
+      "Always inspect `Diff vs Server` before clicking `🚀 Save & Publish` on shared unmanaged Web Resources.",
+      "Remember to add newly created Web Resources to your target unmanaged Solution via `📦 Add to Solution`."
+    ],
+    "related": ["wr-code-search", "solution-inspector", "ribbon-inspector"]
+  },
+  "wr-code-search": {
+    "summary": "Decode base64 Web Resource payloads (`webresourceset`) and run full-text or regex searches across JavaScript, HTML, CSS, XML, and ResX files to locate legacy `Xrm.Page` usage, hardcoded org URLs/GUIDs, sync XHR, direct Web API calls, or debug statements.",
+    "prerequisites": [
+      "Read privilege on `webresourceset`."
+    ],
+    "steps": [
+      "Open **Web Resource Search** (`↻ Reload Content` to fetch and decode text Web Resources, or click `🧪 Sample` offline).",
+      "Enter a search pattern (enable `q-regex` for Regex or `q-case` for case sensitivity) or click a built-in preset chip (`Legacy Xrm.Page`, `Hardcoded Org URL`, `Hardcoded GUIDs`, `Sync / Raw XHR`, `Direct Web API Calls`, `Debug Statements`).",
+      "Optionally filter by resource type (`f-type`), Managed/Unmanaged (`f-managed`), or name prefix (e.g. `new_`).",
+      "Click any matched row to inspect highlighted snippets or full source (`📋 Copy Source`), or click `📥 Export CSV` for a technical-debt report."
+    ],
+    "features": [
+      "Decodes base64 Web Resource content in-browser and scans lines with hit counts and snippets.",
+      "Six one-click audit presets for Dynamics 365 modernization and security reviews.",
+      "Full source modal viewer and CSV audit export."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Fetches `webresourceset` via `GET` only and performs all decoding and regex scanning strictly in browser memory.",
+    "tips": [
+      "Run the `Legacy Xrm.Page` and `Hardcoded Org URL` presets before environment migrations or Dynamics UI upgrades.",
+      "When you find code that needs editing, open **Web Resource Manager** to edit and publish cleanly."
+    ],
+    "related": ["wr-manager", "form-view", "ribbon-inspector"]
+  },
+  "webhook-inspector": {
+    "summary": "Inspect Dataverse Service Endpoints and Webhooks (`serviceendpoints`), view linked SDK Message Processing Steps (`serviceendpoint_sdkmessageprocessingstep`), audit recent Async delivery failures (`asyncoperations`), generate sample `RemoteExecutionContext` JSON payloads, and send browser test `POST` requests.",
+    "prerequisites": [
+      "Read privileges on `serviceendpoint`, `sdkmessageprocessingstep`, and `asyncoperation`."
+    ],
+    "steps": [
+      "Open **Webhook Inspector** (`↻` to refresh) and filter endpoints by name or URL in the left list.",
+      "Select a Service Endpoint / Webhook to inspect its URL, Namespace/Path, Auth/Contract format, linked SDK Message Steps, and recent Async delivery failures.",
+      "Review or customize the generated sample `RemoteExecutionContext` payload in `sample-payload` and click `📋 Copy JSON`.",
+      "Optionally click `🚀 Test POST (Browser)` to test endpoint reachability directly (subject to target endpoint CORS rules)."
+    ],
+    "features": [
+      "Lists Service Endpoints/Webhooks with linked `sdkmessageprocessingsteps` (Message, Entity, Stage/Mode, Filtering Attrs, State).",
+      "Surfaces recent failed `asyncoperations` deliveries for quick debugging.",
+      "Generates realistic `RemoteExecutionContext` sample JSON payloads."
+    ],
+    "securityMode": "Read + Optional External Test POST",
+    "securityNote": "Dataverse queries are strictly `GET`. Clicking `🚀 Test POST (Browser)` sends a browser `POST` directly to the selected external Webhook URL (never modifies Dataverse records).",
+    "tips": [
+      "If `🚀 Test POST (Browser)` fails with a CORS error in the browser console, the external webhook endpoint simply doesn't send browser CORS headers—copy the JSON payload with `📋 Copy JSON` and test from Postman/curl.",
+      "Use **Process Cascade Tracer** to see whether a Webhook sits inside a larger multi-hop cascade."
+    ],
+    "related": ["plugin-manager", "process-chain", "env-timeline"]
+  },
+  "conn-refs": {
+    "summary": "Audit Power Platform Connection References (`connectionreferences`), map which Cloud Flows (`workflows`) depend on each reference, and flag disconnected references (missing Connection ID) or turned-off dependent flows.",
+    "prerequisites": [
+      "Read privileges on `connectionreference` and `workflow`."
+    ],
+    "steps": [
+      "Open **Connection Audit** (`↻ Refresh` to reload).",
+      "Use the search box (`Filter connection reference, connector, owner, flow…`) or health filter (`f-health`) to isolate disconnected Connection References or flows in Draft/Off state.",
+      "Review each Connection Reference's Connector, Connection ID, Owner, and mapped Dependent Cloud Flows.",
+      "Click `📥 Export CSV` to export the full dependency and health inventory."
+    ],
+    "features": [
+      "Parses Cloud Flow `clientdata` to map every `connectionReferences` dependency accurately.",
+      "Flags disconnected references (`connectionid` empty) and turned-off dependent flows.",
+      "Exports Connection Reference audit to CSV."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Reads `connectionreferences` and `workflows` strictly via `GET`. No mutations are performed.",
+    "tips": [
+      "Run **Connection Audit** right after deploying a managed solution into UAT/Production to catch any Connection References left unbound.",
+      "Combine with **Environment Variables** when doing post-deployment configuration checks."
+    ],
+    "related": ["env-vars", "flow-schedules", "solution-inspector"]
+  },
+  "flow-calendar": {
+    "summary": "Visualize Power Automate Cloud Flow run history across an interactive 7-day hourly calendar timeline (`Succeeded`, `Failed`, `Running`, `Cancelled`, `TimedOut`), inspect run details, copy Flow/Run IDs, and view HTTP response headers.",
+    "prerequisites": [
+      "Read privileges on `workflow` (`category eq 5`) and `organization`, plus access to Dataverse `flowruns` / `asyncoperations` run history in the environment."
+    ],
+    "steps": [
+      "Open **Flow Calendar** (`↻ Refresh` to fetch flows and runs, or click `🧪 Sample Data` / `Load Sample Flow Runs` offline).",
+      "Navigate weeks with `◀`, `Today`, `▶` and filter by flow (`flow-filter-select`), flow name search, or status toggles (`Succeeded`, `Failed`, `Running`, `Cancelled`, `TimedOut`).",
+      "Click any run block on the 7-day hourly timeline to open its run detail modal.",
+      "Copy the Flow Run URL (`📋 Copy Run URL`) or Run ID (`📋 Copy Run ID`), or inspect raw API response headers (`🌐 HTTP Headers`)."
+    ],
+    "features": [
+      "7-day hourly visual run matrix with color-coded run outcome pills.",
+      "Multi-status filters, flow selector, and direct Power Automate run URL builder.",
+      "Offline `🧪 Sample Data` preview and response header inspection."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Uses read-only `GET` queries against `organizations`, `workflows`, `flowruns`, and `asyncoperations`. Does not trigger or cancel flows.",
+    "tips": [
+      "Jump directly from **Scheduled Flows** via `📅 Open in Flow Calendar` to inspect recent execution history for a specific scheduled flow.",
+      "Use **Flow CodeView Reader** if you want to inspect the internal action tree of a failing flow."
+    ],
+    "related": ["flow-schedules", "flow-codeview", "env-timeline"]
+  },
+  "flow-codeview": {
+    "summary": "Decode Power Automate Cloud Flow `clientdata` or pasted Peek-Code JSON into a readable action tree, automatically resolving Dataverse OptionSet integer codes to display labels and GUIDs to actual record names.",
+    "prerequisites": [
+      "Read privilege on `workflow` (`category eq 5`) and `EntityDefinitions`, plus Read access on tables referenced by resolved GUIDs."
+    ],
+    "steps": [
+      "Pick a Cloud Flow from `flow-select`, paste Peek-Code/CodeView JSON into the editor, or click `🧪 Sample` to preview.",
+      "If pasting a single-action snippet without `entityName`, optionally specify the fallback table name.",
+      "Click `🧬 Decode & Resolve` (`✨ Format` to pretty-print JSON first) to parse triggers, actions, conditions, and loops.",
+      "Browse `🪜 Decoded Flow Tree`, `📝 Annotated JSON`, or `🔍 Resolved Tokens` (showing Raw Value → Decoded Label / Record), click `🔎 Record Inspector` on resolved GUIDs, or `📋 Copy Markdown`."
+    ],
+    "features": [
+      "Resolves numeric OptionSet/StateCode values (e.g. `statecode eq 0` → `Active`) via `EntityDefinitions` metadata.",
+      "Resolves hardcoded record GUIDs (like Team/Queue/Owner IDs) to live Dataverse primary record names.",
+      "Copies a clean Markdown action summary (`📋 Copy Markdown`) for documentation or PR reviews."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Reads `workflows`, `EntityDefinitions`, and referenced lookup records via `GET` only. Never edits or saves flows.",
+    "tips": [
+      "Use `📋 Copy Markdown` to document complex Cloud Flows in wiki pages or release notes without taking dozens of screenshots.",
+      "Can be launched directly from **Process Cascade Tracer** on any flow node."
+    ],
+    "related": ["process-chain", "flow-schedules", "record-inspector"]
+  },
+  "flow-schedules": {
+    "summary": "List all Scheduled Power Automate Cloud Flows (`workflows`) grouped with Solution info, decode recurrence schedules (frequency, interval, days/hours, time zone, state), and project upcoming run times in a chronological Timeline view.",
+    "prerequisites": [
+      "Read privileges on `workflow`, `solution`, and `solutioncomponent`."
+    ],
+    "steps": [
+      "Open **Scheduled Flows** (`↻ Refresh` to reload, or `🧪 Sample` for offline preview).",
+      "Switch between `📋 Table` and `📈 Timeline` (`tl-horizon` projection window, `tl-only-on` active flows only).",
+      "Filter by search text, Solution (`f-solution`), State (`f-state`), Frequency (`f-freq`), or Time Zone (`f-tz`).",
+      "Click any flow to inspect its recurrence definition, copy its Flow ID (`📋 Copy Flow ID`), jump to its run history via `📅 Open in Flow Calendar`, or export via `📥 Export CSV`."
+    ],
+    "features": [
+      "Decodes Power Automate recurrence JSON into human-readable schedules and `Next Run (Est.)` timestamps.",
+      "Timeline view projects overlapping scheduled runs ahead so you can spot midnight/hourly concurrency spikes.",
+      "One-click handoff to **Flow Calendar** and CSV export."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Queries `workflows`, `solutions`, and `solutioncomponents` strictly via `GET`. Does not turn flows on/off or trigger runs.",
+    "tips": [
+      "Use the `📈 Timeline` view when multiple batch flows appear to compete for API limits at the top of the hour or midnight.",
+      "Filter by `f-solution` before a deployment to document every scheduled flow included in a release."
+    ],
+    "related": ["flow-calendar", "conn-refs", "flow-codeview"]
+  },
+  "erd-visualizer": {
+    "summary": "Select any set of Dataverse tables from `EntityDefinitions` and render an interactive pure-SVG Entity-Relationship Diagram showing `1:N`, `N:1`, and `N:N` relationships, export the diagram as SVG, or copy a Mermaid `erDiagram`.",
+    "prerequisites": [
+      "Metadata read privilege (`EntityDefinitions` and relationship metadata)."
+    ],
+    "steps": [
+      "Open **ERD Visualizer** and wait for environment tables to load (`Filter tables…` to search).",
+      "Check the tables you want to include in the diagram (`Clear` resets selection).",
+      "Click `📐 Draw Diagram` to compute and render the SVG entity boxes and relationship edges (`1:N`, `N:1`, `N:N`).",
+      "Click `📥 Export SVG` to save a vector diagram file, or `📋 Copy Mermaid` to paste Mermaid `erDiagram` syntax into Markdown docs or wikis."
+    ],
+    "features": [
+      "Pure-SVG interactive diagram generated locally with zero external charting libraries.",
+      "Supports `1:N`, `N:1`, and `N:N` relationship edges across selected tables.",
+      "Exports clean `.svg` files and Mermaid `erDiagram` Markdown."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Reads `EntityDefinitions` relationship metadata strictly via `GET`.",
+    "tips": [
+      "Keep selections focused (4–12 tables per domain area) for the cleanest, most readable diagram layout.",
+      "Use `📋 Copy Mermaid` for architecture docs—GitHub and Azure DevOps render `erDiagram` blocks natively."
+    ],
+    "related": ["schema-browser", "form-view", "label-explorer"]
+  },
+  "form-view": {
+    "summary": "Audit Dataverse FormXML (`systemforms` — JavaScript libraries, `OnLoad`/`OnSave`/`OnChange` event handlers, tabs, sections, and read-only fields) alongside System Views (`savedqueries` — layout columns, widths, and FetchXML) with one-click launch into FetchXML Runner.",
+    "prerequisites": [
+      "Read privileges on `EntityDefinitions`, `systemform`, and `savedquery`."
+    ],
+    "steps": [
+      "Open **Form & View XML** and choose a table from `ent-select` (`Filter table…`, `↻ Reload` to refresh).",
+      "Switch between `Forms (systemforms)` and `Views (savedqueries)`.",
+      "Select a Form to audit its event handlers (`Event`, `Target Field`, `Library`, `Function`, `Enabled`) and controls (`Control ID`, `Data Field`, `Read-Only`).",
+      "Select a View to inspect layout columns (`Column Logical Name`, `Width (px)`) and view FetchXML, or click `🔍 Run View in FetchXML` to execute it in **FetchXML Runner**."
+    ],
+    "features": [
+      "Audits FormXML event handlers and JavaScript library registrations without opening the Form Designer.",
+      "Inspects SavedQuery layout columns alongside underlying FetchXML.",
+      "One-click launch into **FetchXML Runner** for any System View."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Queries `EntityDefinitions`, `systemforms`, and `savedqueries` exclusively via `GET`. Does not edit forms or views.",
+    "tips": [
+      "Quickly identify unused or disabled `OnLoad`/`OnSave`/`OnChange` JavaScript handlers slowing down form load.",
+      "Combine with **Web Resource Search** to inspect the JavaScript library referenced by a Form event."
+    ],
+    "related": ["wr-code-search", "fetchxml-playground", "ribbon-inspector"]
+  },
+  "label-explorer": {
+    "summary": "Inspect localized Display Labels across every provisioned Dataverse language (`RetrieveProvisionedLanguages`) for Tables and Columns side-by-side, identify missing translations, and export translation CSVs.",
+    "prerequisites": [
+      "Metadata read access (`EntityDefinitions`) and `RetrieveProvisionedLanguages`."
+    ],
+    "steps": [
+      "Open **Label Explorer**; provisioned environment LCIDs (e.g. `1033` English, `1036` French) and tables load automatically.",
+      "Search and select a table (`Search tables…`) to load localized display labels for every column.",
+      "Use `Filter columns…` to narrow down specific fields and spot missing or unlocalized labels across languages.",
+      "Click `📥 Export Column Translations CSV` to download a multi-language CSV spreadsheet."
+    ],
+    "features": [
+      "Discovers active environment languages dynamically via `RetrieveProvisionedLanguages()`.",
+      "Displays every provisioned LCID column side-by-side for each attribute.",
+      "Exports clean multi-language translation CSVs."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Reads `RetrieveProvisionedLanguages` and `EntityDefinitions` metadata strictly via `GET`.",
+    "tips": [
+      "Use the exported CSV to hand off missing column translations to localization teams before importing solution translations.",
+      "If only `1033` appears, only one base language is provisioned in the target Dataverse environment."
+    ],
+    "related": ["schema-browser", "erd-visualizer", "solution-inspector"]
+  },
+  "schema-browser": {
+    "summary": "Explore Dataverse `EntityDefinitions` across all or custom tables—inspect column logical names, types, max lengths, OptionSet integer-to-label mappings, alternate keys, `1:N`/`N:1`/`N:N` relationships, Global Option Sets (`GlobalOptionSetDefinitions`), export schema CSVs, or open a starter FetchXML query.",
+    "prerequisites": [
+      "Metadata read privilege (`EntityDefinitions` and `GlobalOptionSetDefinitions`)."
+    ],
+    "steps": [
+      "Open **Schema Browser** (`↻` to refresh) and filter tables by name, logical name, or ObjectTypeCode (`Search tables / OTC…`, `entity-scope` All/Custom).",
+      "Select a table to load its metadata and switch between `Columns & OptionSets`, `Overview & Keys`, `Relationships`, and `Global Option Sets` tabs.",
+      "Filter attributes/relationships by keyword or type (`col-type-filter`) and expand OptionSet integer-to-label mappings.",
+      "Click `📥 Export Schema CSV` to download metadata or `🔍 Query in FetchXML` to open a starter query in **FetchXML Runner**."
+    ],
+    "features": [
+      "Full EntityDefinitions inspector including ObjectTypeCode (`OTC`), primary ID/name, EntitySetName, keys, and relationships.",
+      "Expands local Picklist/State/Status integer values and `GlobalOptionSetDefinitions`.",
+      "Cross-launches directly into **FetchXML Runner** and exports Schema CSV."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Executes read-only `GET` requests against `EntityDefinitions` and `GlobalOptionSetDefinitions`.",
+    "tips": [
+      "Search by ObjectTypeCode (`OTC`) when reading audit logs or error payloads that only contain an integer entity code.",
+      "Check **EntitySetName** (plural name) here before writing OData queries in **OData Web API** or Lookup `@odata.bind` mappings in **CSV / JSON Data Importer**."
+    ],
+    "related": ["erd-visualizer", "fetchxml-playground", "label-explorer"]
+  },
+  "fetchxml-playground": {
+    "summary": "Write, format, save, and execute Dataverse FetchXML queries with automatic EntitySet resolution, paging-cookie pagination (`Next Page →`), aggregate/grouping support, `$batch` fallback for huge queries, JavaScript/`Xrm.WebApi` code snippet generation, and CSV/JSON export.",
+    "prerequisites": [
+      "Metadata read privilege (`EntityDefinitions`) and Read privileges on queried Dataverse tables."
+    ],
+    "steps": [
+      "Pick a starter query from `preset-select`, reload a past query from `history-select`, or type FetchXML directly in `fetchxml-input` (click `✨ Format XML` to clean indentation).",
+      "Press `Ctrl+Enter` or click `▶ Execute (Ctrl+Enter)` (optionally check `chk-use-batch` for long FetchXML exceeding URL length limits).",
+      "Inspect results in `Table` (with `Filter rows…`), `JSON`, or `Code Snippets` tabs; use `Next Page →` when a paging cookie is present.",
+      "Click `💾 Save` to bookmark queries locally, `📋 Copy JSON`, or `📥 Export CSV`."
+    ],
+    "features": [
+      "Automatic `$batch` execution fallback for oversized FetchXML strings (`POST $batch` with `GET` inner request).",
+      "Paging-cookie (`paging-cookie`) pagination with `Next Page →`.",
+      "Generates ready-to-paste JavaScript `fetch` and `Xrm.WebApi.retrieveMultipleRecords` snippets."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "FetchXML only performs reads (`GET`, or `POST $batch` wrapping an inner `GET` when enabled or when URL length requires it). In Safe Mode, `$batch` requests prompt once for confirmation.",
+    "tips": [
+      "Use `distinct=\"true\"` or `aggregate=\"true\"` carefully—remember Dataverse enforces a 50,000-record aggregate limit unless filtered.",
+      "Prefer building complex joins visually in **Visual FetchXML Builder**, then click `🔍 Open in Runner` to test and export snippets."
+    ],
+    "related": ["fetchxml-builder", "sql-playground", "webapi-playground"]
+  },
+  "webapi-playground": {
+    "summary": "Compose and execute Dataverse OData Web API requests (`GET`, `POST`, `PATCH`, `PUT`, `DELETE`) with custom headers, JSON body formatting, `@odata.nextLink` pagination, saved presets & history, JS/C# code snippets, and CSV/JSON export.",
+    "prerequisites": [
+      "Appropriate Dataverse privileges for the targeted OData resource and HTTP method."
+    ],
+    "steps": [
+      "Choose an HTTP method (`odata-method`) and enter a relative OData path in `odata-path` (e.g. `/accounts?$select=name&$top=10`)—or choose a preset/history query (`preset-select`, `history-select`).",
+      "Add optional custom headers (`odata-headers`) and JSON request body (`✨ Format JSON` to beautify).",
+      "Press `Ctrl+Enter` or click `▶ Execute (Ctrl+Enter)` to run the request against your configured Dataverse API version.",
+      "Browse `Table` (with `Filter rows…`), `JSON`, or `Code Snippets` (JS/C#), follow `@odata.nextLink` via `Next Page →`, and `📋 Copy JSON` or `📥 Export CSV`."
+    ],
+    "features": [
+      "Supports full CRUD + custom action/function calls (`GET`, `POST`, `PATCH`, `PUT`, `DELETE`).",
+      "Follows `@odata.nextLink` pagination and renders both formatted annotations and raw OData fields.",
+      "Generates JS `fetch` and C# `HttpClient` snippets and persists local saved queries/history."
+    ],
+    "securityMode": "Full CRUD (Method-Dependent)",
+    "securityNote": "`GET` requests execute immediately in Safe Mode; `POST`, `PATCH`, `PUT`, and `DELETE` requests trigger the Host Security Gateway approval modal before execution.",
+    "tips": [
+      "Can be launched directly from **SQL Query** (`🌐 Open in Web API`) with `?sql=` pre-populated.",
+      "Include `Prefer: odata.include-annotations=\"*\"` in custom headers (enabled by default in `DV.fetch`) to see formatted OptionSet/lookup labels."
+    ],
+    "related": ["sql-playground", "fetchxml-playground", "custom-api"]
+  },
+  "sql-playground": {
+    "summary": "Execute read-only T-SQL `SELECT` queries directly against the Dataverse Web API (`?sql=` endpoint), automatically resolve `FROM` table EntitySet names and expand `SELECT *` from `EntityDefinitions`, inspect table columns, follow `@odata.nextLink` paging, open in Web API, and export CSV/JSON.",
+    "prerequisites": [
+      "Dataverse TDS/SQL Web API `?sql=` query support on the target table and Read privileges on queried tables.",
+      "Metadata read privilege (`EntityDefinitions`) for `FROM` table resolution and `SELECT *` expansion."
+    ],
+    "steps": [
+      "Choose a starter query from `preset-select` or type a T-SQL `SELECT` query in `sql-input` (click `✨ Format SQL` to format, or `📋 Columns` to browse table attributes).",
+      "Keep `chk-expand-star` checked if you write `SELECT *` (auto-expands columns from `EntityDefinitions`), or enter an optional `entityset-override`.",
+      "Press `Ctrl+Enter` or click `▶ Execute (Ctrl+Enter)` (toggle `chk-use-batch` if SQL exceeds URL length limits).",
+      "Review results in `Table`, `JSON`, or `Code Snippets`, follow `Next Page →`, export via `📥 Export CSV`, or click `🌐 Open in Web API` to inspect the underlying `?sql=...` OData request."
+    ],
+    "features": [
+      "Executes Dataverse `?sql=` read-only T-SQL queries with `EntityDefinitions` table & column discovery.",
+      "Built-in `📋 Columns` schema drawer for inserting exact column names.",
+      "One-click handoff to **OData Web API** (`🌐 Open in Web API`), `$batch` fallback, and CSV/JSON export."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Enforces read-only T-SQL `SELECT` execution (rejecting writes/DDL). `$batch` fallback sends a `POST $batch` wrapping a `GET` query.",
+    "tips": [
+      "Dataverse `?sql=` requires the EntitySet route (`/accounts?sql=...`)—SQL Query resolves `FROM account` to `accounts` automatically.",
+      "Use `TOP N` in your `SELECT` statement to keep exploratory queries fast."
+    ],
+    "related": ["webapi-playground", "fetchxml-playground", "fetchxml-builder"]
+  },
+  "fetchxml-builder": {
+    "summary": "Visually construct Dataverse FetchXML queries (pick tables, select columns, add `link-entity` joins, build `AND`/`OR` filter conditions, configure sorting, Top N, Distinct, and Aggregates), reverse-parse existing FetchXML back into the visual UI, preview live rows, and send straight to FetchXML Runner or SQL Query.",
+    "prerequisites": [
+      "Metadata read privilege (`EntityDefinitions`) and Read privileges on queried tables."
+    ],
+    "steps": [
+      "Pick a table in `entity-select` and configure options (`inp-top`, `chk-distinct`, `chk-aggregate`); check attributes in the column picker (`Filter columns…`).",
+      "Click `+ Condition` (choose `AND`/`OR` in `filter-logic`), `+ Join` (`link-entity`), or `+ Sort` to assemble the query visually—FetchXML updates live in `xml-output`.",
+      "To edit existing FetchXML visually, paste XML into `xml-output` and click `↙ Parse XML`.",
+      "Click `▶ Preview` to test live rows (and `📥 Export CSV`), `📋 Copy XML`, `🔍 Open in Runner`, or `🗄️ Open in SQL`."
+    ],
+    "features": [
+      "Two-way visual builder and `↙ Parse XML` reverse-parser.",
+      "Supports `link-entity` joins, `AND`/`OR` filter criteria, order-by clauses, Top N, Distinct, and Aggregates.",
+      "Direct handoff to **FetchXML Runner** and **SQL Query**."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Uses only `GET` requests against `EntityDefinitions` and FetchXML read previews.",
+    "tips": [
+      "Use `↙ Parse XML` whenever you copy FetchXML from a View or Dynamics Advanced Find and want to adjust columns or joins visually.",
+      "Click `🗄️ Open in SQL` to convert your selected table/columns/top/filters into a starter T-SQL query."
+    ],
+    "related": ["fetchxml-playground", "sql-playground", "schema-browser"]
+  },
+  "access-checker": {
+    "summary": "Diagnose effective Dataverse record permissions (`Read`, `Write`, `Delete`, `Append`, `AppendTo`, `Assign`, `Share`) for any User or Team via `RetrievePrincipalAccess`, while inspecting record ownership, Business Unit alignment, Security Roles, and Team memberships.",
+    "prerequisites": [
+      "Read privileges on `systemuser`, `team`, `role`, `principalobjectaccess`, and `EntityDefinitions`, plus `RetrievePrincipalAccess` (System Administrator recommended)."
+    ],
+    "steps": [
+      "Choose `User` or `Team` in `principal-type` and select the target principal in `principal-select` (`Filter users/teams…`), or test with `🧪 Sample` offline.",
+      "Select the table (`entity-select`), enter the target `Record GUID` (or click `Pick Recent` to choose from recent records), and click `🛡️ Check Access`.",
+      "Inspect the effective permissions matrix (`Read`, `Write`, `Delete`, `Append`, `AppendTo`, `Assign`, `Share`), record Owner, and Owning Business Unit.",
+      "Review the principal's assigned Security Roles and Team memberships below to see why access was granted or denied."
+    ],
+    "features": [
+      "Calls Dataverse `RetrievePrincipalAccess` for exact effective access evaluation.",
+      "Shows ownership (`Principal IS Owner`), Owning BU vs. User BU, Security Roles, and Team memberships together.",
+      "Receives deep-links directly from **Record Inspector** (`🛡️ Check Access`)."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Uses read-only `GET` queries and `RetrievePrincipalAccess`. Never modifies roles, sharing, or record ownership.",
+    "tips": [
+      "If a user lacks `Write` or `Read` despite having a Security Role, compare their BU against the record's **Owning BU** and verify role depth in **Role Matrix**.",
+      "Check **Personal Views** if the issue involves sharing personal views/dashboards (`GrantAccess`)."
+    ],
+    "related": ["record-inspector", "role-matrix", "bu-queues"]
+  },
+  "bu-queues": {
+    "summary": "Visualize the organization's Business Unit hierarchy tree (`businessunits`) with default teams and divisions, and audit Public/Private Queues (`queues`), email routing settings, and Queue Members (`queuemembership_association`).",
+    "prerequisites": [
+      "Read privileges on `businessunit`, `team`, `queue`, and `systemuser`."
+    ],
+    "steps": [
+      "Open **BU & Queue Explorer** (`↻ Refresh` to reload, or `🧪 Sample` offline) and switch between `🌳 BU Hierarchy` and `📥 Queues & Members`.",
+      "Use `Filter Business Units, Teams, or Queues…` to locate specific BUs or queues.",
+      "In `🌳 BU Hierarchy`, trace parent-child Business Units, divisions, and default BU teams.",
+      "In `📥 Queues & Members`, click any queue to inspect its members, visibility (Public/Private), email address, incoming email method, and owning BU, or export via `📥 Export CSV`."
+    ],
+    "features": [
+      "Builds an indented parent-child Business Unit tree automatically from `parentbusinessunitid`.",
+      "Audits Queue email routing (`Email Address`, `Incoming Method`, `State`) and member lists.",
+      "Includes `🧪 Sample` data mode and CSV export."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Queries `businessunits`, `teams`, `queues`, and `queuemembership_association` strictly via `GET`.",
+    "tips": [
+      "Use **BU Hierarchy** when diagnosing BU-level Security Role scope mismatches found in **Access Diagnostics**.",
+      "Review Private Queue membership here before routing cases or custom table items to a queue."
+    ],
+    "related": ["access-checker", "role-matrix", "user-settings"]
+  },
+  "field-security": {
+    "summary": "Compare Column-Level Security (`Read` / `Create` / `Update`) across all Column Security Profiles (`fieldsecurityprofiles` and `fieldpermissions`), scan `EntityDefinitions` for all secured columns (`IsSecured eq true`), edit permissions inline, and inspect assigned Users & Teams.",
+    "prerequisites": [
+      "Read privileges on `fieldsecurityprofile`, `fieldpermission`, `systemuser`, `team`, and `EntityDefinitions`.",
+      "Write/Create privilege on `fieldpermission` when modifying column permissions."
+    ],
+    "steps": [
+      "Open **Column Security Profiles** (`↻ Reload` to refresh); profiles load automatically alongside existing `fieldpermissions`.",
+      "Click `🔎 Find Secured Columns` to scan environment `EntityDefinitions` concurrently for all columns with `IsSecured eq true` (optionally narrow by table `sel-entity`).",
+      "Filter by table, column, or profile, select any secured column + profile cell, set `Read`/`Create`/`Update` (`chk-r`, `chk-c`, `chk-u`), and click `💾 Update Permission` or `💾 Create Permission`.",
+      "Inspect Assigned Users & Teams per profile, or export the full matrix via `📥 Export Matrix CSV`."
+    ],
+    "features": [
+      "Parallel metadata scanner (`🔎 Find Secured Columns`) discovers every secured field across tables.",
+      "Matrix view comparing `Read / Create / Update` flags across every Column Security Profile.",
+      "Inline permission editor (`PATCH`/`POST` on `fieldpermissions`) and User/Team membership viewer."
+    ],
+    "securityMode": "Read + Controlled Write",
+    "securityNote": "Scanning secured columns and viewing profiles/members is `GET`-only. Clicking `💾 Update Permission` or `💾 Create Permission` sends a `PATCH`/`POST` to `fieldpermissions` under Host Safe Mode.",
+    "tips": [
+      "Remember that even System Administrators can view/update secured columns ONLY through the built-in System Administrator Field Security Profile (read-only membership rules apply per Dataverse security).",
+      "Export the matrix CSV before and after security reviews for compliance evidence."
+    ],
+    "related": ["role-matrix", "access-checker", "schema-browser"]
+  },
+  "role-matrix": {
+    "summary": "Compare table-level security privileges (`Create`, `Read`, `Write`, `Delete`, `Append`, `AppendTo`, `Assign`, `Share`) side-by-side between two Dataverse Security Roles (`roles` / `roleprivilegescollection`), highlight differences (`chk-diff`), and export security audit CSVs.",
+    "prerequisites": [
+      "Read privileges on `role`, `privilege`, and `EntityDefinitions`."
+    ],
+    "steps": [
+      "Open **Role Matrix**; environment Security Roles and table metadata load automatically.",
+      "Choose Role A (`role-a`) and Role B (`role-b`), then click `🎭 Analyze Matrix`.",
+      "Toggle `chk-diff` (Differences Only) or filter by table name (`Filter table name…`) to pinpoint exact privilege depth mismatches (`None`, `User`, `BU`, `Parent: Child BU`, `Org`).",
+      "Click `📥 CSV` to export the side-by-side privilege comparison."
+    ],
+    "features": [
+      "Side-by-side comparison of all 8 core table privilege operations (`CRUDAASS`) with color-coded depth indicators.",
+      "`Differences Only` toggle isolates mismatched tables instantly.",
+      "CSV export for security design & audit sign-off."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Performs only `GET` calls against `roles`, `roleprivilegescollection`, and `EntityDefinitions`. Does not modify Security Roles.",
+    "tips": [
+      "Always compare a custom role against an out-of-the-box base role with `chk-diff` enabled to spot accidentally elevated `Org`-level Delete or Write privileges.",
+      "Verify effective record-level inheritance alongside teams using **Access Diagnostics**."
+    ],
+    "related": ["access-checker", "field-security", "bu-queues"]
+  },
+  "solution-inspector": {
+    "summary": "Browse Managed and Unmanaged Solutions (`solutions`), inspect included Solution Components (`solutioncomponents`), run `RetrieveMissingDependencies`, audit Solution History (`msdyn_solutionhistories`) and `ImportJobs` globally or per solution, and trigger `ExportSolution` ZIP downloads.",
+    "prerequisites": [
+      "Read privileges on `solution`, `solutioncomponent`, `msdyn_solutionhistory`, and `importjob`.",
+      "`ExportSolution` privilege (`prvExportCustomization`) when downloading solution ZIP packages."
+    ],
+    "steps": [
+      "Open **Solution Inspector & History** (`↻ Reload` to refresh) and filter solutions by name/unique name or Managed/Unmanaged (`sel-managed`).",
+      "Click `🕒 Global History` to view recent Solution History & Import Jobs across the whole environment, or select a specific solution in the list.",
+      "Inside a solution, switch between `🧩 Components`, `⚠️ Missing Deps` (`RetrieveMissingDependencies`), and `🕒 Solution History`.",
+      "Click `⬇ Export Unmanaged ZIP` or `🔒 Export Managed ZIP` to invoke `ExportSolution` and download the `.zip` package directly."
+    ],
+    "features": [
+      "Combines Solution Components, `RetrieveMissingDependencies`, `msdyn_solutionhistories`, `importjobs`, and `ExportSolution` in one tool.",
+      "Global Solution History view tracks solution installs, upgrades, uninstalls, and import errors.",
+      "Exports either Unmanaged or Managed `.zip` packages on demand."
+    ],
+    "securityMode": "Read + Controlled Export Action",
+    "securityNote": "Browsing solutions, components, dependencies, and history is `GET`-only. Clicking `Export Unmanaged/Managed ZIP` invokes `POST /ExportSolution` (gated by Host Safe Mode; does not mutate solutions in the source environment).",
+    "tips": [
+      "Always run `⚠️ Missing Deps` (`RetrieveMissingDependencies`) before exporting a solution to catch missing references early.",
+      "Pair with **Solution Layers** when a component behaves unexpectedly after a managed solution upgrade."
+    ],
+    "related": ["solution-layers", "wr-manager", "conn-refs"]
+  },
+  "solution-layers": {
+    "summary": "Inspect the ordered Managed vs. Active Unmanaged solution component layer stack (`msdyn_componentlayer`) for any component in a solution (or by Component GUID) and diagnose delete blockers using `RetrieveDependenciesForDelete` and `RetrieveDependentComponents`.",
+    "prerequisites": [
+      "Read privileges on `solution`, `solutioncomponent`, and `msdyn_componentlayer`.",
+      "Dependency read access (`RetrieveDependenciesForDelete`, `RetrieveDependentComponents`)."
+    ],
+    "steps": [
+      "Open **Solution Layers** and either pick a Solution (`solution-select`) and component type (`comp-type-filter`)—or choose `direct-type` + paste any `Component GUID` and click `Inspect GUID`.",
+      "Click a component row to query its `msdyn_componentlayers` stack from bottom base layer to top effective winner.",
+      "Check whether an **Active** unmanaged customization layer sits on top of a Managed layer (blocking managed updates).",
+      "Inspect the Dependent / Required components tables (`RetrieveDependenciesForDelete` & `RetrieveDependentComponents`) to locate delete blockers."
+    ],
+    "features": [
+      "Displays the ordered layer stack (`Top = Effective Winner`) across Managed & Active Unmanaged layers.",
+      "Supports direct Component GUID lookup even if you don't know which solution holds it.",
+      "Runs `RetrieveDependenciesForDelete` and `RetrieveDependentComponents` automatically on inspection."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Queries `solutions`, `solutioncomponents`, `msdyn_componentlayers`, `RetrieveDependenciesForDelete`, and `RetrieveDependentComponents` via `GET` only.",
+    "tips": [
+      "If a managed solution deployment doesn't appear to update a Form, View, or Workflow, inspect the component here—an **Active** unmanaged layer at order 1 overrides managed layers beneath it.",
+      "Check **Dependent Components** before removing legacy fields or Web Resources."
+    ],
+    "related": ["solution-inspector", "wr-manager", "form-view"]
+  }
+}
