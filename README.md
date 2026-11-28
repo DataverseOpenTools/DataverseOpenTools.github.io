@@ -1,6 +1,6 @@
-# DV Open Tools — Public Website & Documentation (`DataverseOpenTools.github.io`)
+# Dataverse Open Tools — Public Website & Documentation (`DataverseOpenTools.github.io`)
 
-Public landing page, tool catalog, bundle builder, and SEO documentation site for **DV Open Tools**, hosted at **https://dataverseopentools.github.io/**.
+Public landing page, tool catalog, bundle builder, and SEO documentation site for **Dataverse Open Tools**, hosted at **https://dataverseopentools.github.io/**.
 
 The core workbench (`dvot_host.html`), self-contained tools (`tools/`), and local dev servers (`dev-server/`) live in the companion repository: **https://github.com/DataverseOpenTools/dvot** (deployed to `https://dataverseopentools.github.io/dvot/`).
 

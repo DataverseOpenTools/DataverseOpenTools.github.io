@@ -143,7 +143,7 @@ function renderSeoMeta({ title, description, canonical, ogType = 'website' }) {
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0078d4" />
   <link rel="canonical" href="${esc(canonical)}" />
-  <meta property="og:site_name" content="DV Open Tools" />
+  <meta property="og:site_name" content="Dataverse Open Tools" />
   <meta property="og:type" content="${esc(ogType)}" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
@@ -372,7 +372,7 @@ function renderNav(prefixToRoot, activeKey) {
     <div class="container nav-inner">
       <a href="${prefixToRoot}" class="brand">
         <span class="brand-icon">⚡</span>
-        <span>DV Open Tools</span>
+        <span>Dataverse Open Tools</span>
       </a>
       <nav class="nav-links">
         <a href="${prefixToRoot}#how-it-works">How It Works</a>
@@ -393,7 +393,7 @@ function renderFooter(prefixToRoot) {
   return `
   <footer>
     <div class="container footer-inner">
-      <div>⚡ <strong>DV Open Tools</strong> · Zero-dependency open workbench for Dataverse</div>
+      <div>⚡ <strong>Dataverse Open Tools</strong> · Zero-dependency open workbench for Dataverse</div>
       <div class="footer-links">
         <a href="${prefixToRoot}guides/">All Tool Guides</a>
         <a href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html">Host Workbench</a>
@@ -419,7 +419,7 @@ function buildToolPage(tool, guide, index, orderedTools, byId) {
   const catSlug = categorySlug(tool.category);
   const canonicalUrl = `${SITE_ORIGIN}/tools/${tool.id}/`;
   const launchRel = `dvot_host.html?tool=${encodeURIComponent(tool.id)}`;
-  const seoTitle = `${tool.name} — Free Dataverse ${tool.category} Tool & Guide | DV Open Tools`;
+  const seoTitle = `${tool.name} — Free Dataverse ${tool.category} Tool & Guide | Dataverse Open Tools`;
   const seoDesc = `${tool.description} Free, zero-dependency Dataverse browser & Web Resource tool.`;
 
   const jsonLd = {
@@ -427,7 +427,7 @@ function buildToolPage(tool, guide, index, orderedTools, byId) {
     '@graph': [
       {
         '@type': 'SoftwareApplication',
-        name: `${tool.name} — DV Open Tools`,
+        name: `${tool.name} — Dataverse Open Tools`,
         applicationCategory: 'DeveloperApplication',
         applicationSubCategory: `Microsoft Dataverse ${tool.category}`,
         operatingSystem: 'Any (Web Browser)',
@@ -581,7 +581,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
 function buildCategoryPage(category, toolsInCat, allCategories, guides) {
   const info = CATEGORY_INFO[category] || { slug: categorySlug(category), icon: '🔧', headline: `Dataverse ${category} Tools`, summary: `Free single-file Dataverse tools in the ${category} category.` };
   const canonicalUrl = `${SITE_ORIGIN}/categories/${info.slug}/`;
-  const seoTitle = `${info.headline} | DV Open Tools`;
+  const seoTitle = `${info.headline} | Dataverse Open Tools`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -697,8 +697,8 @@ function buildGuidesIndex(orderedTools, guides) {
   const categories = ['All', ...new Set(orderedTools.map(t => t.category))];
   const realCategories = categories.filter(c => c !== 'All');
   const canonicalUrl = `${SITE_ORIGIN}/guides/`;
-  const seoTitle = `Tool User Guides (All ${orderedTools.length} Dataverse Tools) | DV Open Tools`;
-  const seoDesc = `Step-by-step user guides, required Dataverse security privileges, and Zero-Trust / Safe Mode notes for all ${orderedTools.length} free browser-based DV Open Tools.`;
+  const seoTitle = `Tool User Guides (All ${orderedTools.length} Dataverse Tools) | Dataverse Open Tools`;
+  const seoDesc = `Step-by-step user guides, required Dataverse security privileges, and Zero-Trust / Safe Mode notes for all ${orderedTools.length} free browser-based Dataverse Open Tools.`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -862,7 +862,7 @@ function buildSitemap(orderedTools, categories) {
 
 function buildLlmsTxt(orderedTools, categories) {
   const lines = [
-    '# DV Open Tools',
+    '# Dataverse Open Tools',
     '',
     `> ${orderedTools.length} free, zero-dependency, zero-trust single-file HTML developer tools for Microsoft Dataverse & Power Platform.`,
     '',

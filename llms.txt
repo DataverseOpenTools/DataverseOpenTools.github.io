@@ -1,4 +1,4 @@
-# DV Open Tools
+# Dataverse Open Tools
 
 > 39 free, zero-dependency, zero-trust single-file HTML developer tools for Microsoft Dataverse & Power Platform.
 

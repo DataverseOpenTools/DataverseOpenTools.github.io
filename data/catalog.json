@@ -51,7 +51,7 @@
     "icon": "♻️",
     "category": "Data",
     "version": "1.0.0",
-    "sizeBytes": 10957,
+    "sizeBytes": 10964,
     "description": "Preview records with FetchXML and execute throttled bulk PATCH, state activation/deactivation, or DELETE operations safely under Host Security Gateway."
   },
   {
