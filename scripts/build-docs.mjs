@@ -698,7 +698,7 @@ function buildGuidesIndex(orderedTools, guides) {
   const realCategories = categories.filter(c => c !== 'All');
   const canonicalUrl = `${SITE_ORIGIN}/guides/`;
   const seoTitle = `Tool User Guides (All ${orderedTools.length} Dataverse Tools) | DV Open Tools`;
-  const seoDesc = `Step-by-step user guides, required Dataverse security privileges, and Security Gateway notes for all ${orderedTools.length} free browser-based DV Open Tools.`;
+  const seoDesc = `Step-by-step user guides, required Dataverse security privileges, and Zero-Trust / Safe Mode notes for all ${orderedTools.length} free browser-based DV Open Tools.`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -790,7 +790,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
 
     <section class="guide-hero">
       <h1>Dataverse Open Tools — User Guides</h1>
-      <p class="lead">Step-by-step documentation, required Dataverse security privileges, Security Gateway notes, and troubleshooting tips for all ${orderedTools.length} single-file tools.</p>
+      <p class="lead">Step-by-step documentation, required Dataverse security privileges, Zero-Trust &amp; Safe Mode Security Gateway notes, and troubleshooting tips for all ${orderedTools.length} zero-dependency tools.</p>
     </section>
 
     <div class="jump-bar" aria-label="Category hub pages">
@@ -864,7 +864,7 @@ function buildLlmsTxt(orderedTools, categories) {
   const lines = [
     '# DV Open Tools',
     '',
-    `> ${orderedTools.length} free, zero-dependency, single-file HTML developer tools for Microsoft Dataverse & Power Platform.`,
+    `> ${orderedTools.length} free, zero-dependency, zero-trust single-file HTML developer tools for Microsoft Dataverse & Power Platform.`,
     '',
     `- Public Site & Bundle Builder: ${SITE_ORIGIN}/`,
     `- All Tool Guides: ${SITE_ORIGIN}/guides/`,
