@@ -988,7 +988,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
               <h3>☁️ A. Inside Dynamics 365</h3>
               <p><strong>Best for teams &amp; makers</strong> who do not want to install any CLI or run a local server.</p>
               <ul class="bullet-list" style="margin-top:8px;font-size:12.5px;">
-                <li>Upload 2 HTML Web Resources to a Solution</li>
+                <li>Upload 1 All-in-One HTML Web Resource (or Host + Bundle)</li>
                 <li>Uses your existing Dynamics 365 browser login</li>
                 <li>Zero CORS, zero terminal, works in any browser</li>
               </ul>
@@ -1028,41 +1028,37 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
 
       <section id="power-platform" class="card">
         <h2>☁️ 2. Option A — Deploy Inside Dynamics 365 / Power Platform</h2>
-        <p style="color:var(--text-sec);margin-bottom:12px;">No terminal, no CLI, and no local server required. Upload <strong>two</strong> HTML files into a Solution: the Host (<code>dvot_host.html</code>) and a Bundle Pack containing the tools (<code>dvot_bundle_all.html</code> or a custom bundle).</p>
+        <p style="color:var(--text-sec);margin-bottom:12px;">No terminal, no CLI, and no local server required. Deploy the whole suite as <strong>one single All-in-One Web Resource</strong> (<code>dvot_all_in_one.html</code>, ~510 KB — recommended), or upload slim <code>dvot_host.html</code> + a separate tool bundle (<code>dvot_bundle_all.html</code>).</p>
         <ol class="step-list">
           <li><div>
-            <strong>Download the Host &amp; a Tool Bundle:</strong>
+            <strong>Download All-in-One (Recommended) or Slim Host + Bundle:</strong>
             <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;">
-              <a class="btn btn-sm" href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html">⬇️ Download dvot_host.html (${esc(hostSizeLabel)})</a>
-              <a class="btn btn-sm btn-primary" href="../#tools">📦 Build or Download Bundle on Home Page →</a>
+              <a class="btn btn-sm btn-primary" href="${CORE_ORIGIN}/dvot_all_in_one.html" data-core-href="dvot_all_in_one.html" download="dvot_all_in_one.html">📦 Download All-in-One (~510 KB)</a>
+              <a class="btn btn-sm" href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html">⬇️ Download Slim Host (${esc(hostSizeLabel)})</a>
+              <a class="btn btn-sm" href="../#tools">🧰 Customize Subset in Bundle Builder →</a>
             </div>
-            <p style="margin-top:6px;font-size:13px;color:var(--text-sec);">Tip: On the Home Page, click <strong>📥 Download Complete Bundle</strong> to pack all ${orderedTools.length} tools into one gzip-compressed <code>dvot_bundle_all.html</code> file (~340 KB — ~7% of Dataverse's 5 MB Web Resource limit), or select only the tools your team needs.</p>
+            <p style="margin-top:6px;font-size:13px;color:var(--text-sec);"><strong>Why All-in-One is easiest:</strong> All ${orderedTools.length} tools are gzip-compressed right inside <code>dvot_all_in_one.html</code> (~10% of Dataverse's 5 MB limit). It requires only 1 upload, works under any publisher prefix without Settings edits, and skips scanning <code>dvot_*</code> Web Resources at startup.</p>
           </div></li>
           <li><div>
-            <strong>Upload both files as HTML Web Resources in Power Apps:</strong>
+            <strong>Upload as an HTML Web Resource in Power Apps:</strong>
             <br>Open <a href="https://make.powerapps.com" target="_blank" rel="noopener">make.powerapps.com</a> → select your environment → <strong>Solutions</strong> → open an unmanaged Solution → <strong>+ New → More → Web resource</strong>.
             <ul class="bullet-list" style="margin-top:6px;font-size:13px;">
-              <li>Upload <code>dvot_host.html</code> with <strong>Type = Webpage (HTML)</strong>.</li>
-              <li>Upload <code>dvot_bundle_all.html</code> (or individual <code>dvot_*.html</code> files) with <strong>Type = Webpage (HTML)</strong>.</li>
-              <li><strong>Include <code>.html</code> at the end of each Web Resource Name</strong> (for example <code>dvot_host.html</code> and <code>dvot_bundle_all.html</code>, or <code>new_dvot_host.html</code> and <code>new_dvot_bundle_all.html</code>).</li>
+              <li><strong>Single-file option:</strong> Upload <code>dvot_all_in_one.html</code> with <strong>Type = Webpage (HTML)</strong> and name ending in <code>.html</code>.</li>
+              <li><strong>2-file modular option:</strong> Upload slim <code>dvot_host.html</code> alongside <code>dvot_bundle_all.html</code> (or individual custom <code>dvot_*.html</code> Web Resources), with <strong>Type = Webpage (HTML)</strong> and <code>.html</code> at the end of each Name.</li>
             </ul>
           </div></li>
           <li><div>
-            <strong>Publish All Customizations</strong> in the solution (or publish both Web Resources).
+            <strong>Publish All Customizations</strong> in the solution (or publish the new Web Resource).
           </div></li>
           <li><div>
             <strong>Open the Workbench:</strong>
-            Open the Host Web Resource in your solution and click its <strong>URL</strong> link (e.g. <code>https://yourorg.crm.dynamics.com/WebResources/dvot_host.html</code>), or add it as a Web Resource / URL page inside any Model-Driven App SiteMap for 1-click access.
+            Open your uploaded Web Resource in the solution and click its <strong>URL</strong> link (e.g. <code>https://yourorg.crm.dynamics.com/WebResources/dvot_all_in_one.html</code>), or add it as a Web Resource / URL page inside any Model-Driven App SiteMap for 1-click access.
           </div></li>
         </ol>
 
-        <div class="callout warn" style="margin-top:14px;margin-bottom:0;">
-          <strong>Important: Solution Publisher Prefix (e.g. <code>new_</code> or <code>contoso_</code>)</strong><br>
-          Power Apps automatically prepends your Solution Publisher's prefix when creating a Web Resource.
-          <ul class="bullet-list" style="margin-top:6px;font-size:13px;">
-            <li><strong>Easiest option:</strong> Use a Solution Publisher with prefix <code>dvot</code> (then entering <code>host.html</code> and <code>bundle_all.html</code> creates <code>dvot_host.html</code> and <code>dvot_bundle_all.html</code> — zero configuration needed).</li>
-            <li><strong>If your publisher already has a prefix</strong> (e.g. <code>new_</code>, creating <code>new_dvot_host.html</code> and <code>new_dvot_bundle_all.html</code>): Open <code>new_dvot_host.html</code>, click <strong>⚙️ Settings</strong> in the bottom-left sidebar, change <strong>Tool Web Resource Prefix</strong> from <code>dvot_</code> to <code>new_dvot_</code>, and click <strong>Save &amp; Apply</strong>.</li>
-          </ul>
+        <div class="callout tip" style="margin-top:14px;margin-bottom:0;">
+          <strong>Note on Publisher Prefix (<code>new_</code> / <code>contoso_</code>) &amp; Refresh (↻):</strong><br>
+          With <strong>All-in-One</strong> (<code>dvot_all_in_one.html</code>), all tools are embedded so publisher prefixes do not matter and startup queries zero Web Resources. Only if you deploy the <strong>2-file modular setup</strong> under a non-<code>dvot</code> publisher prefix (e.g. <code>new_dvot_host.html</code> + <code>new_dvot_bundle_all.html</code>), open <strong>⚙️ Settings</strong>, set <strong>Tool Web Resource Prefix</strong> to <code>new_dvot_</code>, and click <strong>Save &amp; Apply</strong> (or use <strong>↻</strong> in the sidebar whenever you add custom standalone Web Resources).
         </div>
       </section>
 
@@ -1197,7 +1193,7 @@ node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com</code></pre
           <tbody>
             <tr>
               <td><strong>“No tools found” inside Dynamics 365</strong></td>
-              <td>Your Web Resources likely have a solution publisher prefix such as <code>new_dvot_bundle_all.html</code> while the host defaults to <code>dvot_</code>. Open <strong>⚙️ Settings</strong> in the host and set <strong>Tool Web Resource Prefix</strong> to <code>new_dvot_</code> (your prefix + <code>dvot_</code>), then click <strong>Save &amp; Apply</strong>. Also make sure your Web Resource names end in <code>.html</code>.</td>
+              <td>If you deployed separate <code>dvot_host.html</code> + <code>dvot_bundle_all.html</code>, your Solution Publisher prefix (e.g. <code>new_dvot_bundle_all.html</code>) may differ from the default <code>dvot_</code>. Open <strong>⚙️ Settings</strong> in the host, set <strong>Tool Web Resource Prefix</strong> to <code>new_dvot_</code>, and click <strong>Save &amp; Apply</strong> (and ensure Web Resource names end in <code>.html</code>). Or deploy the single <strong>All-in-One</strong> file (<code>dvot_all_in_one.html</code>), which embeds all tools and works under any prefix automatically.</td>
             </tr>
             <tr>
               <td><strong><code>401 Unauthorized</code> / <code>No token source succeeded</code></strong></td>

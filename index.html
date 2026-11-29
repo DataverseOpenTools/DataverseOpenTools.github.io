@@ -21,7 +21,7 @@
   <meta name="twitter:title" content="Dataverse Open Tools — Zero-Trust Dataverse Workbench" />
   <meta name="twitter:description" content="Zero-trust HTML workbench for Microsoft Dataverse: FetchXML, SQL Query, Schema Browser, Plugin Traces, Flow Diagnostics, Security &amp; Solutions." />
   <meta name="twitter:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Dataverse Open Tools","url":"https://dataverseopentools.github.io/","potentialAction":{"@type":"SearchAction","target":"https://dataverseopentools.github.io/guides/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"SoftwareApplication","name":"Dataverse Open Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser, macOS, Windows, Linux)","description":"Free, zero-trust, single-file HTML developer tools for Microsoft Dataverse and Power Platform inside one unified tabbed workbench.","url":"https://dataverseopentools.github.io/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is Dataverse Open Tools different from desktop tools like XrmToolBox?","acceptedAnswer":{"@type":"Answer","text":"Dataverse Open Tools runs directly in any modern browser across macOS, Linux, and Windows with zero installation or NuGet packages. You can upload tools into Dynamics 365 as Web Resources or run from GitHub Pages paired with a local proxy."}},{"@type":"Question","name":"Are Dataverse credentials or OAuth tokens stored in the browser?","acceptedAnswer":{"@type":"Answer","text":"No. Inside Power Platform, the workbench uses your active Dynamics 365 browser session. Outside Power Platform, OAuth tokens from pac auth token or az cli stay strictly in your local dev-server process memory and never touch browser storage."}},{"@type":"Question","name":"How do Zero Trust and Safe Mode protect production Dataverse environments?","acceptedAnswer":{"@type":"Answer","text":"Dataverse Open Tools enforces two layers: the browser Host Security Gateway intercepts every iframe fetch() call (requiring approval on every read and write in Zero Trust or writes in Safe Mode), while dev-server supports readOnly, minSecurityPolicy floor locking, and strict allowedOrigins enforcement at the local proxy."}},{"@type":"Question","name":"How do I deploy Dataverse Open Tools within Dataverse Web Resource size limits?","acceptedAnswer":{"@type":"Answer","text":"Upload the standalone dvot_host.html file and use the Bundle Builder on this page to pack only the tools you need into a single dvot_bundle_*.html file under the 5 MB default Web Resource limit."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Dataverse Open Tools","url":"https://dataverseopentools.github.io/","potentialAction":{"@type":"SearchAction","target":"https://dataverseopentools.github.io/guides/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"SoftwareApplication","name":"Dataverse Open Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser, macOS, Windows, Linux)","description":"Free, zero-trust, single-file HTML developer tools for Microsoft Dataverse and Power Platform inside one unified tabbed workbench.","url":"https://dataverseopentools.github.io/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is Dataverse Open Tools different from desktop tools like XrmToolBox?","acceptedAnswer":{"@type":"Answer","text":"Dataverse Open Tools runs directly in any modern browser across macOS, Linux, and Windows with zero installation or NuGet packages. You can upload tools into Dynamics 365 as Web Resources or run from GitHub Pages paired with a local proxy."}},{"@type":"Question","name":"Are Dataverse credentials or OAuth tokens stored in the browser?","acceptedAnswer":{"@type":"Answer","text":"No. Inside Power Platform, the workbench uses your active Dynamics 365 browser session. Outside Power Platform, OAuth tokens from pac auth token or az cli stay strictly in your local dev-server process memory and never touch browser storage."}},{"@type":"Question","name":"How do Zero Trust and Safe Mode protect production Dataverse environments?","acceptedAnswer":{"@type":"Answer","text":"Dataverse Open Tools enforces two layers: the browser Host Security Gateway intercepts every iframe fetch() call (requiring approval on every read and write in Zero Trust or writes in Safe Mode), while dev-server supports readOnly, minSecurityPolicy floor locking, and strict allowedOrigins enforcement at the local proxy."}},{"@type":"Question","name":"How do I deploy Dataverse Open Tools within Dataverse Web Resource size limits?","acceptedAnswer":{"@type":"Answer","text":"Use the Bundle Builder on this page to download the single All-in-One HTML file (dvot_all_in_one.html, Host + all tools gzip-compressed in ~510 KB) for 1-click upload, or export a standalone dvot_bundle_*.html file alongside slim dvot_host.html under the 5 MB default Web Resource limit."}}]}]}</script>
   <style>
     :root {
       --bg: #f5f7fb;
@@ -471,9 +471,9 @@
             <h3>1. Inside Dynamics 365 (No Terminal)</h3>
             <p>Best for teams and makers. Runs inside your org using your existing browser login.</p>
             <ol class="card-steps">
-              <li>Download <code>dvot_host.html</code> + a tool bundle (<code>dvot_bundle_all.html</code>) below.</li>
-              <li>Upload both as <strong>HTML Web Resources</strong> in a Solution &amp; Publish.</li>
-              <li>Open <code>dvot_host.html</code> URL (or set prefix in ⚙️ Settings if your publisher adds e.g. <code>new_</code>).</li>
+              <li>Download <strong>All-in-One</strong> (<code>dvot_all_in_one.html</code>, 1 file) — or slim <code>dvot_host.html</code> + a bundle below.</li>
+              <li>Upload as an <strong>HTML Web Resource</strong> in a Solution &amp; Publish (any publisher prefix works for All-in-One).</li>
+              <li>Open its Web Resource URL to launch all tools immediately.</li>
             </ol>
             <a class="card-link" href="setup/#power-platform">Step-by-step Dynamics 365 guide →</a>
           </div>
@@ -526,15 +526,15 @@
             <div class="proxy-dl-row">
               <div class="proxy-dl-group">
                 <strong style="font-size:13px;">⬇️ Download Local Proxy:</strong>
-                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.ps1" data-core-href="dev-server/dev-server.ps1" download="dev-server.ps1">PowerShell · dev-server.ps1 (49.8 KB)</a>
-                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.js" data-core-href="dev-server/dev-server.js" download="dev-server.js">Node.js · dev-server.js (44.0 KB)</a>
+                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.ps1" data-core-href="dev-server/dev-server.ps1" download="dev-server.ps1">PowerShell · dev-server.ps1 (51.5 KB)</a>
+                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.js" data-core-href="dev-server/dev-server.js" download="dev-server.js">Node.js · dev-server.js (45.4 KB)</a>
                 <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/DvOpenTools.Proxy.csproj" data-core-href="dev-server/DvOpenTools.Proxy.csproj" download="DvOpenTools.Proxy.csproj">C# .csproj (325 B)</a>
-                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/Program.cs" data-core-href="dev-server/Program.cs" download="Program.cs">C# Program.cs (61.7 KB)</a>
-                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.config.example.json" data-core-href="dev-server/dev-server.config.example.json" download="dev-server.config.json">Config JSON Template (821 B)</a>
+                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/Program.cs" data-core-href="dev-server/Program.cs" download="Program.cs">C# Program.cs (63.5 KB)</a>
+                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.config.example.json" data-core-href="dev-server/dev-server.config.example.json" download="dev-server.config.json">Config JSON Template (820 B)</a>
               </div>
               <div class="proxy-dl-group">
-                <button type="button" id="btn-dl-ds-dotnet" class="btn btn-sm btn-primary">📦 C# .NET Project (.zip · 77.4 KB)</button>
-                <button type="button" id="btn-dl-ds-all" class="btn btn-sm btn-primary">📦 All Dev Servers (.zip · 171.1 KB)</button>
+                <button type="button" id="btn-dl-ds-dotnet" class="btn btn-sm btn-primary">📦 C# .NET Project (.zip · 79.5 KB)</button>
+                <button type="button" id="btn-dl-ds-all" class="btn btn-sm btn-primary">📦 All Dev Servers (.zip · 176.4 KB)</button>
               </div>
             </div>
             <div id="ds-dl-status" class="bundle-status"><strong>Step 3 — Open Workbench:</strong> If you downloaded only the proxy above, click <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html"><strong>Open Host →</strong></a> and connect <code>http://127.0.0.1:8787</code>. (Only open <code>http://127.0.0.1:8787/dvot_host.html</code> if you cloned the full repo.) Supports multi-env <code>dev-server.config.json</code> profiles with <code>readOnly</code> &amp; <code>minSecurityPolicy</code>. <a href="setup/#troubleshooting">Troubleshooting →</a></div>
@@ -548,11 +548,12 @@
         <div class="section-head">
           <div>
             <h2>Included Tools (<span id="tools-count">40</span>)</h2>
-            <p>Download any single tool HTML, select tools to pack into a single bundle Web Resource, or download the full suite together alongside independent <code>dvot_host.html</code>.</p>
+            <p>Download one self-contained <strong>All-in-One</strong> Web Resource (Host + tools in a single ~510 KB file), pack a custom subset below, or keep slim <code>dvot_host.html</code> separate from bundles.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a id="download-host-btn" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html" class="btn">⬇️ Download Host (<span id="host-size-lbl">169.1 KB</span>)</a>
-            <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn btn-primary">Launch Host Workbench →</a>
+            <button type="button" id="btn-dl-all-in-one" class="btn btn-primary">📦 Download All-in-One (<span id="all-in-one-size-lbl">~510 KB</span>)</button>
+            <a id="download-host-btn" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html" class="btn">⬇️ Slim Host (<span id="host-size-lbl">171.9 KB</span>)</a>
+            <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn">Launch Host Workbench →</a>
           </div>
         </div>
 
@@ -587,16 +588,17 @@
               <span id="bundle-size-pill" class="size-pill">0 selected · 0 KB</span>
             </div>
             <div class="bundle-right">
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-sec);cursor:pointer;white-space:nowrap;" title="Include dvot_host.html so the output is a single All-in-One Web Resource (1 upload, works under any publisher prefix)"><input id="chk-include-host" type="checkbox" checked /> All-in-One (include Host)</label>
               <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-sec);cursor:pointer;white-space:nowrap;" title="Gzip-compress tool HTML inside the bundle (~71% smaller; requires dvot_host.html v2025.11.1+)"><input id="chk-bundle-gzip" type="checkbox" checked /> Compress (gzip)</label>
-              <input id="bundle-name" class="bundle-name-input" type="text" value="dvot_bundle_custom" title="Web Resource filename prefix (saved as .html)" aria-label="Bundle filename" />
+              <input id="bundle-name" class="bundle-name-input" type="text" value="dvot_all_in_one_custom" title="Web Resource filename (saved as .html)" aria-label="Bundle filename" />
               <button type="button" id="btn-dl-selected" class="btn btn-sm btn-primary" disabled>📦 Download Selected (<span id="btn-sel-size">0 KB</span>)</button>
-              <button type="button" id="btn-dl-all" class="btn btn-sm btn-primary">📥 Download Complete Bundle (<span id="all-size-lbl">~339 KB</span>)</button>
+              <button type="button" id="btn-dl-all" class="btn btn-sm btn-primary">📥 <span id="btn-all-mode-lbl">Download All-in-One</span> (<span id="all-size-lbl">~510 KB</span>)</button>
             </div>
           </div>
-          <div class="size-meter" title="Estimated bundle size vs Dataverse 5 MB default Web Resource limit">
+          <div class="size-meter" title="Estimated file size vs Dataverse 5 MB default Web Resource limit">
             <div id="bundle-meter-fill" class="size-meter-fill" style="width:0%"></div>
           </div>
-          <div id="bundle-status" class="bundle-status">Tip: Upload independent <code>dvot_host.html</code> + one <code>dvot_bundle_*.html</code> file into Dataverse (or import the bundle directly in Host via <strong>Load Tool from File</strong>).</div>
+          <div id="bundle-status" class="bundle-status">Tip: With <strong>All-in-One</strong> checked, upload just <strong>one</strong> HTML file into Dataverse (any prefix, zero Settings needed). Uncheck to export a standalone <code>dvot_bundle_*.html</code> alongside slim <code>dvot_host.html</code>.</div>
         </div>
 
         <div id="tools-grid" class="tools-grid"><!-- SSR_TOOLS_START -->
@@ -1667,11 +1669,11 @@
           </article>
           <article class="faq-item">
             <h3>How do I deploy within Dataverse's 5 MB Web Resource limit?</h3>
-            <p>Upload the standalone <code>dvot_host.html</code> file and use the <strong>Bundle Builder</strong> above to pack only the tools you want — or all tools gzip-compressed in <strong>~340 KB</strong> (~7% of 5 MB) — into a single <code>dvot_bundle_*.html</code> Web Resource.</p>
+            <p>All tools are gzip-compressed cleanly: the single <strong>All-in-One</strong> Web Resource (<code>dvot_all_in_one.html</code>, Host + all tools) is only <strong>~510 KB</strong> (~10% of 5 MB), or export just the tools in a <strong>~340 KB</strong> <code>dvot_bundle_*.html</code> alongside slim <code>dvot_host.html</code>.</p>
           </article>
           <article class="faq-item">
             <h3>Why did Dynamics 365 find 0 tools after uploading Web Resources?</h3>
-            <p>Power Apps prepends your Solution Publisher prefix (e.g. <code>new_dvot_bundle_all.html</code>), while the host defaults to <code>dvot_</code>. Open <strong>⚙️ Settings</strong> in the host sidebar and set <strong>Tool Web Resource Prefix</strong> to <code>new_dvot_</code> (and include <code>.html</code> in Web Resource names). <a href="setup/#power-platform">See Dynamics 365 setup →</a></p>
+            <p>With <strong>All-in-One</strong> (<code>dvot_all_in_one.html</code>), tools are embedded so publisher prefixes don't matter. If using separate <code>dvot_host.html</code> + <code>dvot_bundle_all.html</code>, Power Apps prepends your publisher prefix (e.g. <code>new_</code>) — set <strong>Tool Web Resource Prefix</strong> to <code>new_dvot_</code> in Host <strong>⚙️ Settings</strong> and click <strong>↻</strong>. <a href="setup/#power-platform">See Dynamics 365 setup →</a></p>
           </article>
           <article class="faq-item">
             <h3>Why does “Open Host →” ask for a Local Proxy URL?</h3>
@@ -1698,7 +1700,7 @@
   </footer>
 
   <script>
-    let HOST_SIZE_BYTES = 173186;
+    let HOST_SIZE_BYTES = 176047;
     const DATAVERSE_DEFAULT_WR_LIMIT = 5 * 1024 * 1024;
     const CORE_BASE = (() => {
       const qp = new URLSearchParams(location.search).get('core');
@@ -1770,20 +1772,23 @@
       return `${(n / (1024 * 1024)).toFixed(2)} MB`;
     }
 
+    function isIncludeHostEnabled() {
+      const el = document.getElementById('chk-include-host');
+      return el ? el.checked : true;
+    }
+
     function isBundleGzipEnabled() {
       const el = document.getElementById('chk-bundle-gzip');
       return el ? el.checked : true;
     }
 
-    function estimateBundleBytes(items) {
+    function estimateBundleBytes(items, includeHost = isIncludeHostEnabled()) {
       if (!items.length) return 0;
       const raw = items.reduce((s, t) => s + (t.sizeBytes || 0), 0);
-      if (isBundleGzipEnabled()) {
-        // Gzip + base64 payload (~0.308x of raw HTML + ~4.5 KB wrapper table)
-        return Math.round(raw * 0.308) + 4500;
-      }
-      // JSON string escaping + outer wrapper overhead (~1.04x + 1.5 KB)
-      return Math.round(raw * 1.04) + 1500;
+      const payloadBytes = isBundleGzipEnabled()
+        ? Math.round(raw * 0.308) + (includeHost ? 200 : 4500)
+        : Math.round(raw * 1.04) + (includeHost ? 200 : 1500);
+      return includeHost ? (HOST_SIZE_BYTES + payloadBytes) : payloadBytes;
     }
 
     async function gzipTextToBase64(text) {
@@ -1828,10 +1833,16 @@
 
     function renderBundleBar() {
       const selected = TOOLS.filter(t => selectedIds.has(t.id));
-      const estSel = estimateBundleBytes(selected);
-      const estAll = estimateBundleBytes(TOOLS);
+      const incHost = isIncludeHostEnabled();
+      const estSel = estimateBundleBytes(selected, incHost);
+      const estAll = estimateBundleBytes(TOOLS, incHost);
+      const estAllInOne = estimateBundleBytes(TOOLS, true);
 
       document.getElementById('host-size-lbl').textContent = formatBytes(HOST_SIZE_BYTES);
+      const aioLbl = document.getElementById('all-in-one-size-lbl');
+      if (aioLbl) aioLbl.textContent = `~${formatBytes(estAllInOne)}`;
+      const allModeLbl = document.getElementById('btn-all-mode-lbl');
+      if (allModeLbl) allModeLbl.textContent = incHost ? 'Download All-in-One' : 'Download Complete Bundle';
       document.getElementById('all-count').textContent = String(TOOLS.length);
       document.getElementById('all-size-lbl').textContent = `~${formatBytes(estAll)}`;
       document.getElementById('btn-sel-size').textContent = selected.length ? `~${formatBytes(estSel)}` : '0 KB';
@@ -1908,53 +1919,67 @@
       renderBundleBar();
     }
 
-    function normalizeBundleFilename(raw) {
-      let clean = String(raw || 'dvot_bundle_custom')
+    function normalizeBundleFilename(raw, fallbackName = 'dvot_bundle_custom') {
+      let clean = String(raw || fallbackName)
         .trim()
         .replace(/[^a-zA-Z0-9._-]+/g, '_')
         .replace(/\.html?$/i, '');
-      if (!clean) clean = 'dvot_bundle_custom';
+      if (!clean) clean = fallbackName;
       if (!clean.toLowerCase().startsWith('dvot_')) clean = 'dvot_' + clean;
       return `${clean}.html`;
     }
 
-    async function fetchToolHtmlText(tool) {
-      if (htmlCache.has(tool.file)) return htmlCache.get(tool.file);
-      const res = await fetch(coreUrl(tool.file), { cache: 'no-store' });
-      if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${tool.file}`);
+    async function fetchTextCached(relPath) {
+      if (htmlCache.has(relPath)) return htmlCache.get(relPath);
+      const res = await fetch(coreUrl(relPath), { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${relPath}`);
       const text = await res.text();
-      htmlCache.set(tool.file, text);
+      htmlCache.set(relPath, text);
       return text;
     }
 
-    async function downloadToolBundle(targetTools, filenameRaw) {
+    async function fetchToolHtmlText(tool) {
+      return fetchTextCached(tool.file);
+    }
+
+    async function downloadToolBundle(targetTools, filenameRaw, opts = {}) {
       if (!targetTools.length) return;
+      const includeHost = opts.includeHost !== undefined ? Boolean(opts.includeHost) : isIncludeHostEnabled();
       const statusEl = document.getElementById('bundle-status');
       const dlSelBtn = document.getElementById('btn-dl-selected');
       const dlAllBtn = document.getElementById('btn-dl-all');
+      const dlAioBtn = document.getElementById('btn-dl-all-in-one');
       dlSelBtn.disabled = true;
       dlAllBtn.disabled = true;
+      if (dlAioBtn) dlAioBtn.disabled = true;
       statusEl.className = 'bundle-status';
-      statusEl.textContent = `Fetching ${targetTools.length} tool file(s) and building bundle…`;
+      statusEl.textContent = includeHost
+        ? `Fetching host & ${targetTools.length} tool file(s) to build All-in-One Web Resource…`
+        : `Fetching ${targetTools.length} tool file(s) and building bundle…`;
 
       try {
-        const bundled = await Promise.all(targetTools.map(async t => {
-          const html = await fetchToolHtmlText(t);
-          return {
-            id: t.id,
-            wrName: t.file.replace('tools/', ''),
-            name: t.name,
-            icon: t.icon,
-            category: t.category,
-            version: t.version,
-            minHostVersion: null,
-            description: t.description,
-            sizeBytes: new Blob([html]).size,
-            html
-          };
-        }));
+        const hostPromise = includeHost ? fetchTextCached('dvot_host.html') : Promise.resolve('');
+        const [hostRaw, bundled] = await Promise.all([
+          hostPromise,
+          Promise.all(targetTools.map(async t => {
+            const html = await fetchToolHtmlText(t);
+            return {
+              id: t.id,
+              wrName: t.file.replace('tools/', ''),
+              name: t.name,
+              icon: t.icon,
+              category: t.category,
+              version: t.version,
+              minHostVersion: null,
+              description: t.description,
+              sizeBytes: new Blob([html]).size,
+              html
+            };
+          }))
+        ]);
 
-        const fileName = normalizeBundleFilename(filenameRaw);
+        const fallbackName = includeHost ? 'dvot_all_in_one_custom' : 'dvot_bundle_custom';
+        const fileName = normalizeBundleFilename(filenameRaw, fallbackName);
         const wantGzip = isBundleGzipEnabled();
         const canGzip = wantGzip && typeof CompressionStream !== 'undefined';
         const createdAt = new Date().toISOString();
@@ -1976,34 +2001,46 @@
               tools: bundled
             };
         const safeJson = JSON.stringify(payload).replace(/</g, '\\u003c');
-        const rowsHtml = bundled.map(t =>
-          `<tr><td>${esc(t.icon)} ${esc(t.name)}</td><td><code>${esc(t.wrName)}</code></td><td>${esc(t.category)}</td><td>v${esc(t.version)}</td><td>${esc(formatBytes(t.sizeBytes))}</td></tr>`
-        ).join('\n      ');
-        const compNote = canGzip
-          ? ' <strong>Gzip-compressed payload</strong> (unpacked automatically by <code>dvot_host.html</code> v2025.11.1+).'
-          : '';
+        const scriptTag = `<script type="application/json" id="dvopentools-bundle">${safeJson}</` + 'script>';
 
-        const bundleHtml = [
-          '<!DOCTYPE html>',
-          '<html lang="en">',
-          '<head>',
-          '  <meta charset="UTF-8">',
-          `  <title>Dataverse Open Tools — Bundled Tool Pack (${bundled.length} tools)</title>`,
-          '  <style>body{font-family:Segoe UI,system-ui,sans-serif;max-width:900px;margin:32px auto;padding:0 16px;color:#1e293b}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left}th{background:#f1f5f9}</style>',
-          '</head>',
-          '<body>',
-          `  <h1>📦 Dataverse Open Tools — Bundled Tool Pack (${bundled.length} tools)</h1>`,
-          `  <p>Upload this single HTML Web Resource alongside independent <code>dvot_host.html</code> (name starting with <code>dvot_</code>), or import it in Host via <strong>Load Tool from File</strong>.${compNote}</p>`,
-          '  <table>',
-          '    <thead><tr><th>Tool</th><th>Source File</th><th>Category</th><th>Version</th><th>Size</th></tr></thead>',
-          `    <tbody>\n      ${rowsHtml}\n    </tbody>`,
-          '  </table>',
-          `  <script type="application/json" id="dvopentools-bundle">${safeJson}</` + 'script>',
-          '</body>',
-          '</html>\n'
-        ].join('\n');
+        let outHtml;
+        if (includeHost) {
+          const slotMarker = '<!-- DVOT_ALL_IN_ONE_BUNDLE_SLOT -->';
+          if (hostRaw.includes(slotMarker)) {
+            outHtml = hostRaw.replace(slotMarker, scriptTag);
+          } else {
+            const bodyIdx = hostRaw.lastIndexOf('</body>');
+            outHtml = bodyIdx >= 0 ? `${hostRaw.slice(0, bodyIdx)}  ${scriptTag}\n${hostRaw.slice(bodyIdx)}` : `${hostRaw}\n${scriptTag}\n`;
+          }
+        } else {
+          const rowsHtml = bundled.map(t =>
+            `<tr><td>${esc(t.icon)} ${esc(t.name)}</td><td><code>${esc(t.wrName)}</code></td><td>${esc(t.category)}</td><td>v${esc(t.version)}</td><td>${esc(formatBytes(t.sizeBytes))}</td></tr>`
+          ).join('\n      ');
+          const compNote = canGzip
+            ? ' <strong>Gzip-compressed payload</strong> (unpacked automatically by <code>dvot_host.html</code> v2025.11.1+).'
+            : '';
+          outHtml = [
+            '<!DOCTYPE html>',
+            '<html lang="en">',
+            '<head>',
+            '  <meta charset="UTF-8">',
+            `  <title>Dataverse Open Tools — Bundled Tool Pack (${bundled.length} tools)</title>`,
+            '  <style>body{font-family:Segoe UI,system-ui,sans-serif;max-width:900px;margin:32px auto;padding:0 16px;color:#1e293b}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left}th{background:#f1f5f9}</style>',
+            '</head>',
+            '<body>',
+            `  <h1>📦 Dataverse Open Tools — Bundled Tool Pack (${bundled.length} tools)</h1>`,
+            `  <p>Upload this single HTML Web Resource alongside independent <code>dvot_host.html</code> (name starting with <code>dvot_</code>), or import it in Host via <strong>Load Tool from File</strong>.${compNote}</p>`,
+            '  <table>',
+            '    <thead><tr><th>Tool</th><th>Source File</th><th>Category</th><th>Version</th><th>Size</th></tr></thead>',
+            `    <tbody>\n      ${rowsHtml}\n    </tbody>`,
+            '  </table>',
+            `  ${scriptTag}`,
+            '</body>',
+            '</html>\n'
+          ].join('\n');
+        }
 
-        const blob = new Blob([bundleHtml], { type: 'text/html;charset=utf-8' });
+        const blob = new Blob([outHtml], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -2017,18 +2054,28 @@
         const modeNote = canGzip
           ? 'gzip-compressed'
           : (wantGzip ? 'uncompressed (CompressionStream unavailable in this browser)' : 'uncompressed');
-        statusEl.textContent = `Downloaded ${fileName} (${bundled.length} tools · actual size: ${formatBytes(blob.size)}, ${modeNote}). Upload alongside independent dvot_host.html or load in Host.`;
+        statusEl.textContent = includeHost
+          ? `Downloaded single All-in-One file ${fileName} (Host + ${bundled.length} tools · actual size: ${formatBytes(blob.size)}, ${modeNote}). Upload as 1 HTML Web Resource in Dataverse (works with any prefix).`
+          : `Downloaded ${fileName} (${bundled.length} tools · actual size: ${formatBytes(blob.size)}, ${modeNote}). Upload alongside slim dvot_host.html or load in Host.`;
       } catch (err) {
         statusEl.className = 'bundle-status err';
         statusEl.textContent = location.protocol === 'file:'
-          ? 'Browser file:// security blocks fetching ./tools/*.html for bundling. Serve via GitHub Pages or dev-server (http://127.0.0.1:8787), or run --build-bundle from dev-server CLI.'
+          ? 'Browser file:// security blocks fetching ./tools/*.html for bundling. Serve via GitHub Pages or dev-server (http://127.0.0.1:8787), or run --build-all-in-one / --build-bundle from dev-server CLI.'
           : `Bundle build failed: ${err.message}`;
       } finally {
         dlAllBtn.disabled = false;
+        if (dlAioBtn) dlAioBtn.disabled = false;
         renderBundleBar();
       }
     }
 
+    document.getElementById('chk-include-host').addEventListener('change', () => {
+      const inp = document.getElementById('bundle-name');
+      const v = inp.value.trim();
+      if (isIncludeHostEnabled() && (v === '' || v === 'dvot_bundle_custom')) inp.value = 'dvot_all_in_one_custom';
+      else if (!isIncludeHostEnabled() && (v === '' || v === 'dvot_all_in_one_custom')) inp.value = 'dvot_bundle_custom';
+      renderBundleBar();
+    });
     document.getElementById('chk-bundle-gzip').addEventListener('change', renderBundleBar);
     document.getElementById('btn-sel-all').addEventListener('click', () => {
       TOOLS.forEach(t => selectedIds.add(t.id));
@@ -2048,7 +2095,11 @@
       downloadToolBundle(target, customName);
     });
     document.getElementById('btn-dl-all').addEventListener('click', () => {
-      downloadToolBundle(TOOLS, 'dvot_bundle_all');
+      const incHost = isIncludeHostEnabled();
+      downloadToolBundle(TOOLS, incHost ? 'dvot_all_in_one' : 'dvot_bundle_all', { includeHost: incHost });
+    });
+    document.getElementById('btn-dl-all-in-one')?.addEventListener('click', () => {
+      downloadToolBundle(TOOLS, 'dvot_all_in_one', { includeHost: true });
     });
 
     // Live-sync tool catalog, host size, and dev-server metadata from core dvot repo
@@ -2088,13 +2139,13 @@
     });
 
     let DEV_SERVER_FILES = [
-      { path: 'dev-server/dev-server.ps1', archivePath: 'dev-server/dev-server.ps1', group: 'ps', sizeBytes: 50947 },
+      { path: 'dev-server/dev-server.ps1', archivePath: 'dev-server/dev-server.ps1', group: 'ps', sizeBytes: 52718 },
       { path: 'dev-server/DvOpenTools.Proxy.csproj', archivePath: 'dev-server/DvOpenTools.Proxy.csproj', group: 'dotnet', sizeBytes: 325 },
       { path: 'dev-server/Properties/launchSettings.json', archivePath: 'dev-server/Properties/launchSettings.json', group: 'dotnet', sizeBytes: 588 },
-      { path: 'dev-server/Program.cs', archivePath: 'dev-server/Program.cs', group: 'dotnet', sizeBytes: 63177 },
-      { path: 'dev-server/dev-server.js', archivePath: 'dev-server/dev-server.js', group: 'node', sizeBytes: 45013 },
-      { path: 'dev-server/dev-server.config.example.json', archivePath: 'dev-server/dev-server.config.example.json', group: 'cfg', sizeBytes: 821 },
-      { path: 'dev-server/README.md', archivePath: 'dev-server/README.md', group: 'doc', sizeBytes: 14306 }
+      { path: 'dev-server/Program.cs', archivePath: 'dev-server/Program.cs', group: 'dotnet', sizeBytes: 65072 },
+      { path: 'dev-server/dev-server.js', archivePath: 'dev-server/dev-server.js', group: 'node', sizeBytes: 46529 },
+      { path: 'dev-server/dev-server.config.example.json', archivePath: 'dev-server/dev-server.config.example.json', group: 'cfg', sizeBytes: 820 },
+      { path: 'dev-server/README.md', archivePath: 'dev-server/README.md', group: 'doc', sizeBytes: 14562 }
     ];
 
     const CRC32_TABLE = (() => {
