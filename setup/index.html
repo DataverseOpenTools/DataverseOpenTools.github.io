@@ -510,7 +510,7 @@ node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com</code></pre
             </tr>
             <tr>
               <td><strong><code>401 Unauthorized</code> / <code>No token source succeeded</code></strong></td>
-              <td>Your machine is not authenticated yet or your CLI token expired. Run <code>pac auth create --url https://yourorg.crm.dynamics.com</code> (or <code>az login</code>), confirm <code>pac org who</code> shows the right org, then click <strong>Test &amp; Retry Connection</strong> in the host modal.</td>
+              <td>Your CLI session expired, targets a different environment, or <code>pac auth token</code> returned a Power Platform API token (<code>api.powerplatform.com</code>) instead of your Dataverse org URL. Check <code>pac auth who</code> / re-run <code>pac auth create --url https://yourorg.crm.dynamics.com</code>, or run <strong><code>az login</code></strong> and start the proxy with <strong><code>--auth az</code></strong> (<code>-Auth az</code>), then click <strong>Test &amp; Retry Connection</strong>.</td>
             </tr>
             <tr>
               <td><strong><code>Could not reach proxy at http://127.0.0.1:8787</code></strong></td>
