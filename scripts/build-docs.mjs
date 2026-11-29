@@ -318,6 +318,40 @@ const SHARED_CSS = `
     .rel-desc { font-size: 12.5px; color: var(--text-sec); }
 
     .pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 12px 0 36px; }
+    .callout {
+      padding: 14px 16px; border-radius: 9px; margin: 12px 0;
+      background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--brand);
+    }
+    .callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+    .callout.tip { border-left-color: var(--accent); background: var(--accent-soft); }
+    .callout strong { display: inline; }
+    .setup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0 4px; }
+    .setup-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .setup-card h3 { font-size: 15.5px; font-weight: 750; margin-bottom: 4px; }
+    .setup-card p { font-size: 13px; color: var(--text-sec); }
+    .code-block {
+      position: relative; background: var(--code-bg); color: var(--code-fg);
+      border-radius: 9px; padding: 12px 14px; margin: 10px 0; overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.55;
+    }
+    .code-block pre { margin: 0; white-space: pre; }
+    .code-block code { background: none; border: none; padding: 0; color: inherit; font-size: inherit; }
+    .copy-mini {
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 5px; padding: 3px 8px; font-size: 11px; cursor: pointer; font-family: inherit;
+    }
+    .copy-mini:hover { background: rgba(255,255,255,0.22); }
+    .doc-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+    .doc-table th, .doc-table td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+    .doc-table th { background: var(--bg-muted); font-weight: 700; }
+    .kbd-badge {
+      display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 11.5px;
+      font-family: ui-monospace, monospace; background: var(--bg-muted); border: 1px solid var(--border);
+    }
     footer { padding: 28px 0; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-sec); }
     .footer-inner { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
@@ -325,6 +359,7 @@ const SHARED_CSS = `
     @media (max-width: 780px) {
       .nav-links { display: none; }
       .hero-top { flex-direction: column; }
+      .setup-grid { grid-template-columns: 1fr; }
     }
 `;
 
@@ -375,11 +410,11 @@ function renderNav(prefixToRoot, activeKey) {
         <span>Dataverse Open Tools</span>
       </a>
       <nav class="nav-links">
+        <a href="${prefixToRoot}setup/" class="${activeKey === 'setup' ? 'active' : ''}">Setup &amp; Usage</a>
         <a href="${prefixToRoot}#how-it-works">How It Works</a>
         <a href="${prefixToRoot}#tools">Tools Catalog</a>
         <a href="${prefixToRoot}guides/" class="${activeKey === 'guides' ? 'active' : ''}">Tool Guides</a>
         <a href="${GITHUB_DVOT_BLOB}/DV-Open-Tools-Developer-Guide.md" target="_blank" rel="noopener">Developer Guide</a>
-        <a href="${GITHUB_DVOT_BLOB}/tools/dvot_template.html" target="_blank" rel="noopener">Tool Template</a>
       </nav>
       <div class="nav-actions">
         <button id="theme-toggle" class="btn icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">🌙</button>
@@ -395,6 +430,7 @@ function renderFooter(prefixToRoot) {
     <div class="container footer-inner">
       <div>⚡ <strong>Dataverse Open Tools</strong> · Zero-trust open workbench for Dataverse</div>
       <div class="footer-links">
+        <a href="${prefixToRoot}setup/">Setup &amp; Usage Guide</a>
         <a href="${prefixToRoot}guides/">All Tool Guides</a>
         <a href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html">Host Workbench</a>
         <a href="${GITHUB_DVOT_BLOB}/tools/dvot_template.html" target="_blank" rel="noopener">Tool Template</a>
@@ -791,6 +827,9 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
     <section class="guide-hero">
       <h1>Dataverse Open Tools — User Guides</h1>
       <p class="lead">Step-by-step documentation, required Dataverse security privileges, Zero-Trust &amp; Safe Mode Security Gateway notes, and troubleshooting tips for all ${orderedTools.length} single-file tools.</p>
+      <div class="callout tip" style="margin-top:14px;margin-bottom:0;">
+        <strong>First time here?</strong> Looking for how to install, authenticate, or connect to your Dataverse org? Read the <a href="../setup/"><strong>Setup &amp; Usage Guide →</strong></a>
+      </div>
     </section>
 
     <div class="jump-bar" aria-label="Category hub pages">
@@ -848,10 +887,381 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
   return html;
 }
 
+function buildSetupPage(orderedTools) {
+  const canonicalUrl = `${SITE_ORIGIN}/setup/`;
+  const seoTitle = 'Setup & Usage Guide — How to Install, Connect & Use Dataverse Open Tools';
+  const seoDesc = `Step-by-step setup and usage guide for Dataverse Open Tools: deploy ${orderedTools.length} single-file tools inside Dynamics 365 as Web Resources, or run from GitHub Pages / localhost with PowerShell, .NET, or Node.js.`;
+
+  let hostSizeLabel = '163 KB';
+  if (fs.existsSync(CORE_SITE_META_PATH)) {
+    const meta = JSON.parse(fs.readFileSync(CORE_SITE_META_PATH, 'utf8'));
+    if (typeof meta.hostSizeBytes === 'number' && meta.hostSizeBytes > 0) {
+      hostSizeLabel = formatBytes(meta.hostSizeBytes);
+    }
+  }
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'TechArticle',
+        headline: seoTitle,
+        description: seoDesc,
+        url: canonicalUrl
+      },
+      {
+        '@type': 'HowTo',
+        name: 'How to set up Dataverse Open Tools',
+        description: seoDesc,
+        step: [
+          { '@type': 'HowToStep', position: 1, name: 'Choose a mode', text: 'Run inside Dynamics 365 as Web Resources (no local CLI required), or run from GitHub Pages / local clone using the dev-server auth proxy.' },
+          { '@type': 'HowToStep', position: 2, name: 'Connect to Dataverse', text: 'Upload dvot_host.html and a bundle in Power Apps and publish, or sign in with pac auth create / az login, start dev-server, and connect http://127.0.0.1:8787.' },
+          { '@type': 'HowToStep', position: 3, name: 'Run tools safely', text: 'Use the sidebar or Ctrl+K Command Palette to open tools under Safe Mode or Zero Trust Security Gateway protection.' }
+        ]
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Setup & Usage', item: canonicalUrl }
+        ]
+      }
+    ]
+  };
+
+  const html = `<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl, ogType: 'article' })}
+  <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
+  <style>${SHARED_CSS}</style>
+</head>
+<body>
+  ${renderNav('../', 'setup')}
+
+  <main class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../">Home</a><span class="sep">/</span>
+      <strong>Setup &amp; Usage Guide</strong>
+    </nav>
+
+    <section class="guide-hero">
+      <div class="hero-top">
+        <div class="tool-hero-ico">🚀</div>
+        <div>
+          <div class="meta-row">
+            <span class="badge badge-brand">Getting Started</span>
+            <span class="badge badge-safe">Zero Build Steps · Zero Browser Tokens</span>
+            <span class="badge">${orderedTools.length} Tools Included</span>
+          </div>
+          <h1>Setup &amp; Usage Guide</h1>
+          <p class="lead">Dataverse Open Tools is a single-file HTML workbench (<code>dvot_host.html</code>) plus ${orderedTools.length} modular tools. Follow the mode that matches how you work — inside Dynamics 365 with no terminal setup, or from your laptop via a zero-token local proxy.</p>
+          <div class="hero-actions">
+            <a href="#power-platform" class="btn btn-primary">☁️ Option A: Inside Dynamics 365</a>
+            <a href="#hosted-proxy" class="btn">🔌 Option B: Hosted + Local Proxy</a>
+            <a href="#local-repo" class="btn">💻 Option C: Clone Repo Locally</a>
+            <a href="#using-workbench" class="btn">🧭 Using the Workbench</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="jump-bar">
+      <a class="jump-link" href="#choose">Which Mode?</a>
+      <a class="jump-link" href="#power-platform">A. Dynamics 365 Web Resources</a>
+      <a class="jump-link" href="#hosted-proxy">B. Hosted + Local Proxy</a>
+      <a class="jump-link" href="#local-repo">C. Cloned Repo</a>
+      <a class="jump-link" href="#using-workbench">Using the Workbench</a>
+      <a class="jump-link" href="#security">Security Gateway</a>
+      <a class="jump-link" href="#troubleshooting">Troubleshooting</a>
+    </div>
+
+    <div class="guide-grid">
+      <section id="choose" class="card">
+        <h2>🧭 1. Which Setup Mode Should I Choose?</h2>
+        <p style="color:var(--text-sec);margin-bottom:12px;">All three modes run the exact same workbench and tools. Choose based on whether you want to install it into an environment once or connect from your machine across multiple environments.</p>
+        <div class="setup-grid">
+          <div class="setup-card">
+            <div>
+              <h3>☁️ A. Inside Dynamics 365</h3>
+              <p><strong>Best for teams &amp; makers</strong> who do not want to install any CLI or run a local server.</p>
+              <ul class="bullet-list" style="margin-top:8px;font-size:12.5px;">
+                <li>Upload 2 HTML Web Resources to a Solution</li>
+                <li>Uses your existing Dynamics 365 browser login</li>
+                <li>Zero CORS, zero terminal, works in any browser</li>
+              </ul>
+            </div>
+            <a class="btn btn-sm btn-primary" href="#power-platform">Jump to Option A ↓</a>
+          </div>
+          <div class="setup-card">
+            <div>
+              <h3>🔌 B. Hosted UI + Local Proxy</h3>
+              <p><strong>Best for switching orgs fast</strong> (Dev / UAT / Prod) without uploading anything to Dataverse.</p>
+              <ul class="bullet-list" style="margin-top:8px;font-size:12.5px;">
+                <li>Requires <code>pac</code> or <code>az</code> CLI login + local proxy script</li>
+                <li>Open the hosted UI on GitHub Pages</li>
+                <li>OAuth tokens stay strictly in local proxy memory</li>
+              </ul>
+            </div>
+            <a class="btn btn-sm btn-primary" href="#hosted-proxy">Jump to Option B ↓</a>
+          </div>
+          <div class="setup-card">
+            <div>
+              <h3>💻 C. Clone Repo Locally</h3>
+              <p><strong>Best for tool authors &amp; offline use</strong> (or Safari/Firefox where <code>https://</code> → <code>http://127.0.0.1</code> may be blocked).</p>
+              <ul class="bullet-list" style="margin-top:8px;font-size:12.5px;">
+                <li>Serves UI + tools from <code>http://127.0.0.1:8787</code></li>
+                <li>Same-origin (no CORS prompts or mixed content)</li>
+                <li>Edit files in <code>tools/</code> and reload immediately</li>
+              </ul>
+            </div>
+            <a class="btn btn-sm btn-primary" href="#local-repo">Jump to Option C ↓</a>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:14px;margin-bottom:0;">
+          <strong>Wait — why does clicking “Open Host →” ask for a Proxy URL?</strong>
+          Browsers block cross-origin API requests from <code>dataverseopentools.github.io</code> directly to <code>*.dynamics.com</code> (CORS) and Dataverse Open Tools refuses to ask for passwords or client secrets in browser storage. Outside Dynamics 365, the lightweight local proxy bridges <code>/api/data/*</code> using your local <code>pac</code> or <code>az</code> CLI session. If you only want to preview tool layouts without connecting to Dataverse, click <strong>Cancel</strong> on the popup.
+        </div>
+      </section>
+
+      <section id="power-platform" class="card">
+        <h2>☁️ 2. Option A — Deploy Inside Dynamics 365 / Power Platform</h2>
+        <p style="color:var(--text-sec);margin-bottom:12px;">No terminal, no CLI, and no local server required. Upload <strong>two</strong> HTML files into a Solution: the Host (<code>dvot_host.html</code>) and a Bundle Pack containing the tools (<code>dvot_bundle_all.html</code> or a custom bundle).</p>
+        <ol class="step-list">
+          <li><div>
+            <strong>Download the Host &amp; a Tool Bundle:</strong>
+            <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;">
+              <a class="btn btn-sm" href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html">⬇️ Download dvot_host.html (${esc(hostSizeLabel)})</a>
+              <a class="btn btn-sm btn-primary" href="../#tools">📦 Build or Download Bundle on Home Page →</a>
+            </div>
+            <p style="margin-top:6px;font-size:13px;color:var(--text-sec);">Tip: On the Home Page, click <strong>📥 Download Complete Bundle</strong> to pack all ${orderedTools.length} tools into one <code>dvot_bundle_all.html</code> file (~1.2 MB — well under Dataverse's 5 MB Web Resource limit), or select only the tools your team needs.</p>
+          </div></li>
+          <li><div>
+            <strong>Upload both files as HTML Web Resources in Power Apps:</strong>
+            <br>Open <a href="https://make.powerapps.com" target="_blank" rel="noopener">make.powerapps.com</a> → select your environment → <strong>Solutions</strong> → open an unmanaged Solution → <strong>+ New → More → Web resource</strong>.
+            <ul class="bullet-list" style="margin-top:6px;font-size:13px;">
+              <li>Upload <code>dvot_host.html</code> with <strong>Type = Webpage (HTML)</strong>.</li>
+              <li>Upload <code>dvot_bundle_all.html</code> (or individual <code>dvot_*.html</code> files) with <strong>Type = Webpage (HTML)</strong>.</li>
+              <li><strong>Include <code>.html</code> at the end of each Web Resource Name</strong> (for example <code>dvot_host.html</code> and <code>dvot_bundle_all.html</code>, or <code>new_dvot_host.html</code> and <code>new_dvot_bundle_all.html</code>).</li>
+            </ul>
+          </div></li>
+          <li><div>
+            <strong>Publish All Customizations</strong> in the solution (or publish both Web Resources).
+          </div></li>
+          <li><div>
+            <strong>Open the Workbench:</strong>
+            Open the Host Web Resource in your solution and click its <strong>URL</strong> link (e.g. <code>https://yourorg.crm.dynamics.com/WebResources/dvot_host.html</code>), or add it as a Web Resource / URL page inside any Model-Driven App SiteMap for 1-click access.
+          </div></li>
+        </ol>
+
+        <div class="callout warn" style="margin-top:14px;margin-bottom:0;">
+          <strong>Important: Solution Publisher Prefix (e.g. <code>new_</code> or <code>contoso_</code>)</strong><br>
+          Power Apps automatically prepends your Solution Publisher's prefix when creating a Web Resource.
+          <ul class="bullet-list" style="margin-top:6px;font-size:13px;">
+            <li><strong>Easiest option:</strong> Use a Solution Publisher with prefix <code>dvot</code> (then entering <code>host.html</code> and <code>bundle_all.html</code> creates <code>dvot_host.html</code> and <code>dvot_bundle_all.html</code> — zero configuration needed).</li>
+            <li><strong>If your publisher already has a prefix</strong> (e.g. <code>new_</code>, creating <code>new_dvot_host.html</code> and <code>new_dvot_bundle_all.html</code>): Open <code>new_dvot_host.html</code>, click <strong>⚙️ Settings</strong> in the bottom-left sidebar, change <strong>Tool Web Resource Prefix</strong> from <code>dvot_</code> to <code>new_dvot_</code>, and click <strong>Save &amp; Apply</strong>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="hosted-proxy" class="card">
+        <h2>🔌 3. Option B — Hosted Workbench + Local Proxy (No Repo Clone)</h2>
+        <p style="color:var(--text-sec);margin-bottom:12px;">Use this mode to connect straight from <strong>https://dataverseopentools.github.io/dvot/dvot_host.html</strong> to any Dev, UAT, or Prod environment without uploading anything to Dynamics 365.</p>
+        <ol class="step-list">
+          <li><div>
+            <strong>Step 1 — Sign in locally with Power Platform CLI or Azure CLI (required first!):</strong>
+            <p style="font-size:13px;color:var(--text-sec);margin-top:4px;">The local proxy acquires OAuth tokens on your machine — browser JS never sees them. Authenticate using <strong>either</strong> tool:</p>
+            <div class="code-block"><button type="button" class="copy-mini" data-copy-block>Copy</button><pre><code># Option 1: Power Platform CLI (recommended on Windows / cross-platform .NET tool)
+pac auth create --url https://yourorg.crm.dynamics.com
+
+# Option 2: Azure CLI (great on macOS, Linux, or multi-tenant environments)
+az login</code></pre></div>
+            <p style="font-size:12.5px;color:var(--text-sec);margin-top:4px;"><em>Tip:</em> Need <code>pac</code> in a normal Windows/macOS/Linux terminal? Install it via <code>dotnet tool install --global Microsoft.PowerApps.CLI.Tool</code> (the VS Code extension only adds <code>pac</code> inside VS Code's integrated terminal).</p>
+          </div></li>
+          <li><div>
+            <strong>Step 2 — Download &amp; Start the Local Proxy (<code>dev-server</code>):</strong>
+            <p style="font-size:13px;color:var(--text-sec);margin-top:4px;">Download a proxy from the <a href="../#local-proxy">Home Page Local Proxy section</a> (PowerShell, .NET 8+, or Node.js 18+). Choose the command that matches what you downloaded:</p>
+            <div class="code-block"><button type="button" class="copy-mini" data-copy-block>Copy</button><pre><code># If you downloaded and extracted a .zip (files live inside a dev-server/ folder):
+.\\dev-server\\dev-server.ps1 -Env https://yourorg.crm.dynamics.com        # Windows PowerShell
+dotnet run --project dev-server -- --env https://yourorg.crm.dynamics.com # C# .NET 8+
+node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com      # Node.js 18+
+
+# If you downloaded a single script directly (e.g. inside ~/Downloads):
+.\\dev-server.ps1 -Env https://yourorg.crm.dynamics.com
+node dev-server.js --env https://yourorg.crm.dynamics.com</code></pre></div>
+            <p style="font-size:12.5px;color:var(--text-sec);margin-top:4px;">You should see <code>Server-side Bearer token acquired via ...</code> and <code>Local Server running at: http://127.0.0.1:8787</code>.</p>
+          </div></li>
+          <li><div>
+            <strong>Step 3 — Connect from the Hosted Workbench:</strong>
+            <div style="margin-top:6px;margin-bottom:6px;"><a class="btn btn-sm btn-primary" href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html">Launch Hosted Workbench →</a></div>
+            <ul class="bullet-list" style="font-size:13px;">
+              <li>When the <strong>🔌 Local Proxy Server</strong> popup appears (or click <strong>🔌 Proxy URL</strong> in the top header), keep <code>http://127.0.0.1:8787</code> and click <strong>Test &amp; Connect</strong>.</li>
+              <li>If Chrome or Edge asks <em>"Look for and connect to any device on your local network"</em>, click <strong>Allow</strong>.</li>
+              <li>The top header will turn green (<code>🟢 Proxy: 127.0.0.1:8787</code>) and show your Dataverse org and user name.</li>
+            </ul>
+          </div></li>
+        </ol>
+
+        <div class="callout tip" style="margin-top:14px;margin-bottom:0;">
+          <strong>Optional: Named Profiles (Dev / UAT / Prod Read-Only)</strong><br>
+          Download <code>dev-server.config.json</code> next to your proxy script (or into <code>dev-server/</code>), replace the sample <code>yourorg-*</code> URLs with your real environment URLs, and start with <code>--env dev</code>, <code>--env uat</code>, or <code>--env prod</code> (which locks writes via <code>"readOnly": true</code> and <code>"minSecurityPolicy": "STRICT"</code>).
+        </div>
+      </section>
+
+      <section id="local-repo" class="card">
+        <h2>💻 4. Option C — Clone Repository for Offline Use or Tool Development</h2>
+        <p style="color:var(--text-sec);margin-bottom:10px;">Cloning the full repo lets the local proxy serve <code>dvot_host.html</code> and all <code>tools/dvot_*.html</code> directly from disk at <code>http://127.0.0.1:8787</code> — zero CORS, zero browser mixed-content prompts, and instant reload after editing tools.</p>
+        <div class="code-block"><button type="button" class="copy-mini" data-copy-block>Copy</button><pre><code>git clone https://github.com/DataverseOpenTools/dvot.git
+cd dvot
+pac auth create --url https://yourorg.crm.dynamics.com   # or: az login
+node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com</code></pre></div>
+        <p style="font-size:13.5px;">Then open <a href="http://127.0.0.1:8787/dvot_host.html" target="_blank" rel="noopener"><code>http://127.0.0.1:8787/dvot_host.html</code></a> in any browser. To explore the UI without connecting to Dataverse, pass <code>--local-only</code> (or <code>-LocalOnly</code> in PowerShell).</p>
+      </section>
+
+      <section id="using-workbench" class="card">
+        <h2>🧭 5. How to Use the Workbench</h2>
+        <p style="color:var(--text-sec);margin-bottom:12px;">Once connected (green status in the bottom bar and header), all ${orderedTools.length} tools load in the left sidebar grouped by category.</p>
+        <table class="doc-table">
+          <thead><tr><th>Feature</th><th>How to Use It</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Open &amp; Pin Tools</strong></td>
+              <td>Click any tool in the sidebar to open it. Hover a tool and click <strong>☆</strong> to pin favorites to the top, or click <strong>+</strong> (or <span class="kbd-badge">Ctrl</span> / Middle-click) to open a second tab of the same tool.</td>
+            </tr>
+            <tr>
+              <td><strong>Tab Controls</strong></td>
+              <td>Hover an open tab for <strong>?</strong> (opens that tool's User Guide), <strong>⧉</strong> (duplicate tab), <strong>↻</strong> (reload tool), or <strong>×</strong> (close). Up to 5 tabs open by default (adjustable 1–10 in <strong>⚙️ Settings</strong>).</td>
+            </tr>
+            <tr>
+              <td><strong>Keyboard Shortcuts</strong></td>
+              <td>
+                <span class="kbd-badge">Ctrl+K</span> / <span class="kbd-badge">Cmd+K</span> Quick Open Command Palette ·
+                <span class="kbd-badge">Ctrl+B</span> Collapse/expand sidebar ·
+                <span class="kbd-badge">Ctrl+W</span> Close active tab ·
+                <span class="kbd-badge">Ctrl+,</span> Open Settings ·
+                <span class="kbd-badge">Ctrl+O</span> Load local <code>.html</code> tool or bundle
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Load Local Tool / Bundle</strong></td>
+              <td>Click <strong>📂 Load from File</strong> (or <strong>+</strong> in the tab bar, or drag-and-drop an <code>.html</code> file onto the window) to load a custom tool or unpack a <code>dvot_bundle_*.html</code> file into your sidebar.</td>
+            </tr>
+            <tr>
+              <td><strong>Central Network Console</strong></td>
+              <td>Click <strong>📡 API calls</strong> in the bottom status bar to open the live audit drawer. Filter by tool, click <strong>View</strong> on any request to inspect endpoint, latency, response headers, and payload, or click <strong>📥 Export CSV</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Preview / Sample Mode</strong></td>
+              <td>Tools with a <strong>🧪 Sample</strong> button can be explored safely offline before connecting to a live Dataverse org.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="security" class="card">
+        <h2>🛡️ 6. Security Gateway &amp; Write Protection</h2>
+        <p style="color:var(--text-sec);margin-bottom:10px;">Every Dataverse Web API call made by any tool passes through the Host Security Gateway. Change the policy anytime via <strong>⚙️ Settings</strong> (or click <strong>🛡️ Safe Mode</strong> in the bottom status bar):</p>
+        <table class="doc-table">
+          <thead><tr><th>Policy Mode</th><th>What Happens on API Calls</th><th>Best For</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>🟡 Safe Mode</strong> <em>(Default)</em></td>
+              <td>Read queries (<code>GET</code>) run automatically. Any write/mutating call (<code>POST</code>, <code>PATCH</code>, <code>PUT</code>, <code>DELETE</code>) pauses and opens an approval dialog showing the exact endpoint and JSON payload.</td>
+              <td>Daily Dev &amp; UAT work</td>
+            </tr>
+            <tr>
+              <td><strong>🟢 Audit Only</strong></td>
+              <td>All calls execute immediately and are logged in the Central Network Console.</td>
+              <td>Rapid sandbox testing</td>
+            </tr>
+            <tr>
+              <td><strong>🔴 Zero Trust (Strict)</strong></td>
+              <td><strong>Every</strong> request — including <code>GET</code> reads — pauses for explicit approval before leaving the browser.</td>
+              <td>Production inspection</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout" style="margin-top:12px;margin-bottom:0;">
+          <strong>Note on Read-Only Proxy Lock &amp; <code>$batch</code> Queries:</strong><br>
+          • If your local proxy was started with <code>--read-only</code> (or <code>"readOnly": true</code> in config), the proxy rejects all non-<code>GET</code> calls with HTTP <code>403</code> and locks the browser UI so it cannot downgrade below <code>minSecurityPolicy</code>.<br>
+          • In Dataverse, very long FetchXML queries or certain functions automatically use <code>POST /$batch</code> or Dataverse actions; under Safe Mode, those will show the approval popup so you can verify the query payload before approving.
+        </div>
+      </section>
+
+      <section id="troubleshooting" class="card">
+        <h2>🧯 7. Troubleshooting Common Issues</h2>
+        <table class="doc-table">
+          <thead><tr><th>Symptom</th><th>Cause &amp; Fix</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>“No tools found” inside Dynamics 365</strong></td>
+              <td>Your Web Resources likely have a solution publisher prefix such as <code>new_dvot_bundle_all.html</code> while the host defaults to <code>dvot_</code>. Open <strong>⚙️ Settings</strong> in the host and set <strong>Tool Web Resource Prefix</strong> to <code>new_dvot_</code> (your prefix + <code>dvot_</code>), then click <strong>Save &amp; Apply</strong>. Also make sure your Web Resource names end in <code>.html</code>.</td>
+            </tr>
+            <tr>
+              <td><strong><code>401 Unauthorized</code> / <code>No token source succeeded</code></strong></td>
+              <td>Your machine is not authenticated yet or your CLI token expired. Run <code>pac auth create --url https://yourorg.crm.dynamics.com</code> (or <code>az login</code>), confirm <code>pac org who</code> shows the right org, then click <strong>Test &amp; Retry Connection</strong> in the host modal.</td>
+            </tr>
+            <tr>
+              <td><strong><code>Could not reach proxy at http://127.0.0.1:8787</code></strong></td>
+              <td>
+                1. Confirm your terminal proxy is still running.<br>
+                2. In Chrome/Edge, accept the <strong>Local Network Access</strong> permission prompt.<br>
+                3. Disable <strong>Brave Shields</strong> or strict privacy blockers for <code>dataverseopentools.github.io</code>.<br>
+                4. If using Safari or Firefox and <code>https://</code> → <code>http://127.0.0.1</code> is blocked, <a href="#local-repo">clone the repo</a> and open <code>http://127.0.0.1:8787/dvot_host.html</code> directly.
+              </td>
+            </tr>
+            <tr>
+              <td><strong><code>404 Not Found</code> at <code>http://127.0.0.1:8787/dvot_host.html</code></strong></td>
+              <td>You downloaded only the <code>dev-server</code> proxy files without cloning the full <code>dvot</code> repository. Keep your proxy running in the terminal and open the hosted workbench at <a href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html">https://dataverseopentools.github.io/dvot/dvot_host.html</a> instead!</td>
+            </tr>
+            <tr>
+              <td><strong><code>dev-server.ps1</code> cannot be loaded (running scripts is disabled)</strong></td>
+              <td>Run <code>Unblock-File .\\dev-server.ps1</code> once, or start PowerShell with <code>powershell -ExecutionPolicy Bypass -File .\\dev-server\\dev-server.ps1 -Env https://yourorg.crm.dynamics.com</code>.</td>
+            </tr>
+            <tr>
+              <td><strong><code>pac</code> is not recognized outside VS Code</strong></td>
+              <td>VS Code's Power Platform Tools extension keeps <code>pac.exe</code> private inside VS Code's integrated terminal. Install it globally with <code>dotnet tool install --global Microsoft.PowerApps.CLI.Tool</code> or use <code>az login</code> instead.</td>
+            </tr>
+            <tr>
+              <td><strong>Opening <code>dvot_host.html</code> from <code>file://</code> fails with <code>403</code></strong></td>
+              <td>Browser <code>file://</code> pages send <code>Origin: null</code>. Start the proxy with <code>--allow-origin null</code> (Node/.NET) or <code>-AllowOrigin null</code> (PowerShell), or open <code>http://127.0.0.1:8787/dvot_host.html</code> instead.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  ${renderFooter('../')}
+  ${THEME_AND_CORE_SCRIPT}
+  <script>
+    document.querySelectorAll('[data-copy-block]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const codeEl = btn.parentElement?.querySelector('code');
+        if (!codeEl) return;
+        try {
+          await navigator.clipboard.writeText(codeEl.textContent.trim());
+          const prev = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = prev; }, 1500);
+        } catch {}
+      });
+    });
+  </script>
+</body>
+</html>
+`;
+  validateInlineScripts(html, 'setup/index.html');
+  return html;
+}
+
 function buildSitemap(orderedTools, categories) {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
     { loc: `${SITE_ORIGIN}/`, priority: '1.0', changefreq: 'weekly' },
+    { loc: `${SITE_ORIGIN}/setup/`, priority: '0.95', changefreq: 'weekly' },
     { loc: `${SITE_ORIGIN}/guides/`, priority: '0.9', changefreq: 'weekly' },
     ...categories.map(c => ({ loc: `${SITE_ORIGIN}/categories/${categorySlug(c)}/`, priority: '0.85', changefreq: 'weekly' })),
     ...orderedTools.map(t => ({ loc: `${SITE_ORIGIN}/tools/${t.id}/`, priority: '0.8', changefreq: 'monthly' }))
@@ -867,6 +1277,7 @@ function buildLlmsTxt(orderedTools, categories) {
     `> ${orderedTools.length} free, zero-trust single-file HTML developer tools for Microsoft Dataverse & Power Platform.`,
     '',
     `- Public Site & Bundle Builder: ${SITE_ORIGIN}/`,
+    `- Setup & Usage Guide: ${SITE_ORIGIN}/setup/`,
     `- All Tool Guides: ${SITE_ORIGIN}/guides/`,
     `- Hosted Workbench: ${CORE_ORIGIN}/dvot_host.html`,
     `- Core Source Repository: https://github.com/DataverseOpenTools/dvot`,
@@ -941,6 +1352,30 @@ function syncHomeHtml(orderedTools, guides, categories) {
       html = html.replace(/let HOST_SIZE_BYTES = \d+;/, `let HOST_SIZE_BYTES = ${meta.hostSizeBytes};`);
       html = html.replace(/(<span id="host-size-lbl">)[^<]*(<\/span>)/, `$1${formatBytes(meta.hostSizeBytes)}$2`);
     }
+    if (Array.isArray(meta.devServerFiles) && meta.devServerFiles.length) {
+      const dsFormatted = JSON.stringify(meta.devServerFiles, null, 6)
+        .replace(/^\[/, '[\n      ')
+        .replace(/\n\]$/, '\n    ]');
+      const prettyEntries = meta.devServerFiles.map(d =>
+        `      { path: '${d.path}', archivePath: '${d.archivePath}', group: '${d.group}', sizeBytes: ${d.sizeBytes} }`
+      ).join(',\n');
+      void dsFormatted;
+      html = html.replace(
+        /let DEV_SERVER_FILES = \[[\s\S]*?\n\s{4}\];/,
+        `let DEV_SERVER_FILES = [\n${prettyEntries}\n    ];`
+      );
+      for (const d of meta.devServerFiles) {
+        const escapedPath = d.path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp(`(data-core-href="${escapedPath}"[^>]*>[^<]*\\()[^)]+(\\))`);
+        html = html.replace(re, `$1${formatBytes(d.sizeBytes)}$2`);
+      }
+      const dotnetTotal = meta.devServerFiles
+        .filter(f => f.group === 'dotnet' || f.group === 'cfg' || f.group === 'doc')
+        .reduce((s, f) => s + (f.sizeBytes || 0), 0);
+      const allTotal = meta.devServerFiles.reduce((s, f) => s + (f.sizeBytes || 0), 0);
+      html = html.replace(/(id="btn-dl-ds-dotnet"[^>]*>📦 C# \.NET Project \(\.zip · )[^)]+(\)<\/button>)/, `$1${formatBytes(dotnetTotal)}$2`);
+      html = html.replace(/(id="btn-dl-ds-all"[^>]*>📦 All Dev Servers \(\.zip · )[^)]+(\)<\/button>)/, `$1${formatBytes(allTotal)}$2`);
+    }
   }
 
   validateInlineScripts(html, 'index.html');
@@ -978,6 +1413,10 @@ function main() {
     fs.writeFileSync(path.join(outDir, 'index.html'), buildCategoryPage(cat, toolsInCat, categories, guides), 'utf8');
   }
 
+  const setupDir = path.join(SITE_ROOT, 'setup');
+  fs.mkdirSync(setupDir, { recursive: true });
+  fs.writeFileSync(path.join(setupDir, 'index.html'), buildSetupPage(orderedTools), 'utf8');
+
   const guidesDir = path.join(SITE_ROOT, 'guides');
   fs.mkdirSync(guidesDir, { recursive: true });
   fs.writeFileSync(path.join(guidesDir, 'index.html'), buildGuidesIndex(orderedTools, guides), 'utf8');
@@ -987,7 +1426,7 @@ function main() {
 
   syncHomeHtml(orderedTools, guides, categories);
 
-  console.log(`PASS: Built ${orderedTools.length} tool guides, ${categories.length} category hubs, guides/index.html, llms.txt, and sitemap.xml (${orderedTools.length + categories.length + 2} URLs).`);
+  console.log(`PASS: Built setup/index.html, ${orderedTools.length} tool guides, ${categories.length} category hubs, guides/index.html, llms.txt, and sitemap.xml (${orderedTools.length + categories.length + 3} URLs).`);
 }
 
 main();

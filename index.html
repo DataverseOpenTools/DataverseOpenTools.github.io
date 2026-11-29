@@ -195,9 +195,22 @@
     }
     .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
     .card p { font-size: 13.5px; color: var(--text-sec); }
+    .card-steps { margin-top: 10px; padding-left: 18px; font-size: 13px; color: var(--text-sec); display: flex; flex-direction: column; gap: 4px; }
+    .card-steps code { font-size: 12px; }
+    .card-link { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 600; }
 
     /* Code Box */
-    .proxy-runner { margin-top: 18px; }
+    .proxy-runner {
+      margin-top: 22px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .proxy-step-title { font-size: 13.5px; font-weight: 700; margin: 12px 0 6px; display: flex; align-items: center; gap: 8px; }
+    .proxy-step-title:first-child { margin-top: 0; }
+    .proxy-note { font-size: 12.5px; color: var(--text-sec); margin-top: 6px; }
     .proxy-tabs { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
     .proxy-tab {
       padding: 6px 12px; border-radius: 7px; font-size: 12.5px; font-weight: 600;
@@ -381,11 +394,11 @@
         <span>Dataverse Open Tools</span>
       </a>
       <nav class="nav-links">
+        <a href="setup/">Setup &amp; Usage</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#tools">Tools Catalog</a>
         <a href="guides/">Tool Guides</a>
         <a href="https://github.com/DataverseOpenTools/dvot/blob/main/DV-Open-Tools-Developer-Guide.md" target="_blank" rel="noopener">Developer Guide</a>
-        <a href="https://github.com/DataverseOpenTools/dvot/blob/main/tools/dvot_template.html" target="_blank" rel="noopener">Tool Template</a>
       </nav>
       <div class="nav-actions">
         <button id="theme-toggle" class="btn icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">🌙</button>
@@ -403,9 +416,9 @@
             Self-contained HTML developer tools inside one unified tabbed workbench. Run natively inside Dynamics 365 as Web Resources or locally via proxy — with zero build steps, zero tokens stored in the browser, and a Zero-Trust Security Gateway gating every API request.
           </p>
           <div class="hero-cta">
-            <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn btn-primary btn-lg">Launch Dataverse Open Tools Host →</a>
-            <a href="#tools" class="btn btn-lg">Explore All Tools</a>
-            <a href="#local-proxy" class="btn btn-lg">Local Proxy Setup</a>
+            <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn btn-primary btn-lg">Launch Hosted Workbench →</a>
+            <a href="setup/" class="btn btn-lg">📖 Setup &amp; Usage Guide</a>
+            <a href="#tools" class="btn btn-lg">Explore Tools</a>
           </div>
           <div class="hero-stats">
             <span><strong id="hero-tools-count">40</strong> Built-in Tools</span>
@@ -426,15 +439,15 @@
               <span class="preview-tag">Zero CORS</span>
             </div>
             <div class="preview-row">
-              <span><strong>GitHub Pages / Local File</strong><br><small style="color:var(--text-sec)">Auto-detects external host &rarr; Proxy URL only</small></span>
+              <span><strong>GitHub Pages + Local Proxy</strong><br><small style="color:var(--text-sec)"><code>pac</code> or <code>az</code> tokens stay on your machine</small></span>
               <span class="preview-tag">dev-server/</span>
             </div>
             <div class="preview-row">
-              <span><strong>Zero-Trust Security Gateway</strong><br><small style="color:var(--text-sec)">Zero Trust (approve every call), Safe Mode, or Audit Log</small></span>
+              <span><strong>Zero-Trust Security Gateway</strong><br><small style="color:var(--text-sec)">Zero Trust (every call), Safe Mode (writes), or Audit</small></span>
               <span class="preview-tag">Fetch Interceptor</span>
             </div>
             <div class="preview-row">
-              <span><strong>Modular <code>tools/</code> Folder</strong><br><small style="color:var(--text-sec)">Single-file HTML tools + starter template</small></span>
+              <span><strong>40+ Built-in Tools + Bundles</strong><br><small style="color:var(--text-sec)">Ctrl+K Command Palette &amp; Central Network Console</small></span>
               <span class="preview-tag">Ctrl+K Palette</span>
             </div>
           </div>
@@ -446,34 +459,64 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Three Ways to Run</h2>
-            <p>Use the same host and tools whether you deploy to Dataverse or test straight from a local/GitHub Pages host.</p>
+            <h2>Three Ways to Set Up &amp; Run</h2>
+            <p>Choose the setup that matches your workflow — deploy once into Dynamics 365, connect from GitHub Pages with a local proxy, or clone the repo locally.</p>
           </div>
+          <a href="setup/" class="btn">📖 Full Setup &amp; Usage Guide →</a>
         </div>
 
         <div class="grid-3">
           <div class="card">
             <div class="card-icon">☁️</div>
-            <h3>1. Inside Power Platform</h3>
-            <p>Upload independent <code>dvot_host.html</code> plus either individual tool files or a single <strong>bundled tool pack</strong> (<code>dvot_bundle_*.html</code>) as HTML Web Resources. The host auto-discovers and unpacks them using your active Dynamics session.</p>
+            <h3>1. Inside Dynamics 365 (No Terminal)</h3>
+            <p>Best for teams and makers. Runs inside your org using your existing browser login.</p>
+            <ol class="card-steps">
+              <li>Download <code>dvot_host.html</code> + a tool bundle (<code>dvot_bundle_all.html</code>) below.</li>
+              <li>Upload both as <strong>HTML Web Resources</strong> in a Solution &amp; Publish.</li>
+              <li>Open <code>dvot_host.html</code> URL (or set prefix in ⚙️ Settings if your publisher adds e.g. <code>new_</code>).</li>
+            </ol>
+            <a class="card-link" href="setup/#power-platform">Step-by-step Dynamics 365 guide →</a>
           </div>
           <div class="card">
             <div class="card-icon">🔌</div>
-            <h3>2. External / GitHub Pages + Proxy</h3>
-            <p>Click <strong>Open Host →</strong> right from this page. Outside <code>*.dynamics.com</code>, the host asks only for your local proxy URL (default <code>http://127.0.0.1:8787</code>) backed by PowerShell, C# <code>.NET</code>, or Node.js.</p>
+            <h3>2. Hosted Workbench + Local Proxy</h3>
+            <p>Best for switching across Dev / UAT / Prod without uploading anything to Dataverse.</p>
+            <ol class="card-steps">
+              <li>Sign in locally with <code>pac auth create</code> or <code>az login</code>.</li>
+              <li>Download &amp; start a local proxy below (<code>http://127.0.0.1:8787</code>).</li>
+              <li>Click <strong>Open Host →</strong> and connect the Proxy URL popup.</li>
+            </ol>
+            <a class="card-link" href="setup/#hosted-proxy">Step-by-step Proxy guide →</a>
           </div>
           <div class="card">
-            <div class="card-icon">🛡️</div>
-            <h3>3. Zero-Trust Security &amp; Local Auth</h3>
-            <p>OAuth tokens stay strictly in local <code>dev-server/</code> memory with a strict Origin allowlist and optional <strong>Read-Only</strong> / policy floor (<code>minSecurityPolicy</code>) per profile, layered under the browser Host Security Gateway (<strong>Zero Trust</strong> / <strong>Safe Mode</strong>).</p>
+            <div class="card-icon">💻</div>
+            <h3>3. Clone Repo Locally (Dev &amp; Offline)</h3>
+            <p>Best for tool authors, offline preview, or browsers that block <code>https://</code> &rarr; <code>127.0.0.1</code>.</p>
+            <ol class="card-steps">
+              <li><code>git clone https://github.com/DataverseOpenTools/dvot.git</code></li>
+              <li>Start any proxy in <code>dev-server/</code> (serves UI + tools directly).</li>
+              <li>Open <code>http://127.0.0.1:8787/dvot_host.html</code> (zero CORS).</li>
+            </ol>
+            <a class="card-link" href="setup/#local-repo">Local dev &amp; Workbench guide →</a>
           </div>
         </div>
 
-        <div id="local-proxy" class="proxy-runner" role="region" aria-label="Local proxy start commands">
+        <div id="local-proxy" class="proxy-runner" role="region" aria-label="Local proxy quick start">
+          <div class="proxy-step-title">Step 1 — Sign in to Dataverse on your machine first <small style="font-weight:500;color:var(--text-sec);">(tokens stay strictly in local proxy memory)</small></div>
+          <div class="proxy-tabs" role="tablist">
+            <button type="button" class="proxy-tab active" data-auth-cmd="pac auth create --url https://yourorg.crm.dynamics.com">PAC CLI (Windows / .NET Tool)</button>
+            <button type="button" class="proxy-tab" data-auth-cmd="az login">Azure CLI (macOS / Linux / Windows)</button>
+          </div>
+          <div class="code-box">
+            <code id="auth-cmd">pac auth create --url https://yourorg.crm.dynamics.com</code>
+            <button class="copy-btn" data-copy="auth-cmd">Copy Command</button>
+          </div>
+
+          <div class="proxy-step-title">Step 2 — Download &amp; start a local proxy <small style="font-weight:500;color:var(--text-sec);">(commands assume extracted .zip or cloned repo; omit <code>dev-server/</code> for single-file downloads)</small></div>
           <div class="proxy-tabs" role="tablist">
             <button type="button" class="proxy-tab active" data-proxy-cmd=".\dev-server\dev-server.ps1 -Env https://yourorg.crm.dynamics.com">PowerShell (Windows)</button>
             <button type="button" class="proxy-tab" data-proxy-cmd="dotnet run --project dev-server -- --env https://yourorg.crm.dynamics.com">C# (.NET 8+)</button>
-            <button type="button" class="proxy-tab" data-proxy-cmd="node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com">Node.js</button>
+            <button type="button" class="proxy-tab" data-proxy-cmd="node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com">Node.js (18+)</button>
           </div>
           <div class="code-box">
             <code id="proxy-cmd">.\dev-server\dev-server.ps1 -Env https://yourorg.crm.dynamics.com</code>
@@ -483,18 +526,18 @@
             <div class="proxy-dl-row">
               <div class="proxy-dl-group">
                 <strong style="font-size:13px;">⬇️ Download Local Proxy:</strong>
-                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.ps1" data-core-href="dev-server/dev-server.ps1" download="dev-server.ps1">PowerShell · dev-server.ps1 (34.7 KB)</a>
-                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.js" data-core-href="dev-server/dev-server.js" download="dev-server.js">Node.js · dev-server.js (27.2 KB)</a>
-                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/DvOpenTools.Proxy.csproj" data-core-href="dev-server/DvOpenTools.Proxy.csproj" download="DvOpenTools.Proxy.csproj">C# .csproj (0.3 KB)</a>
-                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/Program.cs" data-core-href="dev-server/Program.cs" download="Program.cs">C# Program.cs (43.8 KB)</a>
-                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.config.example.json" data-core-href="dev-server/dev-server.config.example.json" download="dev-server.config.json">Config JSON Template (0.4 KB)</a>
+                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.ps1" data-core-href="dev-server/dev-server.ps1" download="dev-server.ps1">PowerShell · dev-server.ps1 (41.0 KB)</a>
+                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.js" data-core-href="dev-server/dev-server.js" download="dev-server.js">Node.js · dev-server.js (35.5 KB)</a>
+                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/DvOpenTools.Proxy.csproj" data-core-href="dev-server/DvOpenTools.Proxy.csproj" download="DvOpenTools.Proxy.csproj">C# .csproj (325 B)</a>
+                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/Program.cs" data-core-href="dev-server/Program.cs" download="Program.cs">C# Program.cs (51.4 KB)</a>
+                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.config.example.json" data-core-href="dev-server/dev-server.config.example.json" download="dev-server.config.json">Config JSON Template (819 B)</a>
               </div>
               <div class="proxy-dl-group">
-                <button type="button" id="btn-dl-ds-dotnet" class="btn btn-sm btn-primary">📦 C# .NET Project (.zip · 52.1 KB)</button>
-                <button type="button" id="btn-dl-ds-all" class="btn btn-sm btn-primary">📦 All Dev Servers (.zip · 114.4 KB)</button>
+                <button type="button" id="btn-dl-ds-dotnet" class="btn btn-sm btn-primary">📦 C# .NET Project (.zip · 65.9 KB)</button>
+                <button type="button" id="btn-dl-ds-all" class="btn btn-sm btn-primary">📦 All Dev Servers (.zip · 142.4 KB)</button>
               </div>
             </div>
-            <div id="ds-dl-status" class="bundle-status">Supports JSON profiles (<code>dev-server.config.json</code>) with per-environment <code>readOnly</code>, <code>minSecurityPolicy</code> (<code>SAFE</code>/<code>STRICT</code>), and <code>allowedOrigins</code> trust enforcement—run <code>--env prod</code> or no args for <code>defaultEnvironment</code>.</div>
+            <div id="ds-dl-status" class="bundle-status"><strong>Step 3 — Open Workbench:</strong> If you downloaded only the proxy above, click <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html"><strong>Open Host →</strong></a> and connect <code>http://127.0.0.1:8787</code>. (Only open <code>http://127.0.0.1:8787/dvot_host.html</code> if you cloned the full repo.) Supports multi-env <code>dev-server.config.json</code> profiles with <code>readOnly</code> &amp; <code>minSecurityPolicy</code>. <a href="setup/#troubleshooting">Troubleshooting →</a></div>
           </div>
         </div>
       </div>
@@ -1623,7 +1666,15 @@
           </article>
           <article class="faq-item">
             <h3>How do I deploy within Dataverse's 5 MB Web Resource limit?</h3>
-            <p>Upload the standalone <code>dvot_host.html</code> file and use the <strong>Bundle Builder</strong> above to pack only the tools you want into a single <code>dvot_bundle_*.html</code> Web Resource well under 5 MB.</p>
+            <p>Upload the standalone <code>dvot_host.html</code> file and use the <strong>Bundle Builder</strong> above to pack only the tools you want (or all tools in ~1.2 MB) into a single <code>dvot_bundle_*.html</code> Web Resource well under 5 MB.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Why did Dynamics 365 find 0 tools after uploading Web Resources?</h3>
+            <p>Power Apps prepends your Solution Publisher prefix (e.g. <code>new_dvot_bundle_all.html</code>), while the host defaults to <code>dvot_</code>. Open <strong>⚙️ Settings</strong> in the host sidebar and set <strong>Tool Web Resource Prefix</strong> to <code>new_dvot_</code> (and include <code>.html</code> in Web Resource names). <a href="setup/#power-platform">See Dynamics 365 setup →</a></p>
+          </article>
+          <article class="faq-item">
+            <h3>Why does “Open Host →” ask for a Local Proxy URL?</h3>
+            <p>Browsers block cross-origin API calls from <code>github.io</code> directly to <code>*.dynamics.com</code>, and the workbench never stores credentials in browser storage. Start a local proxy above after running <code>pac auth create</code> or <code>az login</code>, then click <strong>Test &amp; Connect</strong> — or deploy inside Dynamics 365 to skip the proxy completely.</p>
           </article>
         </div>
       </div>
@@ -1634,6 +1685,7 @@
     <div class="container footer-inner">
       <div>⚡ <strong>Dataverse Open Tools</strong> · Zero-trust open workbench for Dataverse</div>
       <div class="footer-links">
+        <a href="setup/">Setup &amp; Usage Guide</a>
         <a href="guides/">All Tool Guides</a>
         <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html">Host Workbench</a>
         <a href="https://github.com/DataverseOpenTools/dvot/blob/main/tools/dvot_template.html" target="_blank" rel="noopener">Tool Template</a>
@@ -1994,13 +2046,13 @@
     });
 
     let DEV_SERVER_FILES = [
-      { path: 'dev-server/dev-server.ps1', archivePath: 'dev-server/dev-server.ps1', group: 'ps', sizeBytes: 35822 },
+      { path: 'dev-server/dev-server.ps1', archivePath: 'dev-server/dev-server.ps1', group: 'ps', sizeBytes: 42021 },
       { path: 'dev-server/DvOpenTools.Proxy.csproj', archivePath: 'dev-server/DvOpenTools.Proxy.csproj', group: 'dotnet', sizeBytes: 325 },
       { path: 'dev-server/Properties/launchSettings.json', archivePath: 'dev-server/Properties/launchSettings.json', group: 'dotnet', sizeBytes: 588 },
       { path: 'dev-server/Program.cs', archivePath: 'dev-server/Program.cs', group: 'dotnet', sizeBytes: 52592 },
-      { path: 'dev-server/dev-server.js', archivePath: 'dev-server/dev-server.js', group: 'node', sizeBytes: 30073 },
-      { path: 'dev-server/dev-server.config.example.json', archivePath: 'dev-server/dev-server.config.example.json', group: 'cfg', sizeBytes: 363 },
-      { path: 'dev-server/README.md', archivePath: 'dev-server/README.md', group: 'doc', sizeBytes: 7298 }
+      { path: 'dev-server/dev-server.js', archivePath: 'dev-server/dev-server.js', group: 'node', sizeBytes: 36344 },
+      { path: 'dev-server/dev-server.config.example.json', archivePath: 'dev-server/dev-server.config.example.json', group: 'cfg', sizeBytes: 819 },
+      { path: 'dev-server/README.md', archivePath: 'dev-server/README.md', group: 'doc', sizeBytes: 13173 }
     ];
 
     const CRC32_TABLE = (() => {
@@ -2148,6 +2200,15 @@
     });
     document.getElementById('btn-dl-ds-all').addEventListener('click', () => {
       downloadDevServerZip(DEV_SERVER_FILES, 'dvot-dev-servers.zip');
+    });
+
+    document.querySelectorAll('[data-auth-cmd]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('[data-auth-cmd]').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const cmdEl = document.getElementById('auth-cmd');
+        if (cmdEl) cmdEl.textContent = tab.dataset.authCmd;
+      });
     });
 
     document.querySelectorAll('[data-proxy-cmd]').forEach(tab => {
