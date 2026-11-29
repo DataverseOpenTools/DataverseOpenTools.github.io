@@ -959,7 +959,8 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
           <h1>Setup &amp; Usage Guide</h1>
           <p class="lead">Dataverse Open Tools is a single-file HTML workbench (<code>dvot_host.html</code>) plus ${orderedTools.length} modular tools. Follow the mode that matches how you work — inside Dynamics 365 with no terminal setup, or from your laptop via a zero-token local proxy.</p>
           <div class="hero-actions">
-            <a href="#power-platform" class="btn btn-primary">☁️ Option A: Inside Dynamics 365</a>
+            <a class="btn btn-primary" href="${CORE_ORIGIN}/dvot_all_in_one.html" data-core-href="dvot_all_in_one.html" download="dvot_all_in_one.html">📦 Download All-in-One (~505 KB)</a>
+            <a href="#power-platform" class="btn">☁️ Option A: Inside Dynamics 365</a>
             <a href="#hosted-proxy" class="btn">🔌 Option B: Hosted + Local Proxy</a>
             <a href="#local-repo" class="btn">💻 Option C: Clone Repo Locally</a>
             <a href="#using-workbench" class="btn">🧭 Using the Workbench</a>

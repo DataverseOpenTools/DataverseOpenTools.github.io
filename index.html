@@ -402,6 +402,7 @@
       </nav>
       <div class="nav-actions">
         <button id="theme-toggle" class="btn icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">🌙</button>
+        <button type="button" id="nav-dl-aio" class="btn" title="Download compressed single-file All-in-One Web Resource (Host + all 40 tools)">📦 All-in-One</button>
         <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn btn-primary">Open Host →</a>
       </div>
     </div>
@@ -416,10 +417,12 @@
             Self-contained HTML developer tools inside one unified tabbed workbench. Run natively inside Dynamics 365 as Web Resources or locally via proxy — with zero build steps, zero tokens stored in the browser, and a Zero-Trust Security Gateway gating every API request.
           </p>
           <div class="hero-cta">
-            <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn btn-primary btn-lg">Launch Hosted Workbench →</a>
-            <a href="setup/" class="btn btn-lg">📖 Setup &amp; Usage Guide</a>
+            <button type="button" id="btn-hero-dl-aio" class="btn btn-primary btn-lg" title="One compressed HTML Web Resource containing the Host + all tools (1 upload, any publisher prefix)">📦 Download All-in-One (<span id="hero-aio-size-lbl">~505 KB</span>)</button>
+            <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn btn-lg">Launch Hosted Workbench →</a>
+            <a href="setup/" class="btn btn-lg">📖 Setup Guide</a>
             <a href="#tools" class="btn btn-lg">Explore Tools</a>
           </div>
+          <div id="hero-aio-status" class="bundle-status" style="display:none;margin:-10px 0 18px;"></div>
           <div class="hero-stats">
             <span><strong id="hero-tools-count">40</strong> Built-in Tools</span>
             <span><strong>0</strong> Build Steps</span>
@@ -471,11 +474,14 @@
             <h3>1. Inside Dynamics 365 (No Terminal)</h3>
             <p>Best for teams and makers. Runs inside your org using your existing browser login.</p>
             <ol class="card-steps">
-              <li>Download <strong>All-in-One</strong> (<code>dvot_all_in_one.html</code>, 1 file) — or slim <code>dvot_host.html</code> + a bundle below.</li>
+              <li>Download compressed <strong>All-in-One</strong> (<code>dvot_all_in_one.html</code>, 1 file) — or slim <code>dvot_host.html</code> + a bundle below.</li>
               <li>Upload as an <strong>HTML Web Resource</strong> in a Solution &amp; Publish (any publisher prefix works for All-in-One).</li>
               <li>Open its Web Resource URL to launch all tools immediately.</li>
             </ol>
-            <a class="card-link" href="setup/#power-platform">Step-by-step Dynamics 365 guide →</a>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;">
+              <button type="button" id="btn-card-dl-aio" class="btn btn-sm btn-primary">📦 Download All-in-One (<span id="card-aio-size-lbl">~505 KB</span>)</button>
+              <a class="card-link" style="margin-top:0;" href="setup/#power-platform">Setup guide →</a>
+            </div>
           </div>
           <div class="card">
             <div class="card-icon">🔌</div>
@@ -1839,8 +1845,10 @@
       const estAllInOne = estimateBundleBytes(TOOLS, true);
 
       document.getElementById('host-size-lbl').textContent = formatBytes(HOST_SIZE_BYTES);
-      const aioLbl = document.getElementById('all-in-one-size-lbl');
-      if (aioLbl) aioLbl.textContent = `~${formatBytes(estAllInOne)}`;
+      for (const id of ['all-in-one-size-lbl', 'hero-aio-size-lbl', 'card-aio-size-lbl']) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = `~${formatBytes(estAllInOne)}`;
+      }
       const allModeLbl = document.getElementById('btn-all-mode-lbl');
       if (allModeLbl) allModeLbl.textContent = incHost ? 'Download All-in-One' : 'Download Complete Bundle';
       document.getElementById('all-count').textContent = String(TOOLS.length);
@@ -1942,20 +1950,35 @@
       return fetchTextCached(tool.file);
     }
 
+    function triggerBlobDownload(blob, fileName) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }
+
     async function downloadToolBundle(targetTools, filenameRaw, opts = {}) {
       if (!targetTools.length) return;
       const includeHost = opts.includeHost !== undefined ? Boolean(opts.includeHost) : isIncludeHostEnabled();
-      const statusEl = document.getElementById('bundle-status');
+      const statusEl = document.getElementById(opts.statusElId || 'bundle-status') || document.getElementById('bundle-status');
       const dlSelBtn = document.getElementById('btn-dl-selected');
       const dlAllBtn = document.getElementById('btn-dl-all');
-      const dlAioBtn = document.getElementById('btn-dl-all-in-one');
+      const aioBtns = ['nav-dl-aio', 'btn-hero-dl-aio', 'btn-card-dl-aio', 'btn-dl-all-in-one']
+        .map(id => document.getElementById(id)).filter(Boolean);
       dlSelBtn.disabled = true;
       dlAllBtn.disabled = true;
-      if (dlAioBtn) dlAioBtn.disabled = true;
-      statusEl.className = 'bundle-status';
-      statusEl.textContent = includeHost
-        ? `Fetching host & ${targetTools.length} tool file(s) to build All-in-One Web Resource…`
-        : `Fetching ${targetTools.length} tool file(s) and building bundle…`;
+      aioBtns.forEach(b => { b.disabled = true; });
+      if (statusEl) {
+        statusEl.style.display = 'block';
+        statusEl.className = 'bundle-status';
+        statusEl.textContent = includeHost
+          ? `Fetching host & ${targetTools.length} tool file(s) to build compressed All-in-One Web Resource…`
+          : `Fetching ${targetTools.length} tool file(s) and building bundle…`;
+      }
 
       try {
         const hostPromise = includeHost ? fetchTextCached('dvot_host.html') : Promise.resolve('');
@@ -1980,7 +2003,7 @@
 
         const fallbackName = includeHost ? 'dvot_all_in_one_custom' : 'dvot_bundle_custom';
         const fileName = normalizeBundleFilename(filenameRaw, fallbackName);
-        const wantGzip = isBundleGzipEnabled();
+        const wantGzip = opts.forceGzip !== undefined ? Boolean(opts.forceGzip) : isBundleGzipEnabled();
         const canGzip = wantGzip && typeof CompressionStream !== 'undefined';
         const createdAt = new Date().toISOString();
         const bundleTitle = fileName.replace(/\.html$/i, '');
@@ -2044,32 +2067,59 @@
         }
 
         const blob = new Blob([outHtml], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = fileName;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        triggerBlobDownload(blob, fileName);
 
-        statusEl.className = 'bundle-status ok';
-        const modeNote = canGzip
-          ? 'gzip-compressed'
-          : (wantGzip ? 'uncompressed (CompressionStream unavailable in this browser)' : 'uncompressed');
-        statusEl.textContent = includeHost
-          ? `Downloaded single All-in-One file ${fileName} (Host + ${bundled.length} tools · actual size: ${formatBytes(blob.size)}, ${modeNote}). Upload as 1 HTML Web Resource in Dataverse (works with any prefix).`
-          : `Downloaded ${fileName} (${bundled.length} tools · actual size: ${formatBytes(blob.size)}, ${modeNote}). Upload alongside slim dvot_host.html or load in Host.`;
+        if (statusEl) {
+          statusEl.className = 'bundle-status ok';
+          const modeNote = canGzip
+            ? 'gzip-compressed'
+            : (wantGzip ? 'uncompressed (CompressionStream unavailable in this browser)' : 'uncompressed');
+          statusEl.textContent = includeHost
+            ? `Downloaded single All-in-One file ${fileName} (Host + ${bundled.length} tools · actual size: ${formatBytes(blob.size)}, ${modeNote}). Upload as 1 HTML Web Resource in Dataverse (works with any prefix).`
+            : `Downloaded ${fileName} (${bundled.length} tools · actual size: ${formatBytes(blob.size)}, ${modeNote}). Upload alongside slim dvot_host.html or load in Host.`;
+        }
       } catch (err) {
-        statusEl.className = 'bundle-status err';
-        statusEl.textContent = location.protocol === 'file:'
-          ? 'Browser file:// security blocks fetching ./tools/*.html for bundling. Serve via GitHub Pages or dev-server (http://127.0.0.1:8787), or run --build-all-in-one / --build-bundle from dev-server CLI.'
-          : `Bundle build failed: ${err.message}`;
+        if (statusEl) {
+          statusEl.className = 'bundle-status err';
+          statusEl.textContent = location.protocol === 'file:'
+            ? 'Browser file:// security blocks fetching ./tools/*.html for bundling. Serve via GitHub Pages or dev-server (http://127.0.0.1:8787), or run --build-all-in-one / --build-bundle from dev-server CLI.'
+            : `Bundle build failed: ${err.message}`;
+        }
       } finally {
         dlAllBtn.disabled = false;
-        if (dlAioBtn) dlAioBtn.disabled = false;
+        aioBtns.forEach(b => { b.disabled = false; });
         renderBundleBar();
       }
+    }
+
+    async function downloadAllInOneFast(statusElId = 'hero-aio-status') {
+      const statusEl = document.getElementById(statusElId) || document.getElementById('bundle-status');
+      const aioBtns = ['nav-dl-aio', 'btn-hero-dl-aio', 'btn-card-dl-aio', 'btn-dl-all-in-one']
+        .map(id => document.getElementById(id)).filter(Boolean);
+      aioBtns.forEach(b => { b.disabled = true; });
+      if (statusEl) {
+        statusEl.style.display = 'block';
+        statusEl.className = 'bundle-status';
+        statusEl.textContent = 'Downloading compressed All-in-One file (dvot_all_in_one.html)…';
+      }
+      try {
+        const res = await fetch(coreUrl('dvot_all_in_one.html'), { cache: 'no-store' });
+        if (res.ok) {
+          const text = await res.text();
+          if (text.includes('discoverEmbeddedBundleTools') && text.includes('id="dvopentools-bundle"')) {
+            const blob = new Blob([text], { type: 'text/html;charset=utf-8' });
+            triggerBlobDownload(blob, 'dvot_all_in_one.html');
+            if (statusEl) {
+              statusEl.className = 'bundle-status ok';
+              statusEl.textContent = `Downloaded dvot_all_in_one.html (Host + ${TOOLS.length} tools · ${formatBytes(blob.size)}, gzip-compressed). Upload as 1 HTML Web Resource in Dataverse.`;
+            }
+            return;
+          }
+        }
+      } catch {} finally {
+        aioBtns.forEach(b => { b.disabled = false; });
+      }
+      return downloadToolBundle(TOOLS, 'dvot_all_in_one', { includeHost: true, forceGzip: true, statusElId });
     }
 
     document.getElementById('chk-include-host').addEventListener('change', () => {
@@ -2101,9 +2151,10 @@
       const incHost = isIncludeHostEnabled();
       downloadToolBundle(TOOLS, incHost ? 'dvot_all_in_one' : 'dvot_bundle_all', { includeHost: incHost });
     });
-    document.getElementById('btn-dl-all-in-one')?.addEventListener('click', () => {
-      downloadToolBundle(TOOLS, 'dvot_all_in_one', { includeHost: true });
-    });
+    document.getElementById('nav-dl-aio')?.addEventListener('click', () => downloadAllInOneFast('hero-aio-status'));
+    document.getElementById('btn-hero-dl-aio')?.addEventListener('click', () => downloadAllInOneFast('hero-aio-status'));
+    document.getElementById('btn-card-dl-aio')?.addEventListener('click', () => downloadAllInOneFast('hero-aio-status'));
+    document.getElementById('btn-dl-all-in-one')?.addEventListener('click', () => downloadAllInOneFast('bundle-status'));
 
     // Live-sync tool catalog, host size, and dev-server metadata from core dvot repo
     if (location.protocol !== 'file:') {
@@ -2169,38 +2220,62 @@
       return (crc ^ 0xFFFFFFFF) >>> 0;
     }
 
-    function buildZipBytes(entries) {
+    async function deflateRawBytes(rawBytes) {
+      if (typeof CompressionStream === 'undefined') return null;
+      try {
+        const cs = new CompressionStream('deflate-raw');
+        const stream = new Blob([rawBytes]).stream().pipeThrough(cs);
+        return new Uint8Array(await new Response(stream).arrayBuffer());
+      } catch {
+        return null;
+      }
+    }
+
+    async function buildZipBytes(entries) {
       const enc = new TextEncoder();
       const now = new Date();
       const dosTime = ((now.getHours() & 0x1F) << 11) | ((now.getMinutes() & 0x3F) << 5) | ((now.getSeconds() >> 1) & 0x1F);
       const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7F) << 9) | (((now.getMonth() + 1) & 0x0F) << 5) | (now.getDate() & 0x1F);
 
+      const prepared = await Promise.all(entries.map(async e => {
+        const nameBytes = enc.encode(e.name);
+        const rawBytes = typeof e.data === 'string' ? enc.encode(e.data) : e.data;
+        const deflated = await deflateRawBytes(rawBytes);
+        const useDeflate = deflated && deflated.length < rawBytes.length;
+        return {
+          nameBytes,
+          rawBytes,
+          payload: useDeflate ? deflated : rawBytes,
+          method: useDeflate ? 8 : 0,
+          crc: crc32Bytes(rawBytes)
+        };
+      }));
+
       const locals = [];
       const centrals = [];
       let offset = 0;
 
-      for (const e of entries) {
-        const nameBytes = enc.encode(e.name);
-        const dataBytes = typeof e.data === 'string' ? enc.encode(e.data) : e.data;
-        const crc = crc32Bytes(dataBytes);
-        const size = dataBytes.length;
+      for (const item of prepared) {
+        const { nameBytes, rawBytes, payload, method, crc } = item;
+        const compSize = payload.length;
+        const rawSize = rawBytes.length;
 
         const lh = new ArrayBuffer(30 + nameBytes.length);
         const lv = new DataView(lh);
         lv.setUint32(0, 0x04034B50, true);
         lv.setUint16(4, 20, true);
         lv.setUint16(6, 0x0800, true); // UTF-8 filename flag
-        lv.setUint16(8, 0, true);      // Store (no compression)
+        lv.setUint16(8, method, true); // Deflate (8) or Store (0)
         lv.setUint16(10, dosTime, true);
         lv.setUint16(12, dosDate, true);
         lv.setUint32(14, crc, true);
-        lv.setUint32(18, size, true);
-        lv.setUint32(22, size, true);
+        lv.setUint32(18, compSize, true);
+        lv.setUint32(22, rawSize, true);
         lv.setUint16(26, nameBytes.length, true);
         lv.setUint16(28, 0, true);
         new Uint8Array(lh, 30).set(nameBytes);
         const lhU8 = new Uint8Array(lh);
-        locals.push(lhU8, dataBytes);
+        locals.push(lhU8, payload);
 
         const ch = new ArrayBuffer(46 + nameBytes.length);
         const cv = new DataView(ch);
@@ -2208,12 +2283,12 @@
         cv.setUint16(4, 20, true);
         cv.setUint16(6, 20, true);
         cv.setUint16(8, 0x0800, true);
-        cv.setUint16(10, 0, true);
+        cv.setUint16(10, method, true);
         cv.setUint16(12, dosTime, true);
         cv.setUint16(14, dosDate, true);
         cv.setUint32(16, crc, true);
-        cv.setUint32(20, size, true);
-        cv.setUint32(24, size, true);
+        cv.setUint32(20, compSize, true);
+        cv.setUint32(24, rawSize, true);
         cv.setUint16(28, nameBytes.length, true);
         cv.setUint16(30, 0, true);
         cv.setUint16(32, 0, true);
@@ -2224,7 +2299,7 @@
         new Uint8Array(ch, 46).set(nameBytes);
         centrals.push(new Uint8Array(ch));
 
-        offset += lhU8.length + size;
+        offset += lhU8.length + compSize;
       }
 
       const cdOffset = offset;
@@ -2236,8 +2311,8 @@
       ev.setUint32(0, 0x06054B50, true);
       ev.setUint16(4, 0, true);
       ev.setUint16(6, 0, true);
-      ev.setUint16(8, entries.length, true);
-      ev.setUint16(10, entries.length, true);
+      ev.setUint16(8, prepared.length, true);
+      ev.setUint16(10, prepared.length, true);
       ev.setUint32(12, cdSize, true);
       ev.setUint32(16, cdOffset, true);
       ev.setUint16(20, 0, true);
@@ -2265,18 +2340,11 @@
           if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${f.path}`);
           return { name: f.archivePath, data: new Uint8Array(await res.arrayBuffer()) };
         }));
-        const zipU8 = buildZipBytes(entries);
+        const zipU8 = await buildZipBytes(entries);
         const blob = new Blob([zipU8], { type: 'application/zip' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = zipFilename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        triggerBlobDownload(blob, zipFilename);
         statusEl.className = 'bundle-status ok';
-        statusEl.textContent = `Downloaded ${zipFilename} (${entries.length} files · ${formatBytes(blob.size)}). Extract and run from your terminal.`;
+        statusEl.textContent = `Downloaded ${zipFilename} (${entries.length} files · ${formatBytes(blob.size)}, compressed). Extract and run from your terminal.`;
       } catch (err) {
         statusEl.className = 'bundle-status err';
         statusEl.textContent = location.protocol === 'file:'
