@@ -29,7 +29,7 @@
     "icon": "🔭",
     "category": "Configuration",
     "version": "1.0.0",
-    "sizeBytes": 103969,
+    "sizeBytes": 103810,
     "description": "Discover, run FetchXML + LayoutXML, edit XML, manage sharing (GrantAccess/RevokeAccess), reassign, clone to users, or promote personal views, charts, and dashboards to System Views across all enabled users."
   },
   {
@@ -95,7 +95,7 @@
     "icon": "📊",
     "category": "Data",
     "version": "1.0.0",
-    "sizeBytes": 49607,
+    "sizeBytes": 39406,
     "description": "Count records across Dataverse tables (Total, Active, Inactive, Custom Filter) with HTTP headers inspection & CSV export."
   },
   {
@@ -128,7 +128,7 @@
     "icon": "🕒",
     "category": "Diagnostics",
     "version": "1.0.0",
-    "sizeBytes": 161523,
+    "sizeBytes": 152919,
     "description": "Unified chronological activity and event timeline across Dataverse: Audits, Plugin Traces, Flow Runs, System Jobs, Solution Operations, and Sync Logs."
   },
   {
@@ -150,7 +150,7 @@
     "icon": "🕸️",
     "category": "Diagnostics",
     "version": "1.1.0",
-    "sizeBytes": 61238,
+    "sizeBytes": 60777,
     "description": "Trace multi-hop automation chains across Cloud Flows, Plugins, Webhooks, Classic Workflows, and Business Rules with an interactive Flowchart, Cascade Tree, Edge Table, and loop detection."
   },
   {
@@ -205,7 +205,7 @@
     "icon": "🗂️",
     "category": "Extensibility",
     "version": "1.0.0",
-    "sizeBytes": 51055,
+    "sizeBytes": 50748,
     "description": "Browse Dataverse Web Resources in a virtual folder tree, edit code inline or upload local files, preview images/SVGs, compare diffs, add to solutions, publish via PublishXml, and delete."
   },
   {
@@ -249,7 +249,7 @@
     "icon": "📅",
     "category": "Flow",
     "version": "1.0.0",
-    "sizeBytes": 69456,
+    "sizeBytes": 60692,
     "description": "Visualise Power Automate cloud flow run history across a 7-day hourly timeline with response headers inspection."
   },
   {
@@ -260,7 +260,7 @@
     "icon": "🧬",
     "category": "Flow",
     "version": "1.0.0",
-    "sizeBytes": 84022,
+    "sizeBytes": 83616,
     "description": "Decode Cloud Flow clientdata or Peek-Code JSON into a readable action tree by resolving OptionSet integer codes to labels and GUIDs to actual Dataverse record names."
   },
   {
@@ -271,7 +271,7 @@
     "icon": "⚖️",
     "category": "Flow",
     "version": "1.0.0",
-    "sizeBytes": 54340,
+    "sizeBytes": 53507,
     "description": "Snapshot Cloud Flow states before deployment and run a 3-pass semantic diff (Turned Off, Turned On, Renamed, Replaced Same-Name, Added, Removed) against live Dataverse or timestamped JSON backups."
   },
   {
@@ -282,7 +282,7 @@
     "icon": "⏰",
     "category": "Flow",
     "version": "1.1.0",
-    "sizeBytes": 51634,
+    "sizeBytes": 51393,
     "description": "List all Scheduled Power Automate Cloud Flows by Solution with decoded recurrence timing, time zone, state, and a chronological Timeline view of upcoming runs."
   },
   {
@@ -337,7 +337,7 @@
     "icon": "🔍",
     "category": "Query",
     "version": "1.2.0",
-    "sizeBytes": 20541,
+    "sizeBytes": 20257,
     "description": "Execute FetchXML queries (with paging-cookie pagination, aggregates, $batch fallback, XML formatting, JS/Xrm snippets, and CSV/JSON export)."
   },
   {
@@ -359,7 +359,7 @@
     "icon": "🗄️",
     "category": "Query",
     "version": "1.0.0",
-    "sizeBytes": 27994,
+    "sizeBytes": 27708,
     "description": "Execute read-only T-SQL SELECT queries via Dataverse Web API (?sql=), auto-resolve FROM tables, expand SELECT * from metadata, follow @odata.nextLink paging, generate snippets, and export CSV/JSON."
   },
   {
@@ -370,7 +370,7 @@
     "icon": "🧱",
     "category": "Query",
     "version": "1.0.0",
-    "sizeBytes": 32175,
+    "sizeBytes": 31932,
     "description": "Build Dataverse FetchXML visually (tables, columns, link-entity joins, AND/OR filters, ordering, aggregates) or reverse-parse FetchXML, preview rows, and send to FetchXML Runner or SQL Query."
   },
   {
