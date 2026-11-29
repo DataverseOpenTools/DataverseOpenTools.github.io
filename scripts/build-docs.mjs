@@ -1071,15 +1071,12 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
         <p style="color:var(--text-sec);margin-bottom:12px;">Use this mode to connect straight from <strong>https://dataverseopentools.github.io/dvot/dvot_host.html</strong> to any Dev, UAT, or Prod environment without uploading anything to Dynamics 365.</p>
         <ol class="step-list">
           <li><div>
-            <strong>Step 1 — Sign in (built-in Entra OAuth, Azure CLI, or PAC CLI):</strong>
-            <p style="font-size:13px;color:var(--text-sec);margin-top:4px;">The local proxy acquires Dataverse OAuth tokens on your machine — browser JS never sees them. All three proxies support built-in browser/device Entra sign-in (zero extra CLIs), or you can use <code>az</code> / <code>pac</code>:</p>
-            <div class="code-block"><button type="button" class="copy-mini" data-copy-block>Copy</button><pre><code># Option 1: Built-in Microsoft Entra browser sign-in (works standalone, or as fallback for PAC Universal profiles)
-node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com --auth oauth
-
-# Option 2: Azure CLI (non-interactive silent tokens per org)
+            <strong>Step 1 — Sign in locally with Power Platform CLI or Azure CLI (required first!):</strong>
+            <p style="font-size:13px;color:var(--text-sec);margin-top:4px;">The local proxy acquires OAuth tokens on your machine — browser JS never sees them. Authenticate using <strong>either</strong> tool:</p>
+            <div class="code-block"><button type="button" class="copy-mini" data-copy-block>Copy</button><pre><code># Option 1: Azure CLI (recommended — issues org-scoped Dataverse tokens cleanly)
 az login
 
-# Option 3: Power Platform CLI (auto-detects active org URL; uses built-in OAuth or az if PAC returns api.powerplatform.com)
+# Option 2: Power Platform CLI (if PAC Universal auth returns api.powerplatform.com, use --auth az)
 pac auth create --environment https://yourorg.crm.dynamics.com</code></pre></div>
             <p style="font-size:12.5px;color:var(--text-sec);margin-top:4px;"><em>Tip:</em> Need <code>pac</code> in a normal Windows/macOS/Linux terminal? Install it via <code>dotnet tool install --global Microsoft.PowerApps.CLI.Tool</code> (the VS Code extension only adds <code>pac</code> inside VS Code's integrated terminal).</p>
           </div></li>
@@ -1118,7 +1115,8 @@ node dev-server.js --env https://yourorg.crm.dynamics.com</code></pre></div>
         <p style="color:var(--text-sec);margin-bottom:10px;">Cloning the full repo lets the local proxy serve <code>dvot_host.html</code> and all <code>tools/dvot_*.html</code> directly from disk at <code>http://127.0.0.1:8787</code> — zero CORS, zero browser mixed-content prompts, and instant reload after editing tools.</p>
         <div class="code-block"><button type="button" class="copy-mini" data-copy-block>Copy</button><pre><code>git clone https://github.com/DataverseOpenTools/dvot.git
 cd dvot
-node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com --auth oauth   # or: az login / pac auth create</code></pre></div>
+pac auth create --environment https://yourorg.crm.dynamics.com   # or: az login (recommended)
+node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com</code></pre></div>
         <p style="font-size:13.5px;">Then open <a href="http://127.0.0.1:8787/dvot_host.html" target="_blank" rel="noopener"><code>http://127.0.0.1:8787/dvot_host.html</code></a> in any browser. To explore the UI without connecting to Dataverse, pass <code>--local-only</code> (or <code>-LocalOnly</code> in PowerShell).</p>
       </section>
 
@@ -1203,7 +1201,7 @@ node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com --auth oaut
             </tr>
             <tr>
               <td><strong><code>401 Unauthorized</code> / <code>No token source succeeded</code></strong></td>
-              <td>Your CLI session expired, targets a different environment, or your active PAC Universal profile returned a Power Platform API token (<code>api.powerplatform.com</code>) from <code>pac auth token</code> instead of a Dataverse org token. Click <strong>🔐 Sign in with Microsoft Entra</strong> (or <strong>📱 Use Device Code</strong>) directly in the 401 modal, start the proxy with <strong><code>--auth oauth</code></strong> (or <strong><code>az login</code></strong> + <code>--auth az</code>), then click <strong>Test &amp; Retry Connection</strong>.</td>
+              <td>Your CLI session expired, targets a different environment, or your active PAC Universal profile returned a Power Platform API token (<code>api.powerplatform.com</code>) from <code>pac auth token</code> instead of a Dataverse org token. Check <code>pac auth list</code> / <code>pac org who</code>, or run <strong><code>az login</code></strong> and start the proxy with <strong><code>--auth az</code></strong> (<code>-Auth az</code>) — or set <code>token</code> in <code>dev-server.config.json</code> — then click <strong>Test &amp; Retry Connection</strong>.</td>
             </tr>
             <tr>
               <td><strong><code>Could not reach proxy at http://127.0.0.1:8787</code></strong></td>
