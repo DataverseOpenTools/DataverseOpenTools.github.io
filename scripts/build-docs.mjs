@@ -1036,7 +1036,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
               <a class="btn btn-sm" href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html">⬇️ Download dvot_host.html (${esc(hostSizeLabel)})</a>
               <a class="btn btn-sm btn-primary" href="../#tools">📦 Build or Download Bundle on Home Page →</a>
             </div>
-            <p style="margin-top:6px;font-size:13px;color:var(--text-sec);">Tip: On the Home Page, click <strong>📥 Download Complete Bundle</strong> to pack all ${orderedTools.length} tools into one <code>dvot_bundle_all.html</code> file (~1.2 MB — well under Dataverse's 5 MB Web Resource limit), or select only the tools your team needs.</p>
+            <p style="margin-top:6px;font-size:13px;color:var(--text-sec);">Tip: On the Home Page, click <strong>📥 Download Complete Bundle</strong> to pack all ${orderedTools.length} tools into one gzip-compressed <code>dvot_bundle_all.html</code> file (~340 KB — ~7% of Dataverse's 5 MB Web Resource limit), or select only the tools your team needs.</p>
           </div></li>
           <li><div>
             <strong>Upload both files as HTML Web Resources in Power Apps:</strong>
