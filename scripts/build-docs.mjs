@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import zlib from 'node:zlib';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 
@@ -1366,12 +1367,26 @@ function syncHomeHtml(orderedTools, guides, categories) {
         const re = new RegExp(`(data-core-href="${escapedPath}"[^>]*>[^<]*\\()[^)]+(\\))`);
         html = html.replace(re, `$1${formatBytes(d.sizeBytes)}$2`);
       }
-      const dotnetTotal = meta.devServerFiles
-        .filter(f => f.group === 'dotnet' || f.group === 'cfg' || f.group === 'doc')
-        .reduce((s, f) => s + (f.sizeBytes || 0), 0);
-      const allTotal = meta.devServerFiles.reduce((s, f) => s + (f.sizeBytes || 0), 0);
-      html = html.replace(/(id="btn-dl-ds-dotnet"[^>]*>📦 C# \.NET Project \(\.zip · )[^)]+(\)<\/button>)/, `$1${formatBytes(dotnetTotal)}$2`);
-      html = html.replace(/(id="btn-dl-ds-all"[^>]*>📦 All Dev Servers \(\.zip · )[^)]+(\)<\/button>)/, `$1${formatBytes(allTotal)}$2`);
+      const formatDevZipLabel = files => {
+        const coreRoot = path.resolve(SITE_ROOT, '..', 'dvot');
+        let allPresent = files.length > 0;
+        let zipBytes = 22; // End of Central Directory record
+        for (const f of files) {
+          const fullPath = path.join(coreRoot, f.path);
+          if (!fs.existsSync(fullPath)) { allPresent = false; break; }
+          const raw = fs.readFileSync(fullPath);
+          const comp = zlib.deflateRawSync(raw);
+          const useDeflate = comp.length < raw.length;
+          const nameLen = Buffer.byteLength(f.archivePath, 'utf8');
+          zipBytes += (30 + nameLen) + (useDeflate ? comp.length : raw.length) + (46 + nameLen);
+        }
+        if (allPresent) return `~${formatBytes(zipBytes)}`;
+        const rawTotal = files.reduce((s, f) => s + (f.sizeBytes || 0), 0);
+        return `${formatBytes(rawTotal)} raw`;
+      };
+      const dotnetFiles = meta.devServerFiles.filter(f => f.group === 'dotnet' || f.group === 'cfg' || f.group === 'doc');
+      html = html.replace(/(id="btn-dl-ds-dotnet"[^>]*>📦 C# \.NET Project \(\.zip · )[^)]+(\)<\/button>)/, `$1${formatDevZipLabel(dotnetFiles)}$2`);
+      html = html.replace(/(id="btn-dl-ds-all"[^>]*>📦 All Dev Servers \(\.zip · )[^)]+(\)<\/button>)/, `$1${formatDevZipLabel(meta.devServerFiles)}$2`);
     }
   }
 

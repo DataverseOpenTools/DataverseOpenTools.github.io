@@ -488,7 +488,7 @@
             <h3>2. Hosted Workbench + Local Proxy</h3>
             <p>Best for switching across Dev / UAT / Prod without uploading anything to Dataverse.</p>
             <ol class="card-steps">
-              <li>Sign in locally with <code>pac auth create</code> or <code>az login</code>.</li>
+              <li>Sign in locally with <code>az login</code> or <code>pac auth create --environment ...</code>.</li>
               <li>Download &amp; start a local proxy below (<code>http://127.0.0.1:8787</code>).</li>
               <li>Click <strong>Open Host →</strong> and connect the Proxy URL popup.</li>
             </ol>
@@ -510,11 +510,11 @@
         <div id="local-proxy" class="proxy-runner" role="region" aria-label="Local proxy quick start">
           <div class="proxy-step-title">Step 1 — Sign in to Dataverse on your machine first <small style="font-weight:500;color:var(--text-sec);">(tokens stay strictly in local proxy memory)</small></div>
           <div class="proxy-tabs" role="tablist">
-            <button type="button" class="proxy-tab active" data-auth-cmd="pac auth create --url https://yourorg.crm.dynamics.com">PAC CLI (Windows / .NET Tool)</button>
-            <button type="button" class="proxy-tab" data-auth-cmd="az login">Azure CLI (macOS / Linux / Windows)</button>
+            <button type="button" class="proxy-tab active" data-auth-cmd="az login">Azure CLI (Recommended · Cross-Platform)</button>
+            <button type="button" class="proxy-tab" data-auth-cmd="pac auth create --environment https://yourorg.crm.dynamics.com">PAC CLI (Windows / .NET Tool)</button>
           </div>
           <div class="code-box">
-            <code id="auth-cmd">pac auth create --url https://yourorg.crm.dynamics.com</code>
+            <code id="auth-cmd">az login</code>
             <button class="copy-btn" data-copy="auth-cmd">Copy Command</button>
           </div>
 
@@ -532,15 +532,15 @@
             <div class="proxy-dl-row">
               <div class="proxy-dl-group">
                 <strong style="font-size:13px;">⬇️ Download Local Proxy:</strong>
-                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.ps1" data-core-href="dev-server/dev-server.ps1" download="dev-server.ps1">PowerShell · dev-server.ps1 (51.5 KB)</a>
-                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.js" data-core-href="dev-server/dev-server.js" download="dev-server.js">Node.js · dev-server.js (45.4 KB)</a>
+                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.ps1" data-core-href="dev-server/dev-server.ps1" download="dev-server.ps1">PowerShell · dev-server.ps1 (51.6 KB)</a>
+                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.js" data-core-href="dev-server/dev-server.js" download="dev-server.js">Node.js · dev-server.js (46.0 KB)</a>
                 <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/DvOpenTools.Proxy.csproj" data-core-href="dev-server/DvOpenTools.Proxy.csproj" download="DvOpenTools.Proxy.csproj">C# .csproj (325 B)</a>
-                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/Program.cs" data-core-href="dev-server/Program.cs" download="Program.cs">C# Program.cs (63.5 KB)</a>
+                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/Program.cs" data-core-href="dev-server/Program.cs" download="Program.cs">C# Program.cs (63.6 KB)</a>
                 <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.config.example.json" data-core-href="dev-server/dev-server.config.example.json" download="dev-server.config.json">Config JSON Template (820 B)</a>
               </div>
               <div class="proxy-dl-group">
-                <button type="button" id="btn-dl-ds-dotnet" class="btn btn-sm btn-primary">📦 C# .NET Project (.zip · 79.5 KB)</button>
-                <button type="button" id="btn-dl-ds-all" class="btn btn-sm btn-primary">📦 All Dev Servers (.zip · 176.4 KB)</button>
+                <button type="button" id="btn-dl-ds-dotnet" class="btn btn-sm btn-primary">📦 C# .NET Project (.zip · ~21.6 KB)</button>
+                <button type="button" id="btn-dl-ds-all" class="btn btn-sm btn-primary">📦 All Dev Servers (.zip · ~48.1 KB)</button>
               </div>
             </div>
             <div id="ds-dl-status" class="bundle-status"><strong>Step 3 — Open Workbench:</strong> If you downloaded only the proxy above, click <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html"><strong>Open Host →</strong></a> and connect <code>http://127.0.0.1:8787</code>. (Only open <code>http://127.0.0.1:8787/dvot_host.html</code> if you cloned the full repo.) Supports multi-env <code>dev-server.config.json</code> profiles with <code>readOnly</code> &amp; <code>minSecurityPolicy</code>. <a href="setup/#troubleshooting">Troubleshooting →</a></div>
@@ -2193,13 +2193,13 @@
     });
 
     let DEV_SERVER_FILES = [
-      { path: 'dev-server/dev-server.ps1', archivePath: 'dev-server/dev-server.ps1', group: 'ps', sizeBytes: 52715 },
+      { path: 'dev-server/dev-server.ps1', archivePath: 'dev-server/dev-server.ps1', group: 'ps', sizeBytes: 52834 },
       { path: 'dev-server/DvOpenTools.Proxy.csproj', archivePath: 'dev-server/DvOpenTools.Proxy.csproj', group: 'dotnet', sizeBytes: 325 },
       { path: 'dev-server/Properties/launchSettings.json', archivePath: 'dev-server/Properties/launchSettings.json', group: 'dotnet', sizeBytes: 588 },
-      { path: 'dev-server/Program.cs', archivePath: 'dev-server/Program.cs', group: 'dotnet', sizeBytes: 65072 },
-      { path: 'dev-server/dev-server.js', archivePath: 'dev-server/dev-server.js', group: 'node', sizeBytes: 46535 },
+      { path: 'dev-server/Program.cs', archivePath: 'dev-server/Program.cs', group: 'dotnet', sizeBytes: 65151 },
+      { path: 'dev-server/dev-server.js', archivePath: 'dev-server/dev-server.js', group: 'node', sizeBytes: 47105 },
       { path: 'dev-server/dev-server.config.example.json', archivePath: 'dev-server/dev-server.config.example.json', group: 'cfg', sizeBytes: 820 },
-      { path: 'dev-server/README.md', archivePath: 'dev-server/README.md', group: 'doc', sizeBytes: 14562 }
+      { path: 'dev-server/README.md', archivePath: 'dev-server/README.md', group: 'doc', sizeBytes: 14711 }
     ];
 
     const CRC32_TABLE = (() => {
