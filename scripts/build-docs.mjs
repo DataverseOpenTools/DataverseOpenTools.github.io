@@ -916,7 +916,7 @@ function buildSetupPage(orderedTools) {
         description: seoDesc,
         step: [
           { '@type': 'HowToStep', position: 1, name: 'Choose a mode', text: 'Run inside Dynamics 365 as Web Resources (no local CLI required), or run from GitHub Pages / local clone using the dev-server auth proxy.' },
-          { '@type': 'HowToStep', position: 2, name: 'Connect to Dataverse', text: 'Upload dvot_host.html and a bundle in Power Apps and publish, or sign in with pac auth create / az login, start dev-server, and connect http://127.0.0.1:8787.' },
+          { '@type': 'HowToStep', position: 2, name: 'Connect to Dataverse', text: 'Upload dvot_all_in_one.html in Power Apps and publish, or sign in with az login, start dev-server, and connect http://127.0.0.1:8787.' },
           { '@type': 'HowToStep', position: 3, name: 'Run tools safely', text: 'Use the sidebar or Ctrl+K Command Palette to open tools under Safe Mode or Zero Trust Security Gateway protection.' }
         ]
       },
@@ -1002,7 +1002,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
               <h3>🔌 B. Hosted UI + Local Proxy</h3>
               <p><strong>Best for switching orgs fast</strong> (Dev / UAT / Prod) without uploading anything to Dataverse.</p>
               <ul class="bullet-list" style="margin-top:8px;font-size:12.5px;">
-                <li>Requires <code>pac</code> or <code>az</code> CLI login + local proxy script</li>
+                <li>Requires <code>az</code> CLI login (or config token) + local proxy script</li>
                 <li>Open the hosted UI on GitHub Pages</li>
                 <li>OAuth tokens stay strictly in local proxy memory</li>
               </ul>
@@ -1024,7 +1024,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
         </div>
         <div class="callout" style="margin-top:14px;margin-bottom:0;">
           <strong>Wait — why does clicking “Open Host →” ask for a Proxy URL?</strong>
-          Browsers block cross-origin API requests from <code>dataverseopentools.github.io</code> directly to <code>*.dynamics.com</code> (CORS) and Dataverse Open Tools refuses to ask for passwords or client secrets in browser storage. Outside Dynamics 365, the lightweight local proxy bridges <code>/api/data/*</code> using your local <code>pac</code> or <code>az</code> CLI session. If you only want to preview tool layouts without connecting to Dataverse, click <strong>Cancel</strong> on the popup.
+          Browsers block cross-origin API requests from <code>dataverseopentools.github.io</code> directly to <code>*.dynamics.com</code> (CORS) and Dataverse Open Tools refuses to ask for passwords or client secrets in browser storage. Outside Dynamics 365, the lightweight local proxy bridges <code>/api/data/*</code> using your local Azure CLI (<code>az</code>) session or local config token. If you only want to preview tool layouts without connecting to Dataverse, click <strong>Cancel</strong> on the popup.
         </div>
       </section>
 
@@ -1069,14 +1069,15 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
         <p style="color:var(--text-sec);margin-bottom:12px;">Use this mode to connect straight from <strong>https://dataverseopentools.github.io/dvot/dvot_host.html</strong> to any Dev, UAT, or Prod environment without uploading anything to Dynamics 365.</p>
         <ol class="step-list">
           <li><div>
-            <strong>Step 1 — Sign in locally with Power Platform CLI or Azure CLI (required first!):</strong>
-            <p style="font-size:13px;color:var(--text-sec);margin-top:4px;">The local proxy acquires OAuth tokens on your machine — browser JS never sees them. Authenticate using <strong>either</strong> tool:</p>
-            <div class="code-block"><button type="button" class="copy-mini" data-copy-block>Copy</button><pre><code># Option 1: Azure CLI (recommended — issues org-scoped Dataverse tokens cleanly)
+            <strong>Step 1 — Sign in locally with Azure CLI (required unless using a static token):</strong>
+            <p style="font-size:13px;color:var(--text-sec);margin-top:4px;">The local proxy acquires org-scoped OAuth tokens on your machine — browser JS never sees them. Sign in with Azure CLI (<code>az</code>):</p>
+            <div class="code-block"><button type="button" class="copy-mini" data-copy-block>Copy</button><pre><code># Sign in with Azure CLI (issues org-scoped Dataverse tokens cleanly)
 az login
 
-# Option 2: Power Platform CLI (if PAC Universal auth returns api.powerplatform.com, use --auth az)
-pac auth create --environment https://yourorg.crm.dynamics.com</code></pre></div>
-            <p style="font-size:12.5px;color:var(--text-sec);margin-top:4px;"><em>Tip:</em> Need <code>pac</code> in a normal Windows/macOS/Linux terminal? Install it via <code>dotnet tool install --global Microsoft.PowerApps.CLI.Tool</code> (the VS Code extension only adds <code>pac</code> inside VS Code's integrated terminal).</p>
+# Install Azure CLI first if missing:
+#   macOS:   brew install azure-cli
+#   Windows: winget install Microsoft.AzureCLI</code></pre></div>
+            <p style="font-size:12.5px;color:var(--text-sec);margin-top:4px;"><em>Alternative without Azure CLI:</em> Set an org-scoped Bearer token in <code>"token"</code> inside <code>dev-server.config.json</code> or in environment variable <code>DV_TOKEN</code>.</p>
           </div></li>
           <li><div>
             <strong>Step 2 — Download &amp; Start the Local Proxy (<code>dev-server</code>):</strong>
@@ -1113,7 +1114,7 @@ node dev-server.js --env https://yourorg.crm.dynamics.com</code></pre></div>
         <p style="color:var(--text-sec);margin-bottom:10px;">Cloning the full repo lets the local proxy serve <code>dvot_host.html</code> and all <code>tools/dvot_*.html</code> directly from disk at <code>http://127.0.0.1:8787</code> — zero CORS, zero browser mixed-content prompts, and instant reload after editing tools.</p>
         <div class="code-block"><button type="button" class="copy-mini" data-copy-block>Copy</button><pre><code>git clone https://github.com/DataverseOpenTools/dvot.git
 cd dvot
-pac auth create --environment https://yourorg.crm.dynamics.com   # or: az login (recommended)
+az login
 node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com</code></pre></div>
         <p style="font-size:13.5px;">Then open <a href="http://127.0.0.1:8787/dvot_host.html" target="_blank" rel="noopener"><code>http://127.0.0.1:8787/dvot_host.html</code></a> in any browser. To explore the UI without connecting to Dataverse, pass <code>--local-only</code> (or <code>-LocalOnly</code> in PowerShell).</p>
       </section>
@@ -1199,7 +1200,7 @@ node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com</code></pre
             </tr>
             <tr>
               <td><strong><code>401 Unauthorized</code> / <code>No token source succeeded</code></strong></td>
-              <td>Your CLI session expired, targets a different environment, or your active PAC Universal profile returned a Power Platform API token (<code>api.powerplatform.com</code>) from <code>pac auth token</code> instead of a Dataverse org token. Check <code>pac auth list</code> / <code>pac org who</code>, or run <strong><code>az login</code></strong> and start the proxy with <strong><code>--auth az</code></strong> (<code>-Auth az</code>) — or set <code>token</code> in <code>dev-server.config.json</code> — then click <strong>Test &amp; Retry Connection</strong>.</td>
+              <td>Your Azure CLI session expired or targets a different tenant/environment. Run <strong><code>az login</code></strong> and verify your target URL with <code>--env https://yourorg.crm.dynamics.com</code> — or paste an org-scoped Bearer token into <code>"token"</code> in <code>dev-server.config.json</code> (or <code>DV_TOKEN</code>) — then click <strong>Test &amp; Retry Connection</strong>.</td>
             </tr>
             <tr>
               <td><strong><code>Could not reach proxy at http://127.0.0.1:8787</code></strong></td>
@@ -1219,8 +1220,8 @@ node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com</code></pre
               <td>Run <code>Unblock-File .\\dev-server.ps1</code> once, or start PowerShell with <code>powershell -ExecutionPolicy Bypass -File .\\dev-server\\dev-server.ps1 -Env https://yourorg.crm.dynamics.com</code>.</td>
             </tr>
             <tr>
-              <td><strong><code>pac</code> is not recognized outside VS Code</strong></td>
-              <td>VS Code's Power Platform Tools extension keeps <code>pac.exe</code> private inside VS Code's integrated terminal. Install it globally with <code>dotnet tool install --global Microsoft.PowerApps.CLI.Tool</code> or use <code>az login</code> instead.</td>
+              <td><strong><code>az</code> is not recognized</strong></td>
+              <td>Install Azure CLI (<code>winget install Microsoft.AzureCLI</code> on Windows or <code>brew install azure-cli</code> on macOS), restart your terminal, and run <code>az login</code> — or supply a static token in <code>dev-server.config.json</code> / <code>DV_TOKEN</code>.</td>
             </tr>
             <tr>
               <td><strong>Opening <code>dvot_host.html</code> from <code>file://</code> fails with <code>403</code></strong></td>

@@ -21,7 +21,7 @@
   <meta name="twitter:title" content="Dataverse Open Tools — Zero-Trust Dataverse Workbench" />
   <meta name="twitter:description" content="Zero-trust HTML workbench for Microsoft Dataverse: FetchXML, SQL Query, Schema Browser, Plugin Traces, Flow Diagnostics, Security &amp; Solutions." />
   <meta name="twitter:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Dataverse Open Tools","url":"https://dataverseopentools.github.io/","potentialAction":{"@type":"SearchAction","target":"https://dataverseopentools.github.io/guides/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"SoftwareApplication","name":"Dataverse Open Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser, macOS, Windows, Linux)","description":"Free, zero-trust, single-file HTML developer tools for Microsoft Dataverse and Power Platform inside one unified tabbed workbench.","url":"https://dataverseopentools.github.io/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is Dataverse Open Tools different from desktop tools like XrmToolBox?","acceptedAnswer":{"@type":"Answer","text":"Dataverse Open Tools runs directly in any modern browser across macOS, Linux, and Windows with zero installation or NuGet packages. You can upload tools into Dynamics 365 as Web Resources or run from GitHub Pages paired with a local proxy."}},{"@type":"Question","name":"Are Dataverse credentials or OAuth tokens stored in the browser?","acceptedAnswer":{"@type":"Answer","text":"No. Inside Power Platform, the workbench uses your active Dynamics 365 browser session. Outside Power Platform, OAuth tokens from pac auth token or az cli stay strictly in your local dev-server process memory and never touch browser storage."}},{"@type":"Question","name":"How do Zero Trust and Safe Mode protect production Dataverse environments?","acceptedAnswer":{"@type":"Answer","text":"Dataverse Open Tools enforces two layers: the browser Host Security Gateway intercepts every iframe fetch() call (requiring approval on every read and write in Zero Trust or writes in Safe Mode), while dev-server supports readOnly, minSecurityPolicy floor locking, and strict allowedOrigins enforcement at the local proxy."}},{"@type":"Question","name":"How do I deploy Dataverse Open Tools within Dataverse Web Resource size limits?","acceptedAnswer":{"@type":"Answer","text":"Use the Bundle Builder on this page to download the single All-in-One HTML file (dvot_all_in_one.html, Host + all tools gzip-compressed in ~510 KB) for 1-click upload, or export a standalone dvot_bundle_*.html file alongside slim dvot_host.html under the 5 MB default Web Resource limit."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Dataverse Open Tools","url":"https://dataverseopentools.github.io/","potentialAction":{"@type":"SearchAction","target":"https://dataverseopentools.github.io/guides/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"SoftwareApplication","name":"Dataverse Open Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser, macOS, Windows, Linux)","description":"Free, zero-trust, single-file HTML developer tools for Microsoft Dataverse and Power Platform inside one unified tabbed workbench.","url":"https://dataverseopentools.github.io/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is Dataverse Open Tools different from desktop tools like XrmToolBox?","acceptedAnswer":{"@type":"Answer","text":"Dataverse Open Tools runs directly in any modern browser across macOS, Linux, and Windows with zero installation or NuGet packages. You can upload tools into Dynamics 365 as Web Resources or run from GitHub Pages paired with a local proxy."}},{"@type":"Question","name":"Are Dataverse credentials or OAuth tokens stored in the browser?","acceptedAnswer":{"@type":"Answer","text":"No. Inside Power Platform, the workbench uses your active Dynamics 365 browser session. Outside Power Platform, OAuth tokens from Azure CLI (az) or local config stay strictly in your local dev-server process memory and never touch browser storage."}},{"@type":"Question","name":"How do Zero Trust and Safe Mode protect production Dataverse environments?","acceptedAnswer":{"@type":"Answer","text":"Dataverse Open Tools enforces two layers: the browser Host Security Gateway intercepts every iframe fetch() call (requiring approval on every read and write in Zero Trust or writes in Safe Mode), while dev-server supports readOnly, minSecurityPolicy floor locking, and strict allowedOrigins enforcement at the local proxy."}},{"@type":"Question","name":"How do I deploy Dataverse Open Tools within Dataverse Web Resource size limits?","acceptedAnswer":{"@type":"Answer","text":"Use the Bundle Builder on this page to download the single All-in-One HTML file (dvot_all_in_one.html, Host + all tools gzip-compressed in ~510 KB) for 1-click upload, or export a standalone dvot_bundle_*.html file alongside slim dvot_host.html under the 5 MB default Web Resource limit."}}]}]}</script>
   <style>
     :root {
       --bg: #f5f7fb;
@@ -442,7 +442,7 @@
               <span class="preview-tag">Zero CORS</span>
             </div>
             <div class="preview-row">
-              <span><strong>GitHub Pages + Local Proxy</strong><br><small style="color:var(--text-sec)"><code>pac</code> or <code>az</code> tokens stay on your machine</small></span>
+              <span><strong>GitHub Pages + Local Proxy</strong><br><small style="color:var(--text-sec)"><code>az</code> CLI / config tokens stay on your machine</small></span>
               <span class="preview-tag">dev-server/</span>
             </div>
             <div class="preview-row">
@@ -488,7 +488,7 @@
             <h3>2. Hosted Workbench + Local Proxy</h3>
             <p>Best for switching across Dev / UAT / Prod without uploading anything to Dataverse.</p>
             <ol class="card-steps">
-              <li>Sign in locally with <code>az login</code> or <code>pac auth create --environment ...</code>.</li>
+              <li>Sign in locally with Azure CLI (<code>az login</code>) — or set a token in config.</li>
               <li>Download &amp; start a local proxy below (<code>http://127.0.0.1:8787</code>).</li>
               <li>Click <strong>Open Host →</strong> and connect the Proxy URL popup.</li>
             </ol>
@@ -508,10 +508,11 @@
         </div>
 
         <div id="local-proxy" class="proxy-runner" role="region" aria-label="Local proxy quick start">
-          <div class="proxy-step-title">Step 1 — Sign in to Dataverse on your machine first <small style="font-weight:500;color:var(--text-sec);">(tokens stay strictly in local proxy memory)</small></div>
+          <div class="proxy-step-title">Step 1 — Sign in with Azure CLI first <small style="font-weight:500;color:var(--text-sec);">(tokens stay strictly in local proxy memory; or use <code>dev-server.config.json</code> / <code>DV_TOKEN</code>)</small></div>
           <div class="proxy-tabs" role="tablist">
-            <button type="button" class="proxy-tab active" data-auth-cmd="az login">Azure CLI (Recommended · Cross-Platform)</button>
-            <button type="button" class="proxy-tab" data-auth-cmd="pac auth create --environment https://yourorg.crm.dynamics.com">PAC CLI (Windows / .NET Tool)</button>
+            <button type="button" class="proxy-tab active" data-auth-cmd="az login">Azure CLI Login (Cross-Platform)</button>
+            <button type="button" class="proxy-tab" data-auth-cmd="brew install azure-cli &amp;&amp; az login">Install on macOS (Homebrew)</button>
+            <button type="button" class="proxy-tab" data-auth-cmd="winget install Microsoft.AzureCLI">Install on Windows (winget)</button>
           </div>
           <div class="code-box">
             <code id="auth-cmd">az login</code>
@@ -532,15 +533,15 @@
             <div class="proxy-dl-row">
               <div class="proxy-dl-group">
                 <strong style="font-size:13px;">⬇️ Download Local Proxy:</strong>
-                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.ps1" data-core-href="dev-server/dev-server.ps1" download="dev-server.ps1">PowerShell · dev-server.ps1 (51.6 KB)</a>
-                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.js" data-core-href="dev-server/dev-server.js" download="dev-server.js">Node.js · dev-server.js (46.0 KB)</a>
+                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.ps1" data-core-href="dev-server/dev-server.ps1" download="dev-server.ps1">PowerShell · dev-server.ps1 (48.1 KB)</a>
+                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.js" data-core-href="dev-server/dev-server.js" download="dev-server.js">Node.js · dev-server.js (42.4 KB)</a>
                 <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/DvOpenTools.Proxy.csproj" data-core-href="dev-server/DvOpenTools.Proxy.csproj" download="DvOpenTools.Proxy.csproj">C# .csproj (325 B)</a>
-                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/Program.cs" data-core-href="dev-server/Program.cs" download="Program.cs">C# Program.cs (63.6 KB)</a>
+                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/Program.cs" data-core-href="dev-server/Program.cs" download="Program.cs">C# Program.cs (58.4 KB)</a>
                 <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.config.example.json" data-core-href="dev-server/dev-server.config.example.json" download="dev-server.config.json">Config JSON Template (820 B)</a>
               </div>
               <div class="proxy-dl-group">
-                <button type="button" id="btn-dl-ds-dotnet" class="btn btn-sm btn-primary">📦 C# .NET Project (.zip · ~21.6 KB)</button>
-                <button type="button" id="btn-dl-ds-all" class="btn btn-sm btn-primary">📦 All Dev Servers (.zip · ~48.1 KB)</button>
+                <button type="button" id="btn-dl-ds-dotnet" class="btn btn-sm btn-primary">📦 C# .NET Project (.zip · ~20.0 KB)</button>
+                <button type="button" id="btn-dl-ds-all" class="btn btn-sm btn-primary">📦 All Dev Servers (.zip · ~44.8 KB)</button>
               </div>
             </div>
             <div id="ds-dl-status" class="bundle-status"><strong>Step 3 — Open Workbench:</strong> If you downloaded only the proxy above, click <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html"><strong>Open Host →</strong></a> and connect <code>http://127.0.0.1:8787</code>. (Only open <code>http://127.0.0.1:8787/dvot_host.html</code> if you cloned the full repo.) Supports multi-env <code>dev-server.config.json</code> profiles with <code>readOnly</code> &amp; <code>minSecurityPolicy</code>. <a href="setup/#troubleshooting">Troubleshooting →</a></div>
@@ -558,7 +559,7 @@
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" id="btn-dl-all-in-one" class="btn btn-primary">📦 Download All-in-One (<span id="all-in-one-size-lbl">~510 KB</span>)</button>
-            <a id="download-host-btn" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html" class="btn">⬇️ Slim Host (<span id="host-size-lbl">176.8 KB</span>)</a>
+            <a id="download-host-btn" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html" class="btn">⬇️ Slim Host (<span id="host-size-lbl">176.6 KB</span>)</a>
             <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn">Launch Host Workbench →</a>
           </div>
         </div>
@@ -1667,7 +1668,7 @@
           </article>
           <article class="faq-item">
             <h3>Are Dataverse credentials or OAuth tokens stored in the browser?</h3>
-            <p>No. Inside Power Platform, the workbench uses your active Dynamics 365 session. Outside Power Platform, OAuth tokens from <code>pac auth token</code> or <code>az cli</code> stay strictly inside your local <code>dev-server</code> process memory.</p>
+            <p>No. Inside Power Platform, the workbench uses your active Dynamics 365 session. Outside Power Platform, OAuth tokens from Azure CLI (<code>az</code>), JSON config, or <code>DV_TOKEN</code> stay strictly inside your local <code>dev-server</code> process memory.</p>
           </article>
           <article class="faq-item">
             <h3>How do Zero Trust and Safe Mode protect production Dataverse environments?</h3>
@@ -1683,7 +1684,7 @@
           </article>
           <article class="faq-item">
             <h3>Why does “Open Host →” ask for a Local Proxy URL?</h3>
-            <p>Browsers block cross-origin API calls from <code>github.io</code> directly to <code>*.dynamics.com</code>, and the workbench never stores credentials in browser storage. Start a local proxy above after running <code>pac auth create</code> or <code>az login</code>, then click <strong>Test &amp; Connect</strong> — or deploy inside Dynamics 365 to skip the proxy completely.</p>
+            <p>Browsers block cross-origin API calls from <code>github.io</code> directly to <code>*.dynamics.com</code>, and the workbench never stores credentials in browser storage. Start a local proxy above after signing in with <code>az login</code> (or setting a token in config), then click <strong>Test &amp; Connect</strong> — or deploy inside Dynamics 365 to skip the proxy completely.</p>
           </article>
         </div>
       </div>
@@ -1706,7 +1707,7 @@
   </footer>
 
   <script>
-    let HOST_SIZE_BYTES = 181053;
+    let HOST_SIZE_BYTES = 180858;
     const DATAVERSE_DEFAULT_WR_LIMIT = 5 * 1024 * 1024;
     const CORE_BASE = (() => {
       const qp = new URLSearchParams(location.search).get('core');
@@ -2193,13 +2194,13 @@
     });
 
     let DEV_SERVER_FILES = [
-      { path: 'dev-server/dev-server.ps1', archivePath: 'dev-server/dev-server.ps1', group: 'ps', sizeBytes: 52834 },
+      { path: 'dev-server/dev-server.ps1', archivePath: 'dev-server/dev-server.ps1', group: 'ps', sizeBytes: 49222 },
       { path: 'dev-server/DvOpenTools.Proxy.csproj', archivePath: 'dev-server/DvOpenTools.Proxy.csproj', group: 'dotnet', sizeBytes: 325 },
       { path: 'dev-server/Properties/launchSettings.json', archivePath: 'dev-server/Properties/launchSettings.json', group: 'dotnet', sizeBytes: 588 },
-      { path: 'dev-server/Program.cs', archivePath: 'dev-server/Program.cs', group: 'dotnet', sizeBytes: 65151 },
-      { path: 'dev-server/dev-server.js', archivePath: 'dev-server/dev-server.js', group: 'node', sizeBytes: 47105 },
+      { path: 'dev-server/Program.cs', archivePath: 'dev-server/Program.cs', group: 'dotnet', sizeBytes: 59848 },
+      { path: 'dev-server/dev-server.js', archivePath: 'dev-server/dev-server.js', group: 'node', sizeBytes: 43420 },
       { path: 'dev-server/dev-server.config.example.json', archivePath: 'dev-server/dev-server.config.example.json', group: 'cfg', sizeBytes: 820 },
-      { path: 'dev-server/README.md', archivePath: 'dev-server/README.md', group: 'doc', sizeBytes: 14711 }
+      { path: 'dev-server/README.md', archivePath: 'dev-server/README.md', group: 'doc', sizeBytes: 13052 }
     ];
 
     const CRC32_TABLE = (() => {
