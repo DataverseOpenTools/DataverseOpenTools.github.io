@@ -1077,7 +1077,7 @@ az login
 # Install Azure CLI first if missing:
 #   macOS:   brew install azure-cli
 #   Windows: winget install Microsoft.AzureCLI</code></pre></div>
-            <p style="font-size:12.5px;color:var(--text-sec);margin-top:4px;"><em>Alternative without Azure CLI:</em> Set an org-scoped Bearer token in <code>"token"</code> inside <code>dev-server.config.json</code> or in environment variable <code>DV_TOKEN</code>.</p>
+            <p style="font-size:12.5px;color:var(--text-sec);margin-top:4px;"><em>Alternative without Azure CLI:</em> Set an org-scoped Bearer token in <code>"token"</code> inside <code>dev-server.config.json</code>.</p>
           </div></li>
           <li><div>
             <strong>Step 2 — Download &amp; Start the Local Proxy (<code>dev-server</code>):</strong>
@@ -1200,7 +1200,7 @@ node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com</code></pre
             </tr>
             <tr>
               <td><strong><code>401 Unauthorized</code> / <code>No token source succeeded</code></strong></td>
-              <td>Your Azure CLI session expired or targets a different tenant/environment. Run <strong><code>az login</code></strong> and verify your target URL with <code>--env https://yourorg.crm.dynamics.com</code> — or paste an org-scoped Bearer token into <code>"token"</code> in <code>dev-server.config.json</code> (or <code>DV_TOKEN</code>) — then click <strong>Test &amp; Retry Connection</strong>.</td>
+              <td>Your Azure CLI session expired or targets a different tenant/environment. Run <strong><code>az login</code></strong> and verify your target URL with <code>--env https://yourorg.crm.dynamics.com</code> — or paste an org-scoped Bearer token into <code>"token"</code> in <code>dev-server.config.json</code> — then click <strong>Test &amp; Retry Connection</strong>.</td>
             </tr>
             <tr>
               <td><strong><code>Could not reach proxy at http://127.0.0.1:8787</code></strong></td>
@@ -1221,7 +1221,7 @@ node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com</code></pre
             </tr>
             <tr>
               <td><strong><code>az</code> is not recognized</strong></td>
-              <td>Install Azure CLI (<code>winget install Microsoft.AzureCLI</code> on Windows or <code>brew install azure-cli</code> on macOS), restart your terminal, and run <code>az login</code> — or supply a static token in <code>dev-server.config.json</code> / <code>DV_TOKEN</code>.</td>
+              <td>Install Azure CLI (<code>winget install Microsoft.AzureCLI</code> on Windows or <code>brew install azure-cli</code> on macOS), restart your terminal, and run <code>az login</code> — or supply a static token in <code>dev-server.config.json</code>.</td>
             </tr>
             <tr>
               <td><strong>Opening <code>dvot_host.html</code> from <code>file://</code> fails with <code>403</code></strong></td>
