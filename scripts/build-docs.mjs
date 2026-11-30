@@ -1077,7 +1077,7 @@ az login
 # Install Azure CLI first if missing:
 #   macOS:   brew install azure-cli
 #   Windows: winget install Microsoft.AzureCLI</code></pre></div>
-            <p style="font-size:12.5px;color:var(--text-sec);margin-top:4px;"><em>Alternative without Azure CLI:</em> Set an org-scoped Bearer token in <code>"token"</code> inside <code>dev-server.config.json</code>.</p>
+            <p style="font-size:12.5px;color:var(--text-sec);margin-top:4px;"><em>Alternatives without Azure CLI:</em> Pass a Bearer <code>--token &lt;jwt&gt;</code>, or pass App Registration credentials <code>--client-id &lt;id&gt; --client-secret &lt;secret&gt;</code> (tenant ID is auto-discovered unless <code>--tenant</code> is set) — or set them in <code>dev-server.config.json</code> as fallback.</p>
           </div></li>
           <li><div>
             <strong>Step 2 — Download &amp; Start the Local Proxy (<code>dev-server</code>):</strong>
