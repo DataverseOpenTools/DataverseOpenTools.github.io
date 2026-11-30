@@ -402,7 +402,6 @@
       </nav>
       <div class="nav-actions">
         <button id="theme-toggle" class="btn icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">🌙</button>
-        <button type="button" id="nav-dl-aio" class="btn" title="Download compressed single-file All-in-One Web Resource (Host + all 40 tools)">📦 All-in-One</button>
         <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn btn-primary">Open Host →</a>
       </div>
     </div>
@@ -533,15 +532,15 @@
             <div class="proxy-dl-row">
               <div class="proxy-dl-group">
                 <strong style="font-size:13px;">⬇️ Download Local Proxy:</strong>
-                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.ps1" data-core-href="dev-server/dev-server.ps1" download="dev-server.ps1">PowerShell · dev-server.ps1 (55.1 KB)</a>
-                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.js" data-core-href="dev-server/dev-server.js" download="dev-server.js">Node.js · dev-server.js (49.3 KB)</a>
+                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.ps1" data-core-href="dev-server/dev-server.ps1" download="dev-server.ps1">PowerShell · dev-server.ps1 (51.7 KB)</a>
+                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.js" data-core-href="dev-server/dev-server.js" download="dev-server.js">Node.js · dev-server.js (45.0 KB)</a>
                 <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/DvOpenTools.Proxy.csproj" data-core-href="dev-server/DvOpenTools.Proxy.csproj" download="DvOpenTools.Proxy.csproj">C# .csproj (325 B)</a>
-                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/Program.cs" data-core-href="dev-server/Program.cs" download="Program.cs">C# Program.cs (65.8 KB)</a>
-                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.config.example.json" data-core-href="dev-server/dev-server.config.example.json" download="dev-server.config.json">Config JSON Template (943 B)</a>
+                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/Program.cs" data-core-href="dev-server/Program.cs" download="Program.cs">C# Program.cs (62.1 KB)</a>
+                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.config.example.json" data-core-href="dev-server/dev-server.config.example.json" download="dev-server.config.json">Config JSON Template (921 B)</a>
               </div>
               <div class="proxy-dl-group">
-                <button type="button" id="btn-dl-ds-dotnet" class="btn btn-sm btn-primary">📦 C# .NET Project (.zip · ~21.9 KB)</button>
-                <button type="button" id="btn-dl-ds-all" class="btn btn-sm btn-primary">📦 All Dev Servers (.zip · ~49.9 KB)</button>
+                <button type="button" id="btn-dl-ds-dotnet" class="btn btn-sm btn-primary">📦 C# .NET Project (.zip · ~20.9 KB)</button>
+                <button type="button" id="btn-dl-ds-all" class="btn btn-sm btn-primary">📦 All Dev Servers (.zip · ~47.0 KB)</button>
               </div>
             </div>
             <div id="ds-dl-status" class="bundle-status"><strong>Step 3 — Open Workbench:</strong> If you downloaded only the proxy above, click <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html"><strong>Open Host →</strong></a> and connect <code>http://127.0.0.1:8787</code>. (Only open <code>http://127.0.0.1:8787/dvot_host.html</code> if you cloned the full repo.) Supports multi-env <code>dev-server.config.json</code> profiles with <code>readOnly</code> &amp; <code>minSecurityPolicy</code>. <a href="setup/#troubleshooting">Troubleshooting →</a></div>
@@ -1968,7 +1967,7 @@
       const statusEl = document.getElementById(opts.statusElId || 'bundle-status') || document.getElementById('bundle-status');
       const dlSelBtn = document.getElementById('btn-dl-selected');
       const dlAllBtn = document.getElementById('btn-dl-all');
-      const aioBtns = ['nav-dl-aio', 'btn-hero-dl-aio', 'btn-card-dl-aio', 'btn-dl-all-in-one']
+      const aioBtns = ['btn-hero-dl-aio', 'btn-card-dl-aio', 'btn-dl-all-in-one']
         .map(id => document.getElementById(id)).filter(Boolean);
       dlSelBtn.disabled = true;
       dlAllBtn.disabled = true;
@@ -2095,7 +2094,7 @@
 
     async function downloadAllInOneFast(statusElId = 'hero-aio-status') {
       const statusEl = document.getElementById(statusElId) || document.getElementById('bundle-status');
-      const aioBtns = ['nav-dl-aio', 'btn-hero-dl-aio', 'btn-card-dl-aio', 'btn-dl-all-in-one']
+      const aioBtns = ['btn-hero-dl-aio', 'btn-card-dl-aio', 'btn-dl-all-in-one']
         .map(id => document.getElementById(id)).filter(Boolean);
       aioBtns.forEach(b => { b.disabled = true; });
       if (statusEl) {
@@ -2152,7 +2151,6 @@
       const incHost = isIncludeHostEnabled();
       downloadToolBundle(TOOLS, incHost ? 'dvot_all_in_one' : 'dvot_bundle_all', { includeHost: incHost });
     });
-    document.getElementById('nav-dl-aio')?.addEventListener('click', () => downloadAllInOneFast('hero-aio-status'));
     document.getElementById('btn-hero-dl-aio')?.addEventListener('click', () => downloadAllInOneFast('hero-aio-status'));
     document.getElementById('btn-card-dl-aio')?.addEventListener('click', () => downloadAllInOneFast('hero-aio-status'));
     document.getElementById('btn-dl-all-in-one')?.addEventListener('click', () => downloadAllInOneFast('bundle-status'));
@@ -2194,13 +2192,13 @@
     });
 
     let DEV_SERVER_FILES = [
-      { path: 'dev-server/dev-server.ps1', archivePath: 'dev-server/dev-server.ps1', group: 'ps', sizeBytes: 56393 },
+      { path: 'dev-server/dev-server.ps1', archivePath: 'dev-server/dev-server.ps1', group: 'ps', sizeBytes: 52891 },
       { path: 'dev-server/DvOpenTools.Proxy.csproj', archivePath: 'dev-server/DvOpenTools.Proxy.csproj', group: 'dotnet', sizeBytes: 325 },
-      { path: 'dev-server/Properties/launchSettings.json', archivePath: 'dev-server/Properties/launchSettings.json', group: 'dotnet', sizeBytes: 588 },
-      { path: 'dev-server/Program.cs', archivePath: 'dev-server/Program.cs', group: 'dotnet', sizeBytes: 67338 },
-      { path: 'dev-server/dev-server.js', archivePath: 'dev-server/dev-server.js', group: 'node', sizeBytes: 50465 },
-      { path: 'dev-server/dev-server.config.example.json', archivePath: 'dev-server/dev-server.config.example.json', group: 'cfg', sizeBytes: 943 },
-      { path: 'dev-server/README.md', archivePath: 'dev-server/README.md', group: 'doc', sizeBytes: 14649 }
+      { path: 'dev-server/Properties/launchSettings.json', archivePath: 'dev-server/Properties/launchSettings.json', group: 'dotnet', sizeBytes: 479 },
+      { path: 'dev-server/Program.cs', archivePath: 'dev-server/Program.cs', group: 'dotnet', sizeBytes: 63551 },
+      { path: 'dev-server/dev-server.js', archivePath: 'dev-server/dev-server.js', group: 'node', sizeBytes: 46030 },
+      { path: 'dev-server/dev-server.config.example.json', archivePath: 'dev-server/dev-server.config.example.json', group: 'cfg', sizeBytes: 921 },
+      { path: 'dev-server/README.md', archivePath: 'dev-server/README.md', group: 'doc', sizeBytes: 14256 }
     ];
 
     const CRC32_TABLE = (() => {
