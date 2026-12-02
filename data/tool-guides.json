@@ -633,6 +633,31 @@
     ],
     "related": ["flow-schedules", "conn-refs", "solution-inspector"]
   },
+  "team-changes": {
+    "summary": "Oversee developer activity in a shared Dataverse Dev environment: scan recent edits across Flows, Web Resources, Forms, Views, Plugins, Apps, Command Bar, Env Vars, and Security Roles; catch Multi-Solution Collisions and Default-Solution Orphans; and drill into Solution Layers and Audit Trails.",
+    "prerequisites": [
+      "Read privileges on `solution`, `solutioncomponent`, `systemuser`, `msdyn_componentlayer`, and the component tables you want to scan.",
+      "Optional: Dataverse Auditing enabled on component system tables (e.g., `webresource`, `workflow`, `systemform`) to view full chronological edit trails beyond the latest modifier."
+    ],
+    "steps": [
+      "Pick a lookback window (`24 Hours`, `7 Days`, `14 Days`, `30 Days`, `90 Days`, or `All Recent`) and click `↻ Scan` (auto-scans `7 Days` on open).",
+      "Use the **Active Team Pulse** developer cards along the top to filter the entire workspace to one developer's edits and see collision/orphan counts at a glance.",
+      "Switch to `⚠️ Collisions & Orphans` to catch components living in **2+ unmanaged feature solutions** (overwrite hazard) or edited only in the **Default Solution** (left behind on deploy).",
+      "Use `🧮 Dev Matrix` to spot hotspots across **Developer × Component Type** or **Developer × Feature Solution**, and click any row to inspect its layer stack and `RetrieveRecordChangeHistory` audit trail in the right drawer."
+    ],
+    "features": [
+      "Fault-tolerant parallel `GET` scan across 15 component types (`workflows`, `webresourceset`, `systemforms`, `savedqueries`, `appmodules`, `canvasapps`, `appactions`, `ribbondiffs`, `pluginassemblies`, `sdkmessageprocessingsteps`, `customapis`, `environmentvariabledefinitions`, `connectionreferences`, `roles`, `fieldsecurityprofiles`).",
+      "Default noise filters exclude `SYSTEM` / Entra App Users (`applicationid` / `isintegrationuser`) and unmodified Managed base items while preserving custom overrides inside unmanaged feature solutions.",
+      "Right detail drawer combines unmanaged solution memberships, `msdyn_componentlayers` stack, `RetrieveRecordChangeHistory` audit trail, and 1-click jumps to **Solution Layers**, **Audit History Explorer**, **Web Resource Manager**, or **Flow CodeView Reader**."
+    ],
+    "securityMode": "Read-Only",
+    "securityNote": "Uses read-only `GET` requests exclusively. Safe under Zero Trust and `--read-only` local proxy profiles.",
+    "tips": [
+      "Check `⚠️ Collisions & Orphans` before exporting a sprint solution so Default-Solution edits don't get left behind and shared forms/scripts aren't overwritten silently.",
+      "Note Dataverse stores only the latest `modifiedby` on component rows—turn on table auditing if you want every intermediate edit recorded in the drawer's Edit History card."
+    ],
+    "related": ["solution-layers", "solution-inspector", "audit-history", "env-timeline"]
+  },
   "erd-visualizer": {
     "summary": "Select any set of Dataverse tables from `EntityDefinitions` and render an interactive pure-SVG Entity-Relationship Diagram showing `1:N`, `N:1`, and `N:N` relationships, export the diagram as SVG, or copy a Mermaid `erDiagram`.",
     "prerequisites": [

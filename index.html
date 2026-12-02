@@ -423,7 +423,7 @@
           </div>
           <div id="hero-aio-status" class="bundle-status" style="display:none;margin:-10px 0 18px;"></div>
           <div class="hero-stats">
-            <span><strong id="hero-tools-count">40</strong> Built-in Tools</span>
+            <span><strong id="hero-tools-count">41</strong> Built-in Tools</span>
             <span><strong>0</strong> Build Steps</span>
             <span><strong>Zero Trust</strong> Security Gateway</span>
             <span><strong>0</strong> Tokens in Browser</span>
@@ -553,7 +553,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Included Tools (<span id="tools-count">40</span>)</h2>
+            <h2>Included Tools (<span id="tools-count">41</span>)</h2>
             <p>Download one self-contained <strong>All-in-One</strong> Web Resource (Host + tools in a single ~510 KB file), pack a custom subset below, or keep slim <code>dvot_host.html</code> separate from bundles.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -568,7 +568,7 @@
             <span class="search-ico">🔍</span>
             <input id="tool-search" class="search-input" type="search" placeholder="Filter tools by name, category, or keyword..." />
           </div>
-          <div id="cat-pills" class="cat-pills"><!-- SSR_CATS_START --><button class="cat-pill active" data-cat="All">All (40)</button><button class="cat-pill" data-cat="Configuration">Configuration (4)</button><button class="cat-pill" data-cat="Data">Data (6)</button><button class="cat-pill" data-cat="Diagnostics">Diagnostics (5)</button><button class="cat-pill" data-cat="Extensibility">Extensibility (6)</button><button class="cat-pill" data-cat="Flow">Flow (5)</button><button class="cat-pill" data-cat="Metadata">Metadata (4)</button><button class="cat-pill" data-cat="Query">Query (4)</button><button class="cat-pill" data-cat="Security">Security (4)</button><button class="cat-pill" data-cat="Solutions">Solutions (2)</button><!-- SSR_CATS_END --></div>
+          <div id="cat-pills" class="cat-pills"><!-- SSR_CATS_START --><button class="cat-pill active" data-cat="All">All (41)</button><button class="cat-pill" data-cat="Configuration">Configuration (4)</button><button class="cat-pill" data-cat="Data">Data (6)</button><button class="cat-pill" data-cat="Diagnostics">Diagnostics (6)</button><button class="cat-pill" data-cat="Extensibility">Extensibility (6)</button><button class="cat-pill" data-cat="Flow">Flow (5)</button><button class="cat-pill" data-cat="Metadata">Metadata (4)</button><button class="cat-pill" data-cat="Query">Query (4)</button><button class="cat-pill" data-cat="Security">Security (4)</button><button class="cat-pill" data-cat="Solutions">Solutions (2)</button><!-- SSR_CATS_END --></div>
         </div>
 
         <nav class="hub-links" aria-label="Browse tool category pages">
@@ -588,7 +588,7 @@
           <div class="bundle-row">
             <div class="bundle-left">
               <strong>📦 Bundle Builder</strong>
-              <button type="button" id="btn-sel-all" class="btn btn-sm">Select All (<span id="all-count">40</span>)</button>
+              <button type="button" id="btn-sel-all" class="btn btn-sm">Select All (<span id="all-count">41</span>)</button>
               <button type="button" id="btn-sel-filtered" class="btn btn-sm">Select Filtered</button>
               <button type="button" id="btn-sel-none" class="btn btn-sm">Clear</button>
               <span id="bundle-size-pill" class="size-pill">0 selected · 0 KB</span>
@@ -995,6 +995,32 @@
               <a class="btn btn-sm" href="tools/table-map/" title="Read user guide for Table Automation Map">📖 Guide</a>
               <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_tablemap.html" download="dvot_tablemap.html" title="Download single HTML file (10.0 KB)">⬇ Save</a>
               <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=table-map">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
+              <div class="tool-ico">📡</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Team Change Radar</span>
+                  <span class="tool-cat">Diagnostics</span>
+                  <span class="tool-size">52.4 KB</span>
+                </div>
+                <p class="tool-desc">Track who modified which Dataverse components in a shared Dev environment, flag multi-solution collisions and Default-Solution orphans, inspect Dev x Component matrices, and drill into layer stacks &amp; audit trails.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="team-changes" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_teamchanges.html">dvot_teamchanges.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/team-changes/" title="Read user guide for Team Change Radar">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_teamchanges.html" download="dvot_teamchanges.html" title="Download single HTML file (52.4 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=team-changes">Open →</a>
             </div>
           </div>
         </article>
@@ -1751,6 +1777,7 @@
       { id: 'table-map', file: 'tools/dvot_tablemap.html', name: 'Table Automation Map', icon: '⚡', category: 'Diagnostics', version: '1.0.0', sizeBytes: 10200, description: 'Unified view of every Plugin Step, Business Rule, Classic Workflow, Business Process Flow, Cloud Flow trigger, and Bound Custom API on any Dataverse table.' },
       { id: 'process-chain', file: 'tools/dvot_processchain.html', name: 'Process Cascade Tracer', icon: '🕸️', category: 'Diagnostics', version: '1.1.0', sizeBytes: 61238, description: 'Trace multi-hop automation chains across Cloud Flows, Plugins, Webhooks, Classic Workflows, and Business Rules with an interactive Flowchart, Cascade Tree, Edge Table, and loop detection.' },
       { id: 'env-timeline', file: 'tools/dvot_envtimeline.html', name: 'Environment Timeline', icon: '🕒', category: 'Diagnostics', version: '1.0.0', sizeBytes: 161523, description: 'Unified chronological activity and event timeline across Dataverse: Audits, Plugin Traces, Flow Runs, System Jobs, Solution Operations, and Sync Logs.' },
+      { id: 'team-changes', file: 'tools/dvot_teamchanges.html', name: 'Team Change Radar', icon: '📡', category: 'Diagnostics', version: '1.0.0', sizeBytes: 53642, description: 'Track who modified which Dataverse components in a shared Dev environment, flag multi-solution collisions and Default-Solution orphans, inspect Dev x Component matrices, and drill into layer stacks & audit trails.' },
       { id: 'flow-calendar', file: 'tools/dvot_flowcalendar.html', name: 'Flow Calendar', icon: '📅', category: 'Flow', version: '1.0.0', sizeBytes: 69456, description: 'Visualise Power Automate cloud flow run history across a 7-day hourly timeline with response headers inspection.' },
       { id: 'flow-schedules', file: 'tools/dvot_flowschedules.html', name: 'Scheduled Flows', icon: '⏰', category: 'Flow', version: '1.1.0', sizeBytes: 51634, description: 'List all Scheduled Power Automate Cloud Flows by Solution with decoded recurrence timing, time zone, state, and a chronological Timeline view of upcoming runs.' },
       { id: 'flow-state-diff', file: 'tools/dvot_flowstatediff.html', name: 'Flow State Diff', icon: '⚖️', category: 'Flow', version: '1.0.0', sizeBytes: 54340, description: 'Snapshot Cloud Flow states before deployment and run a 3-pass semantic diff (Turned Off, Turned On, Renamed, Replaced Same-Name, Added, Removed) against live Dataverse or timestamped JSON backups.' },

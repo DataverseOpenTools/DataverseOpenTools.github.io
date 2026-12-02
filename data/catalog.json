@@ -165,6 +165,17 @@
     "description": "Unified view of every Plugin Step, Business Rule, Classic Workflow, Business Process Flow, Cloud Flow trigger, and Bound Custom API on any Dataverse table."
   },
   {
+    "id": "team-changes",
+    "wrName": "dvot_teamchanges.html",
+    "file": "tools/dvot_teamchanges.html",
+    "name": "Team Change Radar",
+    "icon": "📡",
+    "category": "Diagnostics",
+    "version": "1.0.0",
+    "sizeBytes": 53642,
+    "description": "Track who modified which Dataverse components in a shared Dev environment, flag multi-solution collisions and Default-Solution orphans, inspect Dev x Component matrices, and drill into layer stacks & audit trails."
+  },
+  {
     "id": "ribbon-inspector",
     "wrName": "dvot_ribbon.html",
     "file": "tools/dvot_ribbon.html",

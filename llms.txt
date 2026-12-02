@@ -1,6 +1,6 @@
 # Dataverse Open Tools
 
-> 40 free, zero-trust single-file HTML developer tools for Microsoft Dataverse & Power Platform.
+> 41 free, zero-trust single-file HTML developer tools for Microsoft Dataverse & Power Platform.
 
 - Public Site & Bundle Builder: https://dataverseopentools.github.io/
 - Setup & Usage Guide: https://dataverseopentools.github.io/setup/
@@ -35,6 +35,7 @@
 - [Plugin Trace Logs](https://dataverseopentools.github.io/tools/plugin-traces/) (Diagnostics) — Stream and filter Dataverse plugintracelog entries, trace full correlation cascades by depth, inspect stack traces, and spot slow plugins. | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=plugin-traces
 - [Process Cascade Tracer](https://dataverseopentools.github.io/tools/process-chain/) (Diagnostics) — Trace multi-hop automation chains across Cloud Flows, Plugins, Webhooks, Classic Workflows, and Business Rules with an interactive Flowchart, Cascade Tree, Edge Table, and loop detection. | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=process-chain
 - [Table Automation Map](https://dataverseopentools.github.io/tools/table-map/) (Diagnostics) — Unified view of every Plugin Step, Business Rule, Classic Workflow, Business Process Flow, Cloud Flow trigger, and Bound Custom API on any Dataverse table. | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=table-map
+- [Team Change Radar](https://dataverseopentools.github.io/tools/team-changes/) (Diagnostics) — Track who modified which Dataverse components in a shared Dev environment, flag multi-solution collisions and Default-Solution orphans, inspect Dev x Component matrices, and drill into layer stacks & audit trails. | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=team-changes
 - [Command Bar & Ribbon](https://dataverseopentools.github.io/tools/ribbon-inspector/) (Extensibility) — Inspect Modern Command Bar buttons (appactions Power Fx & JavaScript) and Classic RibbonDiffXml diffs (ribbondiffs) per table. | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=ribbon-inspector
 - [Custom API & Action Runner](https://dataverseopentools.github.io/tools/custom-api/) (Extensibility) — Browse Custom APIs (with Request Parameters, Response Properties & linked Plugin Types) and Classic Actions, auto-build inputs, execute GET/POST requests, and copy snippets. | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=custom-api
 - [Plugin Step Manager](https://dataverseopentools.github.io/tools/plugin-manager/) (Extensibility) — Browse registered Plugin Assemblies, Types, SDK Message Processing Steps, and Pre/Post Images, with 1-click step Enable/Disable. | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=plugin-manager
