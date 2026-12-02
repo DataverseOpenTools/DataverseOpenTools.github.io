@@ -172,7 +172,7 @@
     "icon": "📡",
     "category": "Diagnostics",
     "version": "1.0.0",
-    "sizeBytes": 53642,
+    "sizeBytes": 53946,
     "description": "Track who modified which Dataverse components in a shared Dev environment, flag multi-solution collisions and Default-Solution orphans, inspect Dev x Component matrices, and drill into layer stacks & audit trails."
   },
   {
