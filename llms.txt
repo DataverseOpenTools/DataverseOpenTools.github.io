@@ -1,6 +1,6 @@
 # Dataverse Open Tools
 
-> 41 free, zero-trust single-file HTML developer tools for Microsoft Dataverse & Power Platform.
+> 42 free, zero-trust single-file HTML developer tools for Microsoft Dataverse & Power Platform.
 
 - Public Site & Bundle Builder: https://dataverseopentools.github.io/
 - Setup & Usage Guide: https://dataverseopentools.github.io/setup/
@@ -53,6 +53,7 @@
 - [Schema Browser](https://dataverseopentools.github.io/tools/schema-browser/) (Metadata) — Explore Dataverse EntityDefinitions, columns, OptionSet integer mappings, relationships, keys, and Global Option Sets. | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=schema-browser
 - [FetchXML Runner](https://dataverseopentools.github.io/tools/fetchxml-playground/) (Query) — Execute FetchXML queries (with paging-cookie pagination, aggregates, $batch fallback, XML formatting, JS/Xrm snippets, and CSV/JSON export). | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=fetchxml-playground
 - [OData Web API](https://dataverseopentools.github.io/tools/webapi-playground/) (Query) — Execute GET, POST, PATCH, PUT, and DELETE Dataverse OData Web API requests with custom headers, JSON body editor, @odata.nextLink paging, JS/C# code snippets, and CSV/JSON export. | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=webapi-playground
+- [Power Platform API](https://dataverseopentools.github.io/tools/powerplatform-api/) (Query) — Test modern Microsoft Power Platform REST API endpoints (api.powerplatform.com) using a pasted Bearer token (e.g. pac auth token): cloudFlows, flowRuns, flowActions, Environments, Connections, Governance, AppManagement, and Licensing. | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=powerplatform-api
 - [SQL Query](https://dataverseopentools.github.io/tools/sql-playground/) (Query) — Execute read-only T-SQL SELECT queries via Dataverse Web API (?sql=), auto-resolve FROM tables, expand SELECT * from metadata, follow @odata.nextLink paging, generate snippets, and export CSV/JSON. | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=sql-playground
 - [Visual FetchXML Builder](https://dataverseopentools.github.io/tools/fetchxml-builder/) (Query) — Build Dataverse FetchXML visually (tables, columns, link-entity joins, AND/OR filters, ordering, aggregates) or reverse-parse FetchXML, preview rows, and send to FetchXML Runner or SQL Query. | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=fetchxml-builder
 - [Access Diagnostics](https://dataverseopentools.github.io/tools/access-checker/) (Security) — Diagnose effective record permissions via RetrievePrincipalAccess and inspect Security Roles, Team memberships, and record ownership. | Launch: https://dataverseopentools.github.io/dvot/dvot_host.html?tool=access-checker

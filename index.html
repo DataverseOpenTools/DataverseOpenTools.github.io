@@ -423,7 +423,7 @@
           </div>
           <div id="hero-aio-status" class="bundle-status" style="display:none;margin:-10px 0 18px;"></div>
           <div class="hero-stats">
-            <span><strong id="hero-tools-count">41</strong> Built-in Tools</span>
+            <span><strong id="hero-tools-count">42</strong> Built-in Tools</span>
             <span><strong>0</strong> Build Steps</span>
             <span><strong>Zero Trust</strong> Security Gateway</span>
             <span><strong>0</strong> Tokens in Browser</span>
@@ -553,7 +553,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Included Tools (<span id="tools-count">41</span>)</h2>
+            <h2>Included Tools (<span id="tools-count">42</span>)</h2>
             <p>Download one self-contained <strong>All-in-One</strong> Web Resource (Host + tools in a single ~510 KB file), pack a custom subset below, or keep slim <code>dvot_host.html</code> separate from bundles.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -568,7 +568,7 @@
             <span class="search-ico">🔍</span>
             <input id="tool-search" class="search-input" type="search" placeholder="Filter tools by name, category, or keyword..." />
           </div>
-          <div id="cat-pills" class="cat-pills"><!-- SSR_CATS_START --><button class="cat-pill active" data-cat="All">All (41)</button><button class="cat-pill" data-cat="Configuration">Configuration (4)</button><button class="cat-pill" data-cat="Data">Data (6)</button><button class="cat-pill" data-cat="Diagnostics">Diagnostics (6)</button><button class="cat-pill" data-cat="Extensibility">Extensibility (6)</button><button class="cat-pill" data-cat="Flow">Flow (5)</button><button class="cat-pill" data-cat="Metadata">Metadata (4)</button><button class="cat-pill" data-cat="Query">Query (4)</button><button class="cat-pill" data-cat="Security">Security (4)</button><button class="cat-pill" data-cat="Solutions">Solutions (2)</button><!-- SSR_CATS_END --></div>
+          <div id="cat-pills" class="cat-pills"><!-- SSR_CATS_START --><button class="cat-pill active" data-cat="All">All (42)</button><button class="cat-pill" data-cat="Configuration">Configuration (4)</button><button class="cat-pill" data-cat="Data">Data (6)</button><button class="cat-pill" data-cat="Diagnostics">Diagnostics (6)</button><button class="cat-pill" data-cat="Extensibility">Extensibility (6)</button><button class="cat-pill" data-cat="Flow">Flow (5)</button><button class="cat-pill" data-cat="Metadata">Metadata (4)</button><button class="cat-pill" data-cat="Query">Query (5)</button><button class="cat-pill" data-cat="Security">Security (4)</button><button class="cat-pill" data-cat="Solutions">Solutions (2)</button><!-- SSR_CATS_END --></div>
         </div>
 
         <nav class="hub-links" aria-label="Browse tool category pages">
@@ -588,7 +588,7 @@
           <div class="bundle-row">
             <div class="bundle-left">
               <strong>📦 Bundle Builder</strong>
-              <button type="button" id="btn-sel-all" class="btn btn-sm">Select All (<span id="all-count">41</span>)</button>
+              <button type="button" id="btn-sel-all" class="btn btn-sm">Select All (<span id="all-count">42</span>)</button>
               <button type="button" id="btn-sel-filtered" class="btn btn-sm">Select Filtered</button>
               <button type="button" id="btn-sel-none" class="btn btn-sm">Clear</button>
               <span id="bundle-size-pill" class="size-pill">0 selected · 0 KB</span>
@@ -1469,6 +1469,32 @@
         <article class="tool-card">
           <div>
             <div class="tool-top">
+              <div class="tool-ico">☁️</div>
+              <div>
+                <div class="tool-title-row">
+                  <span class="tool-title">Power Platform API</span>
+                  <span class="tool-cat">Query</span>
+                  <span class="tool-size">38.8 KB</span>
+                </div>
+                <p class="tool-desc">Test modern Microsoft Power Platform REST API endpoints (api.powerplatform.com) using a pasted Bearer token (e.g. pac auth token): cloudFlows, flowRuns, flowActions, Environments, Connections, Governance, AppManagement, and Licensing.</p>
+              </div>
+              <label class="tool-chk-wrap" title="Include in custom tool bundle">
+                <input type="checkbox" class="tool-chk" data-tool-id="powerplatform-api" />
+              </label>
+            </div>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-file" title="tools/dvot_powerplatformapi.html">dvot_powerplatformapi.html · v1.0.0</span>
+            <div class="tool-links">
+              <a class="btn btn-sm" href="tools/powerplatform-api/" title="Read user guide for Power Platform API">📖 Guide</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_powerplatformapi.html" download="dvot_powerplatformapi.html" title="Download single HTML file (38.8 KB)">⬇ Save</a>
+              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=powerplatform-api">Open →</a>
+            </div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <div>
+            <div class="tool-top">
               <div class="tool-ico">🗄️</div>
               <div>
                 <div class="tool-title-row">
@@ -1753,6 +1779,7 @@
       { id: 'fetchxml-playground', file: 'tools/dvot_fetchxml.html', name: 'FetchXML Runner', icon: '🔍', category: 'Query', version: '1.2.0', sizeBytes: 20541, description: 'Execute FetchXML queries (with paging-cookie pagination, aggregates, $batch fallback, XML formatting, JS/Xrm snippets, and CSV/JSON export).' },
       { id: 'fetchxml-builder', file: 'tools/dvot_fetchxmlbuilder.html', name: 'Visual FetchXML Builder', icon: '🧱', category: 'Query', version: '1.0.0', sizeBytes: 32175, description: 'Build Dataverse FetchXML visually (tables, columns, link-entity joins, AND/OR filters, ordering, aggregates) or reverse-parse FetchXML, preview rows, and send to FetchXML Runner or SQL Query.' },
       { id: 'webapi-playground', file: 'tools/dvot_webapi.html', name: 'OData Web API', icon: '🌐', category: 'Query', version: '1.0.0', sizeBytes: 18664, description: 'Execute GET, POST, PATCH, PUT, and DELETE Dataverse OData Web API requests with custom headers, JSON body editor, @odata.nextLink paging, JS/C# code snippets, and CSV/JSON export.' },
+      { id: 'powerplatform-api', file: 'tools/dvot_powerplatformapi.html', name: 'Power Platform API', icon: '☁️', category: 'Query', version: '1.0.0', sizeBytes: 39769, description: 'Test modern Microsoft Power Platform REST API endpoints (api.powerplatform.com) using a pasted Bearer token (e.g. pac auth token): cloudFlows, flowRuns, flowActions, Environments, Connections, Governance, AppManagement, and Licensing.' },
       { id: 'sql-playground', file: 'tools/dvot_sql.html', name: 'SQL Query', icon: '🗄️', category: 'Query', version: '1.0.0', sizeBytes: 27994, description: 'Execute read-only T-SQL SELECT queries via Dataverse Web API (?sql=), auto-resolve FROM tables, expand SELECT * from metadata, follow @odata.nextLink paging, generate snippets, and export CSV/JSON.' },
       { id: 'schema-browser', file: 'tools/dvot_schemabrowser.html', name: 'Schema Browser', icon: '📖', category: 'Metadata', version: '1.1.0', sizeBytes: 21232, description: 'Explore Dataverse EntityDefinitions, columns, OptionSet integer mappings, relationships, keys, and Global Option Sets.' },
       { id: 'erd-visualizer', file: 'tools/dvot_erd.html', name: 'ERD Visualizer', icon: '📐', category: 'Metadata', version: '1.0.0', sizeBytes: 11026, description: 'Select Dataverse tables to render an interactive pure-SVG Entity-Relationship diagram (1:N, N:1, N:N), export SVG, or copy Mermaid erDiagram.' },

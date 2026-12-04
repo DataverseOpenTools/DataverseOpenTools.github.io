@@ -363,6 +363,17 @@
     "description": "Execute GET, POST, PATCH, PUT, and DELETE Dataverse OData Web API requests with custom headers, JSON body editor, @odata.nextLink paging, JS/C# code snippets, and CSV/JSON export."
   },
   {
+    "id": "powerplatform-api",
+    "wrName": "dvot_powerplatformapi.html",
+    "file": "tools/dvot_powerplatformapi.html",
+    "name": "Power Platform API",
+    "icon": "☁️",
+    "category": "Query",
+    "version": "1.0.0",
+    "sizeBytes": 39769,
+    "description": "Test modern Microsoft Power Platform REST API endpoints (api.powerplatform.com) using a pasted Bearer token (e.g. pac auth token): cloudFlows, flowRuns, flowActions, Environments, Connections, Governance, AppManagement, and Licensing."
+  },
+  {
     "id": "sql-playground",
     "wrName": "dvot_sql.html",
     "file": "tools/dvot_sql.html",

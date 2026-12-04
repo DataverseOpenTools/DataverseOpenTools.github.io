@@ -802,6 +802,31 @@
     ],
     "related": ["sql-playground", "fetchxml-playground", "custom-api"]
   },
+  "powerplatform-api": {
+    "summary": "Manually test modern Microsoft Power Platform REST API endpoints (`https://api.powerplatform.com`) using a pasted Bearer token (for example from `pac auth token`): explore Power Automate (`cloudFlows`, `flowRuns`, `flowActions`), Environment Management, Connectivity, App Management, Governance, and Licensing APIs directly from the browser.",
+    "prerequisites": [
+      "A valid Microsoft Entra ID Bearer token scoped to `https://api.powerplatform.com` (run `pac auth token` or `az account get-access-token --resource https://api.powerplatform.com --query accessToken -o tsv`).",
+      "Appropriate Power Platform / Environment Admin or Flow maker permissions for the tested namespace."
+    ],
+    "steps": [
+      "Copy a token using `pac auth token` (or the `📋 Copy az cmd` shortcut) and paste it into the **Bearer token** box at the top — the JWT inspector immediately verifies `aud` (`api.powerplatform.com`), user principal, and remaining lifetime without storing the token.",
+      "Click `🔍 Load Envs` to call `/environmentmanagement/environments?api-version=2024-10-01` (auto-matching `Environment ID` if your active Dataverse org matches), and optionally click `🔄 Load Flows` to pick a `Workflow ID`.",
+      "Select any documented endpoint in the left catalog (or edit the HTTP method, path, extra headers JSON, and body JSON directly) and press `Ctrl+Enter` or `▶ Execute`.",
+      "Inspect structured rows in `Table` (with optional `Flatten properties.*`), full payloads + errors in `Raw JSON`, gateway headers (`x-ms-ppapigateway`, `x-ms-correlation-id`) in `Headers`, or `curl` / PowerShell / JS templates in `Code Snippets`."
+    ],
+    "features": [
+      "Curated catalog across 6 modern Power Platform API namespaces: **Power Automate** (`cloudFlows`, `flowRuns`, `flowActions`), **Environment Management**, **Connectivity**, **App Management**, **Governance**, and **Licensing**.",
+      "Direct browser-to-`api.powerplatform.com` execution using native CORS — keeps pasted tokens in memory only and never persists them to browser storage.",
+      "Client-side JWT `aud`/`exp` inspector, template variable substitution (`{environmentId}`, `{workflowId}`), `nextLink` pagination, raw HTTP error inspection, and CSV/JSON export."
+    ],
+    "securityMode": "Manual Token (Direct Browser CORS)",
+    "securityNote": "Sends requests directly to `https://api.powerplatform.com` using the Bearer token pasted into the in-memory input box (never persisted to storage, never sent through Dataverse proxy). Respects whichever HTTP method (`GET` or `POST`/`PATCH`/`DELETE`) you choose to execute.",
+    "tips": [
+      "If `cloudFlows` works cleanly in your environment but `flowRuns` returns `403`, verify the token account has Flow Owner/Co-owner or Environment Admin access on that environment.",
+      "Untick `Flatten properties.*` when you want to see the raw top-level resource envelope fields cleanly."
+    ],
+    "related": ["webapi-playground", "env-timeline", "flow-calendar"]
+  },
   "sql-playground": {
     "summary": "Execute read-only T-SQL `SELECT` queries directly against the Dataverse Web API (`?sql=` endpoint), automatically resolve `FROM` table EntitySet names and expand `SELECT *` from `EntityDefinitions`, inspect table columns, follow `@odata.nextLink` paging, open in Web API, and export CSV/JSON.",
     "prerequisites": [
