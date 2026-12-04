@@ -810,8 +810,8 @@
     ],
     "steps": [
       "Copy a token using `pac auth token` (or the `📋 Copy az cmd` shortcut) and paste it into the **Bearer token** box at the top — the JWT inspector immediately verifies `aud` (`api.powerplatform.com`), user principal, and remaining lifetime without storing the token.",
-      "Click `🔍 Load Envs` to call `/environmentmanagement/environments?api-version=2024-10-01` (auto-matching `Environment ID` if your active Dataverse org matches), and optionally click `🔄 Load Flows` to pick a `Workflow ID`.",
-      "Select any documented endpoint in the left catalog (or edit the HTTP method, path, extra headers JSON, and body JSON directly) and press `Ctrl+Enter` or `▶ Execute`.",
+      "Click `🔍 Load Envs` to call `/environmentmanagement/environments?api-version=2024-10-01` (auto-matching `Environment ID` if your active Dataverse org matches), click `🔄 Load Flows` to pick a `Workflow ID`, or click `⚡ Probe Env Runs` to fan out `flowRuns` across up to 20 flows and benchmark total calls & latency.",
+      "Select any documented endpoint in the left catalog (`Power Automate · Flow Runs`, `Power Automate · Cloud Flows`, `Environment Management`, `Connectivity`, `App Management`, `Governance`, `Licensing`) or edit the HTTP method, path, headers, and JSON body directly and press `Ctrl+Enter` or `▶ Execute`.",
       "Inspect structured rows in `Table` (with optional `Flatten properties.*`), full payloads + errors in `Raw JSON`, gateway headers (`x-ms-ppapigateway`, `x-ms-correlation-id`) in `Headers`, or `curl` / PowerShell / JS templates in `Code Snippets`."
     ],
     "features": [

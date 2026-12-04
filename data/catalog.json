@@ -370,7 +370,7 @@
     "icon": "☁️",
     "category": "Query",
     "version": "1.0.0",
-    "sizeBytes": 39769,
+    "sizeBytes": 47606,
     "description": "Test modern Microsoft Power Platform REST API endpoints (api.powerplatform.com) using a pasted Bearer token (e.g. pac auth token): cloudFlows, flowRuns, flowActions, Environments, Connections, Governance, AppManagement, and Licensing."
   },
   {
