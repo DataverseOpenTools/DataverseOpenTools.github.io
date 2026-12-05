@@ -1062,7 +1062,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
           <h1>Setup &amp; Usage Guide</h1>
           <p class="lead">Dataverse Open Tools is a single-file HTML workbench (<code>dvot_host.html</code>) plus ${orderedTools.length} modular tools. Follow the mode that matches how you work — inside Dynamics 365 with no terminal setup, or from your laptop via a zero-token local proxy.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="${CORE_ORIGIN}/dvot_all_in_one.html" data-core-href="dvot_all_in_one.html" download="dvot_all_in_one.html">📦 Download All-in-One (~505 KB)</a>
+            <a class="btn btn-primary" href="${CORE_ORIGIN}/dvot_all_in_one.html" data-core-href="dvot_all_in_one.html" download="dvot_all_in_one.html">📦 Download All-in-One (~553 KB)</a>
             <a href="#power-platform" class="btn">☁️ Option A: Inside Dynamics 365</a>
             <a href="#hosted-proxy" class="btn">🔌 Option B: Hosted + Local Proxy</a>
             <a href="#local-repo" class="btn">💻 Option C: Clone Repo Locally</a>
@@ -1132,16 +1132,16 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
 
       <section id="power-platform" class="card">
         <h2>☁️ 2. Option A — Deploy Inside Dynamics 365 / Power Platform</h2>
-        <p style="color:var(--text-sec);margin-bottom:12px;">No terminal, no CLI, and no local server required. Deploy the whole suite as <strong>one single All-in-One Web Resource</strong> (<code>dvot_all_in_one.html</code>, ~510 KB — recommended), or upload slim <code>dvot_host.html</code> + a separate tool bundle (<code>dvot_bundle_all.html</code>).</p>
+        <p style="color:var(--text-sec);margin-bottom:12px;">No terminal, no CLI, and no local server required. Deploy the whole suite as <strong>one single All-in-One Web Resource</strong> (<code>dvot_all_in_one.html</code>, ~553 KB — recommended), or upload slim <code>dvot_host.html</code> + a separate tool bundle (<code>dvot_bundle_all.html</code>, ~383 KB).</p>
         <ol class="step-list">
           <li><div>
             <strong>Download All-in-One (Recommended) or Slim Host + Bundle:</strong>
             <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;">
-              <a class="btn btn-sm btn-primary" href="${CORE_ORIGIN}/dvot_all_in_one.html" data-core-href="dvot_all_in_one.html" download="dvot_all_in_one.html">📦 Download All-in-One (~510 KB)</a>
+              <a class="btn btn-sm btn-primary" href="${CORE_ORIGIN}/dvot_all_in_one.html" data-core-href="dvot_all_in_one.html" download="dvot_all_in_one.html">📦 Download All-in-One (~553 KB)</a>
               <a class="btn btn-sm" href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html">⬇️ Download Slim Host (${esc(hostSizeLabel)})</a>
               <a class="btn btn-sm" href="../#tools">🧰 Customize Subset in Bundle Builder →</a>
             </div>
-            <p style="margin-top:6px;font-size:13px;color:var(--text-sec);"><strong>Why All-in-One is easiest:</strong> All ${orderedTools.length} tools are gzip-compressed right inside <code>dvot_all_in_one.html</code> (~10% of Dataverse's 5 MB limit). It requires only 1 upload, works under any publisher prefix without Settings edits, and skips scanning <code>dvot_*</code> Web Resources at startup.</p>
+            <p style="margin-top:6px;font-size:13px;color:var(--text-sec);"><strong>Why All-in-One is easiest:</strong> All ${orderedTools.length} tools are gzip-compressed right inside <code>dvot_all_in_one.html</code> (~11% of Dataverse's 5 MB limit). It requires only 1 upload, works under any publisher prefix without Settings edits, and skips scanning <code>dvot_*</code> Web Resources at startup.</p>
           </div></li>
           <li><div>
             <strong>Upload as an HTML Web Resource in Power Apps:</strong>
@@ -1208,6 +1208,10 @@ node dev-server.js --env https://yourorg.crm.dynamics.com</code></pre></div>
         <div class="callout tip" style="margin-top:14px;margin-bottom:0;">
           <strong>Optional: Named Profiles (Dev / UAT / Prod Read-Only)</strong><br>
           Download <code>dev-server.config.json</code> next to your proxy script (or into <code>dev-server/</code>), replace the sample <code>yourorg-*</code> URLs with your real environment URLs, and start with <code>--env dev</code>, <code>--env uat</code>, or <code>--env prod</code> (which locks writes via <code>"readOnly": true</code> and <code>"minSecurityPolicy": "STRICT"</code>).
+        </div>
+        <div class="callout" style="margin-top:12px;margin-bottom:0;">
+          <strong>Note — Dataverse (<code>az login</code>) vs. Power Platform API (<code>pac auth token</code>):</strong><br>
+          <code>dev-server</code> acquires org-scoped <strong>Dataverse</strong> tokens (<code>https://&lt;yourorg&gt;.crm*.dynamics.com</code>) via <code>az login</code> or App Registration <code>clientSecret</code>. The two optional features that call <code>https://api.powerplatform.com</code> directly from the browser via CORS (<strong>Power Platform API</strong> and <strong>Environment Timeline → ⚡ Live Flows</strong>) instead accept a pasted <code>pac auth token</code> held strictly in page memory (never saved to browser storage).
         </div>
       </section>
 
@@ -1303,6 +1307,10 @@ node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com</code></pre
             <tr>
               <td><strong><code>401 Unauthorized</code> / <code>No token source succeeded</code></strong></td>
               <td>Your Azure CLI session expired or targets a different tenant/environment. Run <strong><code>az login</code></strong> and verify your target URL with <code>--env https://yourorg.crm.dynamics.com</code> — or paste an org-scoped Bearer token into <code>"token"</code> in <code>dev-server.config.json</code> — then click <strong>Test &amp; Retry Connection</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Token audience mismatch (<code>api.powerplatform.com</code> vs. Dataverse)</strong></td>
+              <td><code>pac auth token</code> issues tokens for <code>https://api.powerplatform.com</code>, which Dataverse (<code>*.dynamics.com</code>) rejects. Use <code>az login</code> for Dataverse / <code>dev-server</code>, and paste <code>pac auth token</code> only inside <strong>Power Platform API</strong> or <strong>Environment Timeline → ⚡ Live Flows</strong>.</td>
             </tr>
             <tr>
               <td><strong><code>Could not reach proxy at http://127.0.0.1:8787</code></strong></td>

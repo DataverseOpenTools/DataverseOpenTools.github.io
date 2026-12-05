@@ -21,7 +21,7 @@
   <meta name="twitter:title" content="Dataverse Open Tools — Zero-Trust Dataverse Workbench" />
   <meta name="twitter:description" content="Zero-trust HTML workbench for Microsoft Dataverse: FetchXML, SQL Query, Schema Browser, Plugin Traces, Flow Diagnostics, Security &amp; Solutions." />
   <meta name="twitter:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Dataverse Open Tools","url":"https://dataverseopentools.github.io/","potentialAction":{"@type":"SearchAction","target":"https://dataverseopentools.github.io/guides/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"SoftwareApplication","name":"Dataverse Open Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser, macOS, Windows, Linux)","description":"Free, zero-trust, single-file HTML developer tools for Microsoft Dataverse and Power Platform inside one unified tabbed workbench.","url":"https://dataverseopentools.github.io/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is Dataverse Open Tools different from desktop tools like XrmToolBox?","acceptedAnswer":{"@type":"Answer","text":"Dataverse Open Tools runs directly in any modern browser across macOS, Linux, and Windows with zero installation or NuGet packages. You can upload tools into Dynamics 365 as Web Resources or run from GitHub Pages paired with a local proxy."}},{"@type":"Question","name":"Are Dataverse credentials or OAuth tokens stored in the browser?","acceptedAnswer":{"@type":"Answer","text":"No. Inside Power Platform, the workbench uses your active Dynamics 365 browser session. Outside Power Platform, OAuth tokens from Azure CLI (az) or local config stay strictly in your local dev-server process memory and never touch browser storage."}},{"@type":"Question","name":"How do Zero Trust and Safe Mode protect production Dataverse environments?","acceptedAnswer":{"@type":"Answer","text":"Dataverse Open Tools enforces two layers: the browser Host Security Gateway intercepts every iframe fetch() call (requiring approval on every read and write in Zero Trust or writes in Safe Mode), while dev-server supports readOnly, minSecurityPolicy floor locking, and strict allowedOrigins enforcement at the local proxy."}},{"@type":"Question","name":"How do I deploy Dataverse Open Tools within Dataverse Web Resource size limits?","acceptedAnswer":{"@type":"Answer","text":"Use the Bundle Builder on this page to download the single All-in-One HTML file (dvot_all_in_one.html, Host + all tools gzip-compressed in ~510 KB) for 1-click upload, or export a standalone dvot_bundle_*.html file alongside slim dvot_host.html under the 5 MB default Web Resource limit."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Dataverse Open Tools","url":"https://dataverseopentools.github.io/","potentialAction":{"@type":"SearchAction","target":"https://dataverseopentools.github.io/guides/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"SoftwareApplication","name":"Dataverse Open Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser, macOS, Windows, Linux)","description":"Free, zero-trust, single-file HTML developer tools for Microsoft Dataverse and Power Platform inside one unified tabbed workbench.","url":"https://dataverseopentools.github.io/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is Dataverse Open Tools different from desktop tools like XrmToolBox?","acceptedAnswer":{"@type":"Answer","text":"Dataverse Open Tools runs directly in any modern browser across macOS, Linux, and Windows with zero installation or NuGet packages. You can upload tools into Dynamics 365 as Web Resources or run from GitHub Pages paired with a local proxy."}},{"@type":"Question","name":"Are Dataverse credentials or OAuth tokens stored in the browser?","acceptedAnswer":{"@type":"Answer","text":"No. Inside Power Platform, the workbench uses your active Dynamics 365 browser session. Outside Power Platform, Dataverse OAuth tokens from Azure CLI (az) or local config stay strictly in your local dev-server process memory. The two optional api.powerplatform.com features (Power Platform API and Environment Timeline Live Flows) keep any pasted pac auth token strictly in page memory and never persist it to browser storage."}},{"@type":"Question","name":"How do Zero Trust and Safe Mode protect production Dataverse environments?","acceptedAnswer":{"@type":"Answer","text":"Dataverse Open Tools enforces two layers: the browser Host Security Gateway intercepts every iframe fetch() call (requiring approval on every read and write in Zero Trust or writes in Safe Mode), while dev-server supports readOnly, minSecurityPolicy floor locking, and strict allowedOrigins enforcement at the local proxy."}},{"@type":"Question","name":"How do I deploy Dataverse Open Tools within Dataverse Web Resource size limits?","acceptedAnswer":{"@type":"Answer","text":"Use the Bundle Builder on this page to download the single All-in-One HTML file (dvot_all_in_one.html, Host + all tools gzip-compressed in ~553 KB) for 1-click upload, or export a standalone dvot_bundle_*.html file alongside slim dvot_host.html under the 5 MB default Web Resource limit."}}]}]}</script>
   <style>
     :root {
       --bg: #f5f7fb;
@@ -456,7 +456,7 @@
             Self-contained HTML developer tools inside one unified tabbed workbench. Run natively inside Dynamics 365 as Web Resources or locally via proxy — with zero build steps, zero tokens stored in the browser, and a Zero-Trust Security Gateway gating every API request.
           </p>
           <div class="hero-cta">
-            <button type="button" id="btn-hero-dl-aio" class="btn btn-primary btn-lg" title="One compressed HTML Web Resource containing the Host + all tools (1 upload, any publisher prefix)">📦 Download All-in-One (<span id="hero-aio-size-lbl">~505 KB</span>)</button>
+            <button type="button" id="btn-hero-dl-aio" class="btn btn-primary btn-lg" title="One compressed HTML Web Resource containing the Host + all tools (1 upload, any publisher prefix)">📦 Download All-in-One (<span id="hero-aio-size-lbl">~553 KB</span>)</button>
             <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn btn-lg">Launch Hosted Workbench →</a>
             <a href="setup/" class="btn btn-lg">📖 Setup Guide</a>
             <a href="#tools" class="btn btn-lg">Explore Tools</a>
@@ -489,7 +489,7 @@
               <span class="preview-tag">Fetch Interceptor</span>
             </div>
             <div class="preview-row">
-              <span><strong>40+ Built-in Tools + Bundles</strong><br><small style="color:var(--text-sec)">Ctrl+K Command Palette &amp; Central Network Console</small></span>
+              <span><strong>42 Built-in Tools + Bundles</strong><br><small style="color:var(--text-sec)">Ctrl+K Command Palette &amp; Central Network Console</small></span>
               <span class="preview-tag">Ctrl+K Palette</span>
             </div>
           </div>
@@ -502,10 +502,10 @@
         <div class="section-head">
           <div>
             <h2>Included Tools (<span id="tools-count">42</span>)</h2>
-            <p>Download one self-contained <strong>All-in-One</strong> Web Resource (Host + tools in a single ~510 KB file), pack a custom subset below, or keep slim <code>dvot_host.html</code> separate from bundles.</p>
+            <p>Download one self-contained <strong>All-in-One</strong> Web Resource (Host + tools in a single ~553 KB file), pack a custom subset below, or keep slim <code>dvot_host.html</code> separate from bundles.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" id="btn-dl-all-in-one" class="btn btn-primary">📦 Download All-in-One (<span id="all-in-one-size-lbl">~510 KB</span>)</button>
+            <button type="button" id="btn-dl-all-in-one" class="btn btn-primary">📦 Download All-in-One (<span id="all-in-one-size-lbl">~553 KB</span>)</button>
             <a id="download-host-btn" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html" class="btn">⬇️ Slim Host (<span id="host-size-lbl">176.9 KB</span>)</a>
             <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn">Launch Host Workbench →</a>
           </div>
@@ -546,7 +546,7 @@
               <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-sec);cursor:pointer;white-space:nowrap;" title="Gzip-compress tool HTML inside the bundle (~71% smaller; requires dvot_host.html v2025.11.1+)"><input id="chk-bundle-gzip" type="checkbox" checked /> Compress (gzip)</label>
               <input id="bundle-name" class="bundle-name-input" type="text" value="dvot_all_in_one_custom" title="Web Resource filename (saved as .html)" aria-label="Bundle filename" />
               <button type="button" id="btn-dl-selected" class="btn btn-sm btn-primary" disabled>📦 Download Selected (<span id="btn-sel-size">0 KB</span>)</button>
-              <button type="button" id="btn-dl-all" class="btn btn-sm btn-primary">📥 <span id="btn-all-mode-lbl">Download All-in-One</span> (<span id="all-size-lbl">~510 KB</span>)</button>
+              <button type="button" id="btn-dl-all" class="btn btn-sm btn-primary">📥 <span id="btn-all-mode-lbl">Download All-in-One</span> (<span id="all-size-lbl">~553 KB</span>)</button>
             </div>
           </div>
           <div class="size-meter" title="Estimated file size vs Dataverse 5 MB default Web Resource limit">
@@ -850,9 +850,9 @@
                 <div class="tool-title-row">
                   <span class="tool-title">Environment Timeline</span>
                   <span class="tool-cat">Diagnostics</span>
-                  <span class="tool-size">149.3 KB</span>
+                  <span class="tool-size">180.5 KB</span>
                 </div>
-                <p class="tool-desc">Unified chronological activity and event timeline across Dataverse: Audits, Plugin Traces, Flow Runs, System Jobs, Solution Operations, and Sync Logs.</p>
+                <p class="tool-desc">Unified chronological event timeline across Dataverse &amp; Power Automate: Audits, Plugin Traces, Flow Runs (+ opt-in live Running flows via api.powerplatform.com), System Jobs, Solution Operations, and Sync Logs.</p>
               </div>
               <label class="tool-chk-wrap" title="Include in custom tool bundle">
                 <input type="checkbox" class="tool-chk" data-tool-id="env-timeline" />
@@ -863,7 +863,7 @@
             <span class="tool-file" title="tools/dvot_envtimeline.html">dvot_envtimeline.html · v1.0.0</span>
             <div class="tool-links">
               <a class="btn btn-sm" href="tools/env-timeline/" title="Read user guide for Environment Timeline">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_envtimeline.html" download="dvot_envtimeline.html" title="Download single HTML file (149.3 KB)">⬇ Save</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_envtimeline.html" download="dvot_envtimeline.html" title="Download single HTML file (180.5 KB)">⬇ Save</a>
               <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=env-timeline">Open →</a>
             </div>
           </div>
@@ -1673,7 +1673,7 @@
               <li>Open its Web Resource URL to launch all tools immediately.</li>
             </ol>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;">
-              <button type="button" id="btn-card-dl-aio" class="btn btn-sm btn-primary">📦 Download All-in-One (<span id="card-aio-size-lbl">~505 KB</span>)</button>
+              <button type="button" id="btn-card-dl-aio" class="btn btn-sm btn-primary">📦 Download All-in-One (<span id="card-aio-size-lbl">~553 KB</span>)</button>
               <a class="card-link" style="margin-top:0;" href="setup/#power-platform">Setup guide →</a>
             </div>
           </div>
@@ -1759,7 +1759,7 @@
           </article>
           <article class="faq-item">
             <h3>Are Dataverse credentials or OAuth tokens stored in the browser?</h3>
-            <p>No. Inside Power Platform, the workbench uses your active Dynamics 365 session. Outside Power Platform, OAuth tokens from Azure CLI (<code>az</code>) or local JSON config stay strictly inside your local <code>dev-server</code> process memory.</p>
+            <p>No. Inside Power Platform, the workbench uses your active Dynamics 365 session. Outside Power Platform, Dataverse OAuth tokens from Azure CLI (<code>az</code>) or local JSON config stay strictly inside your local <code>dev-server</code> process memory. The two optional <code>api.powerplatform.com</code> features (<strong>Power Platform API</strong> and <strong>Environment Timeline → Live Flows</strong>) hold any pasted <code>pac auth token</code> strictly in memory only and never persist it to storage.</p>
           </article>
           <article class="faq-item">
             <h3>How do Zero Trust and Safe Mode protect production Dataverse environments?</h3>
@@ -1767,7 +1767,7 @@
           </article>
           <article class="faq-item">
             <h3>How do I deploy within Dataverse's 5 MB Web Resource limit?</h3>
-            <p>All tools are gzip-compressed cleanly: the single <strong>All-in-One</strong> Web Resource (<code>dvot_all_in_one.html</code>, Host + all tools) is only <strong>~510 KB</strong> (~10% of 5 MB), or export just the tools in a <strong>~340 KB</strong> <code>dvot_bundle_*.html</code> alongside slim <code>dvot_host.html</code>.</p>
+            <p>All tools are gzip-compressed cleanly: the single <strong>All-in-One</strong> Web Resource (<code>dvot_all_in_one.html</code>, Host + all tools) is only <strong>~553 KB</strong> (~11% of 5 MB), or export just the tools in a <strong>~383 KB</strong> <code>dvot_bundle_*.html</code> alongside slim <code>dvot_host.html</code>.</p>
           </article>
           <article class="faq-item">
             <h3>Why did Dynamics 365 find 0 tools after uploading Web Resources?</h3>

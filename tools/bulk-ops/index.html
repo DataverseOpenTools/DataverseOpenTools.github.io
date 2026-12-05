@@ -21,7 +21,7 @@
   <meta name="twitter:title" content="Bulk Operations — Free Dataverse Data Tool &amp; Guide | Dataverse Open Tools" />
   <meta name="twitter:description" content="Preview records with FetchXML and execute throttled bulk PATCH, state activation/deactivation, or DELETE operations safely under Host Security Gateway. Free, zero-trust Dataverse browser &amp; Web Resource tool." />
   <meta name="twitter:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Bulk Operations — Dataverse Open Tools","applicationCategory":"DeveloperApplication","applicationSubCategory":"Microsoft Dataverse Data","operatingSystem":"Any (Web Browser)","softwareVersion":"1.0.0","description":"Preview records with FetchXML and execute throttled bulk PATCH, state activation/deactivation, or DELETE operations safely under Host Security Gateway.","url":"https://dataverseopentools.github.io/tools/bulk-ops/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"HowTo","name":"How to use Bulk Operations in Microsoft Dataverse","description":"Preview Dataverse records with FetchXML and execute throttled, row-selected bulk PATCH updates, state activation/deactivation, or DELETE operations under Host Security Gateway.","step":[{"@type":"HowToStep","position":1,"name":"Step 1","text":"Paste or edit a FetchXML query in fetch-input selecting the exact records to target."},{"@type":"HowToStep","position":2,"name":"Step 2","text":"Click 🔍 1. Dry-Run Preview to execute the FetchXML and load matching records (Pick, Primary Name, Record ID) without modifying anything."},{"@type":"HowToStep","position":3,"name":"Step 3","text":"Choose an operation in op-type (PATCH JSON payload, Activate/Deactivate state, or DELETE) and enter the JSON body in patch-body if patching."},{"@type":"HowToStep","position":4,"name":"Step 4","text":"Review and check the target rows, then click ⚡ 2. Execute Selected (use ⏹ Stop anytime to halt remaining items)."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataverseopentools.github.io/"},{"@type":"ListItem","position":2,"name":"Tool Guides","item":"https://dataverseopentools.github.io/guides/"},{"@type":"ListItem","position":3,"name":"Data","item":"https://dataverseopentools.github.io/categories/data/"},{"@type":"ListItem","position":4,"name":"Bulk Operations","item":"https://dataverseopentools.github.io/tools/bulk-ops/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Bulk Operations — Dataverse Open Tools","applicationCategory":"DeveloperApplication","applicationSubCategory":"Microsoft Dataverse Data","operatingSystem":"Any (Web Browser)","softwareVersion":"1.0.0","description":"Preview records with FetchXML and execute throttled bulk PATCH, state activation/deactivation, or DELETE operations safely under Host Security Gateway.","url":"https://dataverseopentools.github.io/tools/bulk-ops/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"HowTo","name":"How to use Bulk Operations in Microsoft Dataverse","description":"Preview Dataverse records with FetchXML and execute throttled, row-selected bulk PATCH updates, state activation/deactivation, or DELETE operations under Host Security Gateway.","step":[{"@type":"HowToStep","position":1,"name":"Step 1","text":"Paste or edit a FetchXML query in the FetchXML Target Query editor selecting the exact records to target."},{"@type":"HowToStep","position":2,"name":"Step 2","text":"Click 🔍 1. Dry-Run Preview to execute the FetchXML and load matching records (Pick, Primary Name, Record ID) without modifying anything."},{"@type":"HowToStep","position":3,"name":"Step 3","text":"Choose an operation in the Bulk Action dropdown (Bulk Update Fields (PATCH JSON), Deactivate Records, or Delete Records) and enter the JSON body in PATCH Payload (JSON) if patching."},{"@type":"HowToStep","position":4,"name":"Step 4","text":"Review and check the target rows, then click ⚡ 2. Execute Selected (use ⏹ Stop anytime to halt remaining items)."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataverseopentools.github.io/"},{"@type":"ListItem","position":2,"name":"Tool Guides","item":"https://dataverseopentools.github.io/guides/"},{"@type":"ListItem","position":3,"name":"Data","item":"https://dataverseopentools.github.io/categories/data/"},{"@type":"ListItem","position":4,"name":"Bulk Operations","item":"https://dataverseopentools.github.io/tools/bulk-ops/"}]}]}</script>
   <style>
     :root {
       --bg: #f5f7fb;
@@ -339,9 +339,9 @@
       <section id="steps" class="card">
         <h2>🧭 Step-by-Step Usage</h2>
         <ol class="step-list">
-          <li><div>Paste or edit a FetchXML query in <code>fetch-input</code> selecting the exact records to target.</div></li>
+          <li><div>Paste or edit a FetchXML query in the <strong>FetchXML Target Query</strong> editor selecting the exact records to target.</div></li>
           <li><div>Click <code>🔍 1. Dry-Run Preview</code> to execute the FetchXML and load matching records (<code>Pick</code>, <code>Primary Name</code>, <code>Record ID</code>) without modifying anything.</div></li>
-          <li><div>Choose an operation in <code>op-type</code> (<code>PATCH</code> JSON payload, Activate/Deactivate state, or <code>DELETE</code>) and enter the JSON body in <code>patch-body</code> if patching.</div></li>
+          <li><div>Choose an operation in the <strong>Bulk Action</strong> dropdown (<code>Bulk Update Fields (PATCH JSON)</code>, <code>Deactivate Records</code>, or <code>Delete Records</code>) and enter the JSON body in <strong>PATCH Payload (JSON)</strong> if patching.</div></li>
           <li><div>Review and check the target rows, then click <code>⚡ 2. Execute Selected</code> (use <code>⏹ Stop</code> anytime to halt remaining items).</div></li>
         </ol>
       </section>
@@ -350,7 +350,7 @@
         <h2>✨ Key Features &amp; Controls</h2>
         <ul class="bullet-list">
           <li>Mandatory Dry-Run Preview step before any bulk mutation is allowed.</li>
-          <li>Row-level checkboxes (<code>chk-all</code> select/unselect) and real-time per-row <code>Status</code> feedback.</li>
+          <li>Row-level checkboxes (<code>Select All</code> header toggle) and real-time per-row <code>Status</code> feedback.</li>
           <li>Supports aborting mid-run via <code>⏹ Stop</code>.</li>
         </ul>
       </section>
@@ -365,7 +365,7 @@
       <section id="tips" class="card">
         <h2>💡 Tips &amp; Troubleshooting</h2>
         <ul class="bullet-list">
-          <li>Always include <code>&lt;filter&gt;</code> conditions and verify the returned record count in Dry-Run Preview before switching <code>op-type</code> to <code>DELETE</code>.</li>
+          <li>Always include <code>&lt;filter&gt;</code> conditions and verify the returned record count in Dry-Run Preview before switching <strong>Bulk Action</strong> to <code>DELETE</code>.</li>
           <li>If you need to design complex joins/filters visually first, build the query in <strong>Visual FetchXML Builder</strong> and paste the XML here.</li>
         </ul>
       </section>
