@@ -859,7 +859,7 @@
       "Create/Write/Delete privilege on `userquery` only when clicking `Save`, `Save As`, or `Delete` (guarded by Host Safe Mode)."
     ],
     "steps": [
-      "Pick a table in **Look for:** (or select an existing System or Personal View from **Use Saved View:**), then click **Columns** to add, remove, or reorder primary and related columns.",
+      "Pick a table in **Look for:** (type to search by display or logical name, or pick an existing view from **Use Saved View:**), then click **Columns** to add, remove, or reorder primary and related columns.",
       "In the **Query** tab, click `+ Select field or related table…` to add field conditions (with automatic Choice dropdowns, multi-select `In`/`Not In` pickers, date pickers, and Lookup search) or pick a **Related Table** inline — switch any related block to `Does Not Have Related` for zero-match queries.",
       "Check two or more sibling rows and click `Group AND` or `Group OR` (or `Ungroup` / `Delete`) to organize logic just like classic Advanced Find.",
       "Click **Results** for a full-width paged grid (with **Total Count**, clickable column sorting, row search, `← Prev` / `Next →`, **CSV: Labels** / **CSV: Raw IDs**, `🔎` **Record Inspector**, and `↗` Dynamics 365 links). Toggle `</> Advanced` for FetchXML editing, `↙ Parse XML`, `Show logical names`, `Distinct`, `Aggregate`, `Top N`, JS/OData copy, and handoffs to **Runner**, **SQL**, **Bulk Ops**, or **Views**."
