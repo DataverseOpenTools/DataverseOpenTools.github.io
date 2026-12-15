@@ -853,28 +853,32 @@
     "related": ["webapi-playground", "fetchxml-playground", "fetchxml-builder"]
   },
   "fetchxml-builder": {
-    "summary": "Visually construct Dataverse FetchXML queries (pick tables, select columns, add `link-entity` joins, build `AND`/`OR` filter conditions, configure sorting, Top N, Distinct, and Aggregates), reverse-parse existing FetchXML back into the visual UI, preview live rows, and send straight to FetchXML Runner or SQL Query.",
+    "summary": "Modern **Advanced Find** replacement for Dataverse: visually build nested `AND`/`OR` filter groups, rich `link-entity` joins (with columns, per-join filters, and nested sub-joins), metadata-aware OptionSet/Date/Lookup value pickers, **Load View** & **Save View** (`savedqueries` / `userqueries`), paged inline preview, `.xml` download, and one-click jumps to **Record Inspector** or Dynamics 365.",
     "prerequisites": [
-      "Metadata read privilege (`EntityDefinitions`) and Read privileges on queried tables."
+      "Metadata read privilege (`EntityDefinitions`) and Read privileges on queried tables.",
+      "Create/Write privilege on `userquery` only when clicking `💾 Save View` (guarded by Host Safe Mode)."
     ],
     "steps": [
-      "Pick a table from the table selector and configure `Top`, `Distinct`, and `Aggregate` options; check attributes in the column picker (`Filter columns…`).",
-      "Click `+ Condition` (choose `AND`/`OR` logic), `+ Join` (`link-entity`), or `+ Sort` to assemble the query visually—FetchXML updates live in the output box below.",
-      "To edit existing FetchXML visually, paste XML into the FetchXML editor and click `↙ Parse XML`.",
-      "Click `▶ Preview` to test live rows (and `📥 Export CSV`), `📋 Copy XML`, `🔍 Open in Runner`, or `🗄️ Open in SQL`."
+      "Pick a table from the table selector and configure `Top`, `Distinct`, or `Aggregate`; check attributes in **Columns** (use `Filter columns…` or `Clear`).",
+      "Build nested logic under **Filters (Nested AND / OR Groups)** with `+ Condition` and `+ Group` — OptionSet/State/Status/Boolean fields auto-render dropdowns, DateTime fields render date pickers, and Lookup fields include a `🔎` record finder.",
+      "Click `+ Join` under **Related Tables / Joins (`link-entity`)** to choose columns, add per-join filters, or nest another `+ Sub-Join` (up to 2 levels deep). Click `↙ Parse XML` or `📂 Load View` to import existing FetchXML or System/Personal Views back into the visual UI.",
+      "Click `▶ Preview` to view live rows (with `← Prev` / `Next →` paging, automatic `$batch` fallback for long XML, row filtering, `📥 CSV`, `🔎` **Record Inspector**, and `↗` Dynamics 365 links), or click `💾 Save View`, `⬇ .xml`, `📋 Copy XML`, `🗄️ SQL`, or `🔍 Runner`."
     ],
     "features": [
-      "Two-way visual builder and `↙ Parse XML` reverse-parser.",
-      "Supports `link-entity` joins, `AND`/`OR` filter criteria, order-by clauses, Top N, Distinct, and Aggregates.",
-      "Direct handoff to **FetchXML Runner** and **SQL Query**."
+      "Full nested `AND`/`OR` filter groups with two-way `↙ Parse XML` round-trip editing.",
+      "Rich `link-entity` joins with target table column checkboxes, per-join nested filters, and `+ Sub-Join` nesting.",
+      "Metadata-aware value pickers: OptionSet/State/Status/Boolean dropdowns, date pickers, preset operators (`today`, `this-week`, `last-month`, `last-x-days`, `eq-userid`, `eq-userteams`, `in`/`not-in`), and Lookup record search.",
+      "View management: `📂 Load View` (`savedqueries` + `userqueries`), `💾 Save View` (creates a Personal View with `top` stripped safely), and `⬇ .xml` download.",
+      "Paged inline preview with `fetchxmlpagingcookie` support, automatic `$batch` fallback, CSV export, and per-row jumps to **Record Inspector** or Dynamics 365."
     ],
-    "securityMode": "Read-Only",
-    "securityNote": "Uses only `GET` requests against `EntityDefinitions` and FetchXML read previews.",
+    "securityMode": "Read-Mostly",
+    "securityNote": "Uses read-only `GET` queries (`EntityDefinitions`, `savedqueries`, `userqueries`, and FetchXML previews). Only `💾 Save View` issues `POST /userqueries`, gated by Host Safe Mode.",
     "tips": [
-      "Use `↙ Parse XML` whenever you copy FetchXML from a View or Dynamics Advanced Find and want to adjust columns or joins visually.",
-      "Click `🗄️ Open in SQL` to convert your selected table/columns/top/filters into a starter T-SQL query."
+      "Use `📂 Load View` to open any System or Personal View directly into the visual builder, adjust filters or joins, and save your own copy with `💾 Save View`.",
+      "For complex queries over 1,800 characters, `▶ Preview` automatically falls back to `$batch` so URL length limits never block execution.",
+      "Click `🔎` on any preview row to jump straight into **Record Inspector**, or `🗄️ SQL` / `🔍 Runner` to hand off the query."
     ],
-    "related": ["fetchxml-playground", "sql-playground", "schema-browser"]
+    "related": ["fetchxml-playground", "personal-views", "record-inspector"]
   },
   "access-checker": {
     "summary": "Diagnose effective Dataverse record permissions (`Read`, `Write`, `Delete`, `Append`, `AppendTo`, `Assign`, `Share`) for any User or Team via `RetrievePrincipalAccess`, while inspecting record ownership, Business Unit alignment, Security Roles, and Team memberships.",
