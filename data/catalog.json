@@ -51,7 +51,7 @@
     "icon": "♻️",
     "category": "Data",
     "version": "1.0.0",
-    "sizeBytes": 10964,
+    "sizeBytes": 11333,
     "description": "Preview records with FetchXML and execute throttled bulk PATCH, state activation/deactivation, or DELETE operations safely under Host Security Gateway."
   },
   {
@@ -341,6 +341,17 @@
     "description": "Explore Dataverse EntityDefinitions, columns, OptionSet integer mappings, relationships, keys, and Global Option Sets."
   },
   {
+    "id": "advanced-find",
+    "wrName": "dvot_advancedfind.html",
+    "file": "tools/dvot_advancedfind.html",
+    "name": "Advanced Find",
+    "icon": "🔎",
+    "category": "Query",
+    "version": "3.0.0",
+    "sizeBytes": 104871,
+    "description": "Modern OOTB-style Advanced Find for Dataverse: unified filter & related-table tree, Group AND/OR checkboxes, Does-Not-Have-Related shortcut, Edit Columns reordering, System/Personal View Save/Save As/Delete, full-width Results grid with total count, Recent history, CSV Labels/Raw IDs, and toggleable FetchXML Advanced mode."
+  },
+  {
     "id": "fetchxml-playground",
     "wrName": "dvot_fetchxml.html",
     "file": "tools/dvot_fetchxml.html",
@@ -383,17 +394,6 @@
     "version": "1.0.0",
     "sizeBytes": 27708,
     "description": "Execute read-only T-SQL SELECT queries via Dataverse Web API (?sql=), auto-resolve FROM tables, expand SELECT * from metadata, follow @odata.nextLink paging, generate snippets, and export CSV/JSON."
-  },
-  {
-    "id": "fetchxml-builder",
-    "wrName": "dvot_fetchxmlbuilder.html",
-    "file": "tools/dvot_fetchxmlbuilder.html",
-    "name": "Visual FetchXML Builder",
-    "icon": "🧱",
-    "category": "Query",
-    "version": "2.0.0",
-    "sizeBytes": 71822,
-    "description": "Modern Advanced Find replacement: nested AND/OR filter groups, rich link-entity joins with columns & filters, metadata-aware OptionSet/Date/Lookup pickers, Load/Save Personal Views, paging preview, and jump to Record Inspector."
   },
   {
     "id": "access-checker",

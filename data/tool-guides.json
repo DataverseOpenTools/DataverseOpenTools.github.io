@@ -120,9 +120,9 @@
     "securityNote": "Dry-Run Preview is read-only. Executing bulk operations issues `PATCH` or `DELETE` calls per selected record; Host Safe Mode prompts for confirmation (with optional session approval per tab).",
     "tips": [
       "Always include `<filter>` conditions and verify the returned record count in Dry-Run Preview before switching **Bulk Action** to `DELETE`.",
-      "If you need to design complex joins/filters visually first, build the query in **Visual FetchXML Builder** and paste the XML here."
+      "If you need to design complex joins/filters visually first, build the query in **Advanced Find**, open `</> Advanced`, and click `Bulk Ops`."
     ],
-    "related": ["fetchxml-builder", "data-importer", "record-inspector"]
+    "related": ["advanced-find", "data-importer", "record-inspector"]
   },
   "data-importer": {
     "summary": "Load CSV files or JSON arrays, map columns to Dataverse attributes (including Lookup `@odata.bind` wrapping, boolean/number parsing, and Alternate Key upserts), run dry-run validation, and execute throttled parallel creates/updates with failed-row CSV export.",
@@ -774,9 +774,9 @@
     "securityNote": "FetchXML only performs reads (`GET`, or `POST $batch` wrapping an inner `GET` when enabled or when URL length requires it). In Safe Mode, `$batch` requests prompt once for confirmation.",
     "tips": [
       "Use `distinct=\"true\"` or `aggregate=\"true\"` carefully—remember Dataverse enforces a 50,000-record aggregate limit unless filtered.",
-      "Prefer building complex joins visually in **Visual FetchXML Builder**, then click `🔍 Open in Runner` to test and export snippets."
+      "Prefer building complex joins visually in **Advanced Find**, open `</> Advanced`, and click `Runner` to test and export snippets."
     ],
-    "related": ["fetchxml-builder", "sql-playground", "webapi-playground"]
+    "related": ["advanced-find", "sql-playground", "webapi-playground"]
   },
   "webapi-playground": {
     "summary": "Compose and execute Dataverse OData Web API requests (`GET`, `POST`, `PATCH`, `PUT`, `DELETE`) with custom headers, JSON body formatting, `@odata.nextLink` pagination, saved presets & history, JS/C# code snippets, and CSV/JSON export.",
@@ -850,35 +850,35 @@
       "Dataverse `?sql=` requires the EntitySet route (`/accounts?sql=...`)—SQL Query resolves `FROM account` to `accounts` automatically.",
       "Use `TOP N` in your `SELECT` statement to keep exploratory queries fast."
     ],
-    "related": ["webapi-playground", "fetchxml-playground", "fetchxml-builder"]
+    "related": ["webapi-playground", "fetchxml-playground", "advanced-find"]
   },
-  "fetchxml-builder": {
-    "summary": "Modern **Advanced Find** replacement for Dataverse: visually build nested `AND`/`OR` filter groups, rich `link-entity` joins (with columns, per-join filters, and nested sub-joins), metadata-aware OptionSet/Date/Lookup value pickers, **Load View** & **Save View** (`savedqueries` / `userqueries`), paged inline preview, `.xml` download, and one-click jumps to **Record Inspector** or Dynamics 365.",
+  "advanced-find": {
+    "summary": "Modern **OOTB-style Advanced Find** for Dataverse with a clean classic interface by default and a toggleable `</> Advanced` FetchXML drawer. Build unified filter and related-table criteria trees, group rows with `Group AND`/`Group OR`, use the **Does Not Have Related** shortcut, reorder primary and related columns in **Columns**, load/save/update/delete Personal Views, view full-width paged **Results** with exact total count, restore **Recent** queries, and export CSV (Labels or Raw IDs).",
     "prerequisites": [
       "Metadata read privilege (`EntityDefinitions`) and Read privileges on queried tables.",
-      "Create/Write privilege on `userquery` only when clicking `💾 Save View` (guarded by Host Safe Mode)."
+      "Create/Write/Delete privilege on `userquery` only when clicking `Save`, `Save As`, or `Delete` (guarded by Host Safe Mode)."
     ],
     "steps": [
-      "Pick a table from the table selector and configure `Top`, `Distinct`, or `Aggregate`; check attributes in **Columns** (use `Filter columns…` or `Clear`).",
-      "Build nested logic under **Filters (Nested AND / OR Groups)** with `+ Condition` and `+ Group` — OptionSet/State/Status/Boolean fields auto-render dropdowns, DateTime fields render date pickers, and Lookup fields include a `🔎` record finder.",
-      "Click `+ Join` under **Related Tables / Joins (`link-entity`)** to choose columns, add per-join filters, or nest another `+ Sub-Join` (up to 2 levels deep). Click `↙ Parse XML` or `📂 Load View` to import existing FetchXML or System/Personal Views back into the visual UI.",
-      "Click `▶ Preview` to view live rows (with `← Prev` / `Next →` paging, automatic `$batch` fallback for long XML, row filtering, `📥 CSV`, `🔎` **Record Inspector**, and `↗` Dynamics 365 links), or click `💾 Save View`, `⬇ .xml`, `📋 Copy XML`, `🗄️ SQL`, or `🔍 Runner`."
+      "Pick a table in **Look for:** (or select an existing System or Personal View from **Use Saved View:**), then click **Columns** to add, remove, or reorder primary and related columns.",
+      "In the **Query** tab, click `+ Select field or related table…` to add field conditions (with automatic Choice dropdowns, multi-select `In`/`Not In` pickers, date pickers, and Lookup search) or pick a **Related Table** inline — switch any related block to `Does Not Have Related` for zero-match queries.",
+      "Check two or more sibling rows and click `Group AND` or `Group OR` (or `Ungroup` / `Delete`) to organize logic just like classic Advanced Find.",
+      "Click **Results** for a full-width paged grid (with **Total Count**, clickable column sorting, row search, `← Prev` / `Next →`, **CSV: Labels** / **CSV: Raw IDs**, `🔎` **Record Inspector**, and `↗` Dynamics 365 links). Toggle `</> Advanced` for FetchXML editing, `↙ Parse XML`, `Show logical names`, `Distinct`, `Aggregate`, `Top N`, JS/OData copy, and handoffs to **Runner**, **SQL**, **Bulk Ops**, or **Views**."
     ],
     "features": [
-      "Full nested `AND`/`OR` filter groups with two-way `↙ Parse XML` round-trip editing.",
-      "Rich `link-entity` joins with target table column checkboxes, per-join nested filters, and `+ Sub-Join` nesting.",
-      "Metadata-aware value pickers: OptionSet/State/Status/Boolean dropdowns, date pickers, preset operators (`today`, `this-week`, `last-month`, `last-x-days`, `eq-userid`, `eq-userteams`, `in`/`not-in`), and Lookup record search.",
-      "View management: `📂 Load View` (`savedqueries` + `userqueries`), `💾 Save View` (creates a Personal View with `top` stripped safely), and `⬇ .xml` download.",
-      "Paged inline preview with `fetchxmlpagingcookie` support, automatic `$batch` fallback, CSV export, and per-row jumps to **Record Inspector** or Dynamics 365."
+      "Classic OOTB **Advanced Find** UX: friendly Display Names by default, **Look for** / **Use Saved View**, **Query** | **Results** tabs, row checkboxes with `Group AND`/`Group OR`/`Ungroup`, and **Columns** modal with `↑`/`↓` reordering.",
+      "Unified criteria tree with inline **Related Tables** and a one-click **Does Not Have Related** shortcut (outer join + parent-level primary-key null check).",
+      "Metadata-aware pickers including multi-select checkboxes for `In`/`Not In` on Choice and Lookup fields, plus preset date/user/team operators.",
+      "Full Personal View lifecycle: `Save` (`PATCH`), `Save As` (`POST`), and `Delete` (`DELETE`) on `userqueries` with automatic `top` stripping and matching `layoutxml`.",
+      "Power-user extras: **Recent** local query history, exact `Total Count` (`returntotalrecordcount`), `CSV: Labels` vs `CSV: Raw IDs`, auto `$batch` fallback over 1,800 chars, JS/OData snippets, and direct handoffs to **FetchXML Runner**, **SQL Query**, **Bulk Operations**, and **Personal Views**."
     ],
     "securityMode": "Read-Mostly",
-    "securityNote": "Uses read-only `GET` queries (`EntityDefinitions`, `savedqueries`, `userqueries`, and FetchXML previews). Only `💾 Save View` issues `POST /userqueries`, gated by Host Safe Mode.",
+    "securityNote": "Uses read-only `GET` queries (`EntityDefinitions`, `savedqueries`, `userqueries`, and FetchXML previews). Only `Save`, `Save As`, and `Delete` modify Personal Views (`userqueries`), all gated by Host Safe Mode. Preferences and **Recent** query history contain no credentials or tokens.",
     "tips": [
-      "Use `📂 Load View` to open any System or Personal View directly into the visual builder, adjust filters or joins, and save your own copy with `💾 Save View`.",
-      "For complex queries over 1,800 characters, `▶ Preview` automatically falls back to `$batch` so URL length limits never block execution.",
-      "Click `🔎` on any preview row to jump straight into **Record Inspector**, or `🗄️ SQL` / `🔍 Runner` to hand off the query."
+      "Use `Does Not Have Related` on a `1:N` table (like Opportunities under Account) to find parent records with zero matching child rows in one click.",
+      "Export with `CSV: Raw IDs` when preparing records for re-import via **CSV / JSON Data Importer**.",
+      "Open `</> Advanced` to enable `Show logical names`, edit raw FetchXML with `↙ Parse XML`, copy `Xrm.WebApi` JS code, or send the exact query to **Bulk Ops**."
     ],
-    "related": ["fetchxml-playground", "personal-views", "record-inspector"]
+    "related": ["fetchxml-playground", "personal-views", "bulk-ops", "record-inspector"]
   },
   "access-checker": {
     "summary": "Diagnose effective Dataverse record permissions (`Read`, `Write`, `Delete`, `Append`, `AppendTo`, `Assign`, `Share`) for any User or Team via `RetrievePrincipalAccess`, while inspecting record ownership, Business Unit alignment, Security Roles, and Team memberships.",
