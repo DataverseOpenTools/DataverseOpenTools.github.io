@@ -348,7 +348,7 @@
     "icon": "🔎",
     "category": "Query",
     "version": "3.0.0",
-    "sizeBytes": 127179,
+    "sizeBytes": 128370,
     "description": "Modern OOTB-style Advanced Find for Dataverse: unified filter & related-table tree, Group AND/OR checkboxes, Does-Not-Have-Related shortcut, Edit Columns reordering, System/Personal View Save/Save As/Delete, full-width Results grid with total count, Recent history, CSV Labels/Raw IDs, and toggleable FetchXML Advanced mode."
   },
   {
