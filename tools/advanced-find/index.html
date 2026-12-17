@@ -305,13 +305,13 @@
           <div class="meta-row">
             <a class="badge badge-brand" href="../../categories/query/">Query</a>
             <span class="badge badge-write">🟡 Read-Mostly</span>
-            <span class="badge"><code>dvot_advancedfind.html</code> · v3.0.0 · 125.4 KB</span>
+            <span class="badge"><code>dvot_advancedfind.html</code> · v3.0.0 · 135.6 KB</span>
           </div>
           <h1>Advanced Find User Guide</h1>
           <p class="lead">Modern <strong>OOTB-style Advanced Find</strong> for Dataverse with a clean classic interface by default and a toggleable <code>&lt;/&gt; Advanced</code> FetchXML drawer. Build unified filter and related-table criteria trees, group rows with <code>Group AND</code>/<code>Group OR</code>, use the <strong>Does Not Have Related</strong> shortcut, reorder primary and related columns in <strong>Columns</strong>, load/save/update/delete Personal Views, view full-width paged <strong>Results</strong> with exact total count, restore <strong>Recent</strong> queries, and export CSV (Labels or Raw IDs).</p>
           <div class="hero-actions">
             <a href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=advanced-find" data-core-href="dvot_host.html?tool=advanced-find" class="btn btn-primary">🚀 Open in Workbench →</a>
-            <a href="https://dataverseopentools.github.io/dvot/tools/dvot_advancedfind.html" data-core-href="tools/dvot_advancedfind.html" download="dvot_advancedfind.html" class="btn">⬇ Download dvot_advancedfind.html (125.4 KB)</a>
+            <a href="https://dataverseopentools.github.io/dvot/tools/dvot_advancedfind.html" data-core-href="tools/dvot_advancedfind.html" download="dvot_advancedfind.html" class="btn">⬇ Download dvot_advancedfind.html (135.6 KB)</a>
             <a href="https://github.com/DataverseOpenTools/dvot/blob/main/tools/dvot_advancedfind.html" target="_blank" rel="noopener" class="btn">View Source on GitHub</a>
           </div>
         </div>
@@ -351,7 +351,7 @@
         <ul class="bullet-list">
           <li>Classic OOTB <strong>Advanced Find</strong> UX: <strong>Show logical names</strong> on by default (toggleable in <code>&lt;/&gt; Advanced</code>), searchable <strong>Look for</strong>, <strong>Use Saved View</strong>, field, and sort dropdowns, <strong>Query</strong> | <strong>Results</strong> tabs, row checkboxes with <code>Group AND</code>/<code>Group OR</code>/<code>Ungroup</code>, and <strong>Columns</strong> modal with <code>↑</code>/<code>↓</code> reordering.</li>
           <li>Unified criteria tree with inline <strong>Related Tables</strong> and a one-click <strong>Does Not Have Related</strong> shortcut (outer join + parent-level primary-key null check).</li>
-          <li>Metadata-aware pickers including multi-select checkboxes for <code>In</code>/<code>Not In</code> on Choice and Lookup fields, plus preset date/user/team operators.</li>
+          <li>Metadata-aware pickers and type-filtered operators: DateTime defaults to <code>on</code> (with relative/next-X/older-than/fiscal-period &amp; <code>between</code> date ranges), <code>Contains</code>/<code>Does Not Contain</code> auto-wrap <code>%…%</code> when wildcards are omitted, multi-select pickers support <code>In</code>/<code>Not In</code> and <code>Contains Values</code>/<code>Does Not Contain Values</code>, and Lookups include <code>@me</code>, user/team/BU, and hierarchy operators.</li>
           <li>Full Personal View lifecycle: <code>Save</code> (<code>PATCH</code>), <code>Save As</code> (<code>POST</code>), and <code>Delete</code> (<code>DELETE</code>) on <code>userqueries</code> with automatic <code>top</code> stripping and matching <code>layoutxml</code>.</li>
           <li>Power-user extras: <strong>Recent</strong> local query history, exact <code>Total Count</code> (<code>returntotalrecordcount</code> sent wire-only, displays <code>5,000+</code> when capped), hover-only GUID/OptionSet pills in <strong>Results</strong>, <code>CSV: Labels</code> vs <code>CSV: Raw IDs</code>, auto <code>$batch</code> fallback over 1,800 chars, JS/OData snippets, and direct handoffs to <strong>FetchXML Runner</strong>, <strong>Bulk Operations</strong>, <strong>Personal Views</strong>, and <strong>SQL Query</strong> (when <code>FetchXMLToSQL</code> is exposed by the org).</li>
         </ul>
@@ -369,7 +369,7 @@
         <ul class="bullet-list">
           <li>Use <code>Does Not Have Related</code> on a <code>1:N</code> table (like Opportunities under Account) to find parent records with zero matching child rows in one click.</li>
           <li>Export with <code>CSV: Raw IDs</code> when preparing records for re-import via <strong>CSV / JSON Data Importer</strong>.</li>
-          <li>Open <code>&lt;/&gt; Advanced</code> to enable <code>Show logical names</code>, edit raw FetchXML with <code>↙ Parse XML</code>, copy <code>Xrm.WebApi</code> JS code, or send the exact query to <strong>Bulk Ops</strong>.</li>
+          <li>Open <code>&lt;/&gt; Advanced</code> to toggle <code>Show logical names</code>, edit raw FetchXML with <code>↙ Parse XML</code>, copy <code>Xrm.WebApi</code> JS code, or send the exact query to <strong>Bulk Ops</strong>.</li>
         </ul>
       </section>
 

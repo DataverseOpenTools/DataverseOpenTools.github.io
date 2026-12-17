@@ -867,7 +867,7 @@
     "features": [
       "Classic OOTB **Advanced Find** UX: **Show logical names** on by default (toggleable in `</> Advanced`), searchable **Look for**, **Use Saved View**, field, and sort dropdowns, **Query** | **Results** tabs, row checkboxes with `Group AND`/`Group OR`/`Ungroup`, and **Columns** modal with `↑`/`↓` reordering.",
       "Unified criteria tree with inline **Related Tables** and a one-click **Does Not Have Related** shortcut (outer join + parent-level primary-key null check).",
-      "Metadata-aware pickers including multi-select checkboxes for `In`/`Not In` on Choice and Lookup fields, plus preset date/user/team operators.",
+      "Metadata-aware pickers and type-filtered operators: DateTime defaults to `on` (with relative/next-X/older-than/fiscal-period & `between` date ranges), `Contains`/`Does Not Contain` auto-wrap `%…%` when wildcards are omitted, multi-select pickers support `In`/`Not In` and `Contains Values`/`Does Not Contain Values`, and Lookups include `@me`, user/team/BU, and hierarchy operators.",
       "Full Personal View lifecycle: `Save` (`PATCH`), `Save As` (`POST`), and `Delete` (`DELETE`) on `userqueries` with automatic `top` stripping and matching `layoutxml`.",
       "Power-user extras: **Recent** local query history, exact `Total Count` (`returntotalrecordcount` sent wire-only, displays `5,000+` when capped), hover-only GUID/OptionSet pills in **Results**, `CSV: Labels` vs `CSV: Raw IDs`, auto `$batch` fallback over 1,800 chars, JS/OData snippets, and direct handoffs to **FetchXML Runner**, **Bulk Operations**, **Personal Views**, and **SQL Query** (when `FetchXMLToSQL` is exposed by the org)."
     ],
@@ -876,7 +876,7 @@
     "tips": [
       "Use `Does Not Have Related` on a `1:N` table (like Opportunities under Account) to find parent records with zero matching child rows in one click.",
       "Export with `CSV: Raw IDs` when preparing records for re-import via **CSV / JSON Data Importer**.",
-      "Open `</> Advanced` to enable `Show logical names`, edit raw FetchXML with `↙ Parse XML`, copy `Xrm.WebApi` JS code, or send the exact query to **Bulk Ops**."
+      "Open `</> Advanced` to toggle `Show logical names`, edit raw FetchXML with `↙ Parse XML`, copy `Xrm.WebApi` JS code, or send the exact query to **Bulk Ops**."
     ],
     "related": ["fetchxml-playground", "personal-views", "bulk-ops", "record-inspector"]
   },
