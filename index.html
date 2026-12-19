@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="Zero-trust HTML workbench for Microsoft Dataverse: Classic Advanced Find, FetchXML, SQL Query, Flow Diagnostics, Security &amp; Solutions." />
   <meta name="twitter:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
   <!-- SSR_ANALYTICS_START --><!-- SSR_ANALYTICS_END -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Dataverse Open Tools","url":"https://dataverseopentools.github.io/","potentialAction":{"@type":"SearchAction","target":"https://dataverseopentools.github.io/tools/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"SoftwareApplication","name":"Dataverse Open Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser, macOS, Windows, Linux)","description":"Free, zero-trust, single-file HTML workbench with 42+ Microsoft Dataverse & Power Platform tools.","url":"https://dataverseopentools.github.io/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is Dataverse Open Tools different from desktop tools like XrmToolBox?","acceptedAnswer":{"@type":"Answer","text":"Dataverse Open Tools runs directly in any modern browser across macOS, Linux, and Windows with zero installation. Upload the single All-in-One HTML file into Dynamics 365 as a Web Resource, or open the online workbench and paste an in-memory Bearer token."}},{"@type":"Question","name":"Are Dataverse credentials or OAuth tokens stored in the browser?","acceptedAnswer":{"@type":"Answer","text":"No. Inside Dynamics 365, the workbench uses your active browser session. Online with Direct Token, pasted Bearer tokens live strictly in page RAM and clear when the tab closes — never saved to localStorage, sessionStorage, or cookies."}},{"@type":"Question","name":"How do Zero Trust and Safe Mode protect production Dataverse environments?","acceptedAnswer":{"@type":"Answer","text":"The Host Security Gateway intercepts every tool fetch() call in the browser — requiring explicit approval on every read and write in Zero Trust mode, or on writes in Safe Mode."}},{"@type":"Question","name":"How do I deploy Dataverse Open Tools within Dataverse Web Resource size limits?","acceptedAnswer":{"@type":"Answer","text":"Download the single compressed All-in-One HTML file (dvot_all_in_one.html, ~585 KB, ~11% of Dataverse's 5 MB Web Resource limit) and upload it once into your Solution."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Dataverse Open Tools","url":"https://dataverseopentools.github.io/","potentialAction":{"@type":"SearchAction","target":"https://dataverseopentools.github.io/tools/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"SoftwareApplication","name":"Dataverse Open Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser, macOS, Windows, Linux)","description":"Free, zero-trust, single-file HTML workbench with 42+ Microsoft Dataverse & Power Platform tools.","url":"https://dataverseopentools.github.io/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is Dataverse Open Tools different from desktop tools like XrmToolBox?","acceptedAnswer":{"@type":"Answer","text":"Dataverse Open Tools runs directly in any modern browser across macOS, Linux, and Windows with zero installation. Upload the single All-in-One HTML file into Dynamics 365 as a Web Resource, or open the online workbench and paste an in-memory Bearer token."}},{"@type":"Question","name":"Are Dataverse credentials or OAuth tokens stored in the browser?","acceptedAnswer":{"@type":"Answer","text":"No. Inside Dynamics 365, the workbench uses your active browser session. Online with Direct Token, pasted Bearer tokens live strictly in page RAM and clear when the tab closes — never saved to localStorage, sessionStorage, or cookies."}},{"@type":"Question","name":"How do Zero Trust and Safe Mode protect production Dataverse environments?","acceptedAnswer":{"@type":"Answer","text":"The Host Security Gateway intercepts every tool fetch() call in the browser — requiring explicit approval on every read and write in Zero Trust mode, or on writes in Safe Mode."}},{"@type":"Question","name":"How do I deploy Dataverse Open Tools within Dataverse Web Resource size limits?","acceptedAnswer":{"@type":"Answer","text":"Download the single compressed All-in-One HTML file (dvot_all_in_one.html, ~369 KB, ~7% of Dataverse's 5 MB Web Resource limit) and upload it once into your Solution."}}]}]}</script>
   <style>
     :root {
       --bg: #f5f7fb;
@@ -152,44 +152,43 @@
     .hero {
       background-image: var(--hero-grad);
       border-bottom: 1px solid var(--border);
-      padding: 68px 0 58px;
+      padding: 58px 0 50px;
     }
-    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 36px; align-items: center; }
+    .hero-inner { max-width: 920px; margin: 0 auto; text-align: center; }
     h1 {
       font-size: clamp(30px, 4.2vw, 46px);
       line-height: 1.13; letter-spacing: -0.025em; font-weight: 800;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    .hero-sub { font-size: 16.5px; color: var(--text-sec); max-width: 600px; margin-bottom: 26px; }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 24px; }
-    .hero-stats { display: flex; flex-wrap: wrap; gap: 22px; font-size: 13px; color: var(--text-sec); }
+    .hero-sub { font-size: 16.5px; color: var(--text-sec); max-width: 680px; margin: 0 auto 28px; }
+    .hero-paths {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+      text-align: left; margin-bottom: 18px;
+    }
+    .hero-path-card {
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; box-shadow: var(--shadow-md);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .hero-path-card.primary-path { border-color: color-mix(in srgb, var(--brand) 45%, var(--border)); }
+    .hero-path-kicker {
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--text-sec); display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .hero-path-badge {
+      font-size: 11px; font-weight: 600; text-transform: none; letter-spacing: 0;
+      padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+    }
+    .hero-path-btn { width: 100%; padding: 13px 18px; font-size: 15px; border-radius: 10px; }
+    .hero-path-sub { font-size: 13.5px; color: var(--text-sec); line-height: 1.45; }
+    .hero-path-meta { font-size: 12.5px; margin-top: auto; padding-top: 2px; }
+    .hero-tools-link { font-size: 14px; color: var(--text-sec); margin: 14px 0 18px; }
+    .hero-tools-link a { font-weight: 600; }
+    .hero-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; font-size: 13px; color: var(--text-sec); }
     .hero-stats strong { color: var(--text); font-weight: 700; }
     .bundle-status { font-size: 12.5px; color: var(--text-sec); }
     .bundle-status.ok { color: #0f766e; font-weight: 600; }
     .bundle-status.err { color: #dc2626; font-weight: 600; }
-
-    /* Hero Summary Card */
-    .preview-card {
-      background: var(--bg-elev); border: 1px solid var(--border);
-      border-radius: 14px; box-shadow: var(--shadow-md); overflow: hidden;
-    }
-    .preview-bar {
-      background: linear-gradient(90deg, #005a9e, #0078d4);
-      color: #fff; padding: 10px 14px;
-      display: flex; align-items: center; justify-content: space-between;
-      font-size: 12.5px; font-weight: 600;
-    }
-    .preview-dots { display: flex; gap: 6px; }
-    .preview-dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.45); }
-    .preview-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-    .preview-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; border-radius: 8px; background: var(--bg-muted); font-size: 12.5px;
-    }
-    .preview-tag {
-      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
-      background: var(--accent-soft); color: var(--accent); white-space: nowrap;
-    }
 
     /* Sections */
     section { padding: 56px 0; }
@@ -236,7 +235,7 @@
     .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
 
     @media (max-width: 960px) {
-      .hero-grid, .grid-2, .grid-3, .faq-grid { grid-template-columns: 1fr; }
+      .hero-paths, .grid-2, .grid-3, .faq-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
     @media (max-width: 560px) {
@@ -274,49 +273,45 @@
 
   <main>
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <h1>Zero-trust tools for Microsoft Dataverse &amp; Power Platform.</h1>
-          <p class="hero-sub">
-            <strong>42 self-contained HTML tools</strong> inside one unified browser workbench. Download <strong>1 All-in-One HTML file</strong> as a Dynamics 365 Web Resource, or run <strong>online in your browser</strong> with zero installation and a Zero-Trust Security Gateway.
-          </p>
-          <div class="hero-cta">
-            <button type="button" id="btn-hero-dl-aio" class="btn btn-primary btn-lg" title="One compressed HTML Web Resource containing Host + all tools">📦 Download All-in-One (<span id="hero-aio-size-lbl">~585 KB</span>)</button>
-            <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn btn-lg">🌐 Launch Online Workbench →</a>
-            <a href="tools/" class="btn btn-lg">🧰 Explore <span id="tools-count">42</span> Tools</a>
+      <div class="container hero-inner">
+        <h1>Zero-trust tools for Microsoft Dataverse &amp; Power Platform.</h1>
+        <p class="hero-sub">
+          42 self-contained HTML tools inside one unified browser workbench — Advanced Find, FetchXML, SQL, Flow Diffs, Security Matrix &amp; more. Pick how you want to run; <strong>all 42 tools are already included in both.</strong>
+        </p>
+
+        <div class="hero-paths">
+          <div class="hero-path-card primary-path">
+            <div class="hero-path-kicker">
+              <span>☁️ Inside Dynamics 365</span>
+              <span class="hero-path-badge">Recommended · No CLI</span>
+            </div>
+            <button type="button" id="btn-hero-dl-aio" class="btn btn-primary hero-path-btn" title="Single HTML Web Resource with all 42 built-in tools"><span>📦 Download D365 Web Resource (<span id="hero-aio-size-lbl">~369 KB</span>)</span></button>
+            <p class="hero-path-sub">Upload 1 HTML file inside Dynamics 365 — uses your existing D365 login with zero tokens or terminal setup.</p>
+            <div class="hero-path-meta"><a href="setup/#power-platform">How to upload in 30s →</a></div>
           </div>
-          <div id="hero-aio-status" class="bundle-status" style="display:none;margin:-10px 0 18px;"></div>
-          <div class="hero-stats">
-            <span><strong id="hero-tools-count">42</strong> Built-in Tools</span>
-            <span><strong>1-File</strong> Web Resource</span>
-            <span><strong>Zero Trust</strong> Security Gateway</span>
-            <span><strong>0</strong> Stored Credentials</span>
+
+          <div class="hero-path-card">
+            <div class="hero-path-kicker">
+              <span>🌐 Directly Online</span>
+              <span class="hero-path-badge">Zero Upload</span>
+            </div>
+            <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn hero-path-btn">🌐 Run Online Without Upload →</a>
+            <p class="hero-path-sub">Connect from your browser to any Dev, UAT, or Prod org using an in-memory Bearer token — nothing uploaded to Dataverse.</p>
+            <div class="hero-path-meta"><a href="setup/#hosted-direct">Online setup guide →</a></div>
           </div>
         </div>
 
-        <div class="preview-card" aria-label="Workbench highlights">
-          <div class="preview-bar">
-            <span>⚡ Dataverse Open Tools</span>
-            <div class="preview-dots"><span></span><span></span><span></span></div>
-          </div>
-          <div class="preview-body">
-            <div class="preview-row">
-              <span><strong>1. All-in-One Web Resource</strong><br><small style="color:var(--text-sec)">Upload 1 file inside Dynamics 365 · Uses active login</small></span>
-              <span class="preview-tag">~585 KB</span>
-            </div>
-            <div class="preview-row">
-              <span><strong>2. Online via Direct Token</strong><br><small style="color:var(--text-sec)">Connect straight from HTTPS · Zero upload</small></span>
-              <span class="preview-tag">RAM-Only</span>
-            </div>
-            <div class="preview-row">
-              <span><strong>Zero-Trust Security Gateway</strong><br><small style="color:var(--text-sec)">Safe Mode (approve writes) or Zero Trust (all calls)</small></span>
-              <span class="preview-tag">Fetch Guard</span>
-            </div>
-            <div class="preview-row">
-              <span><strong>Ctrl+K Command Palette &amp; Network Console</strong><br><small style="color:var(--text-sec)">Inspect every API request, header &amp; payload live</small></span>
-              <span class="preview-tag">Zero Install</span>
-            </div>
-          </div>
+        <div id="hero-aio-status" class="bundle-status" style="display:none;margin-bottom:12px;"></div>
+
+        <p class="hero-tools-link">
+          All <strong id="hero-tools-count">42</strong> built-in tools come packed inside both options · <a href="tools/">Browse all <span id="tools-count">42</span> included tools →</a>
+        </p>
+
+        <div class="hero-stats">
+          <span><strong>1-File</strong> Web Resource</span>
+          <span><strong>0</strong> Desktop Installs</span>
+          <span><strong>Zero Trust</strong> Security Gateway</span>
+          <span><strong>0</strong> Browser Tokens Saved</span>
         </div>
       </div>
     </section>
@@ -417,56 +412,15 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="how-it-works" class="alt-section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Two Simple Ways to Get Started</h2>
-            <p>Pick either 1-file Web Resource upload inside Dynamics 365, or instant online access from your browser.</p>
-          </div>
-          <a href="setup/" class="btn">📖 Full Setup Guide →</a>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div>
-              <div class="card-icon">📦</div>
-              <h3>1. Single-File All-in-One (Inside Dynamics 365)</h3>
-              <p>Best for makers and teams. Runs inside your environment using your existing Dynamics 365 login — zero tokens or CLI needed.</p>
-              <ol class="card-steps">
-                <li>Download <strong>All-in-One</strong> (<code>dvot_all_in_one.html</code>, ~585 KB) from the hero button above.</li>
-                <li>Upload as <strong>1 HTML Web Resource</strong> in a Solution &amp; Publish.</li>
-                <li>Open its Web Resource URL to launch all tools immediately.</li>
-              </ol>
-            </div>
-            <a class="card-link" href="setup/#power-platform">Web Resource upload steps →</a>
-          </div>
-          <div class="card">
-            <div>
-              <div class="card-icon">🌐</div>
-              <h3>2. Use Online with a Bearer Token (Zero Upload)</h3>
-              <p>Best when switching across Dev / UAT / Prod from your browser without uploading anything into Dataverse.</p>
-              <ol class="card-steps">
-                <li>Click <strong>Launch Online Workbench →</strong> above to open the connection popup.</li>
-                <li>Paste an org-scoped Bearer token (follow the guide inside the popup).</li>
-                <li>Your Environment URL auto-fills from the token so you can start right away.</li>
-              </ol>
-            </div>
-            <a class="card-link" href="setup/#hosted-direct">Online setup guide →</a>
-          </div>
-        </div>
-
-        <div class="pro-code-note">
+        <div class="pro-code-note" style="background: var(--bg);">
           <span>👩‍💻 <strong>Pro-Code &amp; Tool Developers:</strong> Need local repo authoring, multi-env <code>dev-server</code> profiles, <code>clientSecret</code> auth, or CLI auto-refresh?</span>
           <a href="setup/#hosted-proxy" style="font-weight:600;">Pro-Code Local Proxy &amp; Dev Setup Guide →</a>
         </div>
       </div>
     </section>
 
-    <section id="faq">
+    <section id="faq" class="alt-section">
       <div class="container">
         <div class="section-head">
           <div>
@@ -553,12 +507,6 @@
       const hc = document.getElementById('hero-tools-count');
       if (tc) tc.textContent = String(count);
       if (hc) hc.textContent = String(count);
-      const hasSizes = TOOLS.some(t => t.sizeBytes > 0);
-      if (hasSizes && window.DVOTBundle) {
-        const est = window.DVOTBundle.estimateBundleBytes(TOOLS, true, true, HOST_SIZE_BYTES);
-        const lbl = document.getElementById('hero-aio-size-lbl');
-        if (lbl) lbl.textContent = '~' + window.DVOTBundle.formatBytes(est);
-      }
     }
 
     document.getElementById('btn-hero-dl-aio')?.addEventListener('click', async () => {

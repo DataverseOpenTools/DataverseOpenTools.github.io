@@ -381,12 +381,12 @@
             <span class="badge badge-brand">42 Single-File HTML Tools</span>
             <span class="badge badge-safe">Zero Trust · Zero Install</span>
           </div>
-          <h1 style="margin:6px 0 4px;">Explore All Dataverse Open Tools</h1>
-          <p class="lead" style="margin:0;">Filter tools by keyword or category, open any tool online with a Bearer token, or download All-in-One.</p>
+          <h1 style="margin:6px 0 4px;">All 42 Included Tools</h1>
+          <p class="lead" style="margin:0;">Every tool below is already included inside the 1-file D365 Web Resource and the Online Workbench — filter, read guides, or open directly.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="btn-dl-all-in-one" class="btn btn-primary">📦 Download All-in-One (<span id="all-in-one-size-lbl">~585 KB</span>)</button>
-          <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn">🌐 Launch Online →</a>
+          <button type="button" id="btn-dl-all-in-one" class="btn btn-primary"><span>📦 Download D365 Web Resource (<span id="all-in-one-size-lbl">~369 KB</span>)</span></button>
+          <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn">🌐 Run Online Without Upload →</a>
         </div>
       </div>
       <div id="catalog-aio-status" class="bundle-status" style="display:none;margin-top:10px;"></div>
@@ -1525,7 +1525,7 @@
             <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-sec);cursor:pointer;white-space:nowrap;" title="Deflate + Base91 compress the bundle payload"><input id="chk-bundle-gzip" type="checkbox" checked /> Compress (Deflate+B91)</label>
             <input id="bundle-name" class="bundle-name-input" type="text" value="dvot_all_in_one_custom" title="Web Resource filename (saved as .html)" aria-label="Bundle filename" />
             <button type="button" id="btn-dl-selected" class="btn btn-sm btn-primary" disabled>📦 Download Selected (<span id="btn-sel-size">0 KB</span>)</button>
-            <button type="button" id="btn-dl-all" class="btn btn-sm">📥 <span id="btn-all-mode-lbl">Download All-in-One</span> (<span id="all-size-lbl">~585 KB</span>)</button>
+            <button type="button" id="btn-dl-all" class="btn btn-sm"><span>📥 <span id="btn-all-mode-lbl">Download D365 Web Resource</span> (<span id="all-size-lbl">~369 KB</span>)</span></button>
             <a id="download-host-btn" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html" class="btn btn-sm">⬇️ Slim Host (<span id="host-size-lbl">230.7 KB</span>)</a>
           </div>
         </div>
@@ -1700,9 +1700,9 @@
         const hostLbl = document.getElementById('host-size-lbl');
         if (hostLbl) hostLbl.textContent = window.DVOTBundle.formatBytes(HOST_SIZE_BYTES);
         const aioLbl = document.getElementById('all-in-one-size-lbl');
-        if (aioLbl) aioLbl.textContent = '~' + window.DVOTBundle.formatBytes(estAio);
+        if (aioLbl && !aioLbl.dataset.locked) aioLbl.textContent = '~' + window.DVOTBundle.formatBytes(estAio);
         const allModeLbl = document.getElementById('btn-all-mode-lbl');
-        if (allModeLbl) allModeLbl.textContent = incHost ? 'Download All-in-One' : 'Download Complete Bundle';
+        if (allModeLbl) allModeLbl.textContent = incHost ? 'Download D365 Web Resource' : 'Download Complete Bundle';
         document.getElementById('all-count').textContent = String(TOOLS.length);
         document.getElementById('all-size-lbl').textContent = '~' + window.DVOTBundle.formatBytes(estAll);
         document.getElementById('btn-sel-size').textContent = selected.length ? '~' + window.DVOTBundle.formatBytes(estSel) : '0 KB';

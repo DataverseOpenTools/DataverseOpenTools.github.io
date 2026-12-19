@@ -1086,7 +1086,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
           <h1>Setup &amp; Usage Guide</h1>
           <p class="lead">Dataverse Open Tools runs two easy ways: upload <strong>1 All-in-One HTML file</strong> inside Dynamics 365, or run <strong>online in your browser</strong> with a pasted Bearer token. Pro-code local proxy &amp; custom bundle options are tucked neatly below.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="${CORE_ORIGIN}/dvot_all_in_one.html" data-core-href="dvot_all_in_one.html" download="dvot_all_in_one.html">📦 1. Download All-in-One (~585 KB)</a>
+            <a class="btn btn-primary" href="${CORE_ORIGIN}/dvot_all_in_one.html" data-core-href="dvot_all_in_one.html" download="dvot_all_in_one.html">📦 1. Download D365 Web Resource (~369 KB)</a>
             <a href="#power-platform" class="btn">☁️ Option A: Inside Dynamics 365</a>
             <a href="#hosted-direct" class="btn">🌐 Option B: Grab Token &amp; Run Online</a>
             <a href="#hosted-proxy" class="btn">👩‍💻 Pro-Code: Local Proxy &amp; Repo</a>
@@ -1117,7 +1117,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
               <h3>📦 Way 1 — 1-File All-in-One (Inside Dynamics 365)</h3>
               <p><strong>Easiest for teams &amp; makers</strong> — zero CLI, zero tokens, zero CORS.</p>
               <ul class="bullet-list" style="margin-top:8px;font-size:12.5px;">
-                <li>Download 1 compressed file (<code>dvot_all_in_one.html</code>, ~585 KB)</li>
+                <li>Download 1 compressed file (<code>dvot_all_in_one.html</code>, ~369 KB)</li>
                 <li>Upload as a single HTML Web Resource &amp; Publish</li>
                 <li>Uses your active Dynamics 365 browser session</li>
               </ul>
@@ -1144,12 +1144,12 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
 
       <section id="power-platform" class="card">
         <h2>📦 2. Way 1 — Single-File All-in-One Inside Dynamics 365</h2>
-        <p style="color:var(--text-sec);margin-bottom:12px;">No terminal, no CLI, and no local server required. Deploy the entire suite as <strong>one single HTML Web Resource</strong> (<code>dvot_all_in_one.html</code>, ~585 KB — ~11% of Dataverse's 5 MB limit).</p>
+        <p style="color:var(--text-sec);margin-bottom:12px;">No terminal, no CLI, and no local server required. Deploy the entire suite as <strong>one single HTML Web Resource</strong> (<code>dvot_all_in_one.html</code>, ~369 KB — ~7% of Dataverse's 5 MB limit).</p>
         <ol class="step-list">
           <li><div>
             <strong>Download All-in-One HTML:</strong>
             <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;">
-              <a class="btn btn-sm btn-primary" href="${CORE_ORIGIN}/dvot_all_in_one.html" data-core-href="dvot_all_in_one.html" download="dvot_all_in_one.html">📦 Download All-in-One (~585 KB)</a>
+              <a class="btn btn-sm btn-primary" href="${CORE_ORIGIN}/dvot_all_in_one.html" data-core-href="dvot_all_in_one.html" download="dvot_all_in_one.html">📦 Download D365 Web Resource (~369 KB)</a>
             </div>
             <p style="margin-top:6px;font-size:13px;color:var(--text-sec);">All ${orderedTools.length} tools are gzip-compressed inside <code>dvot_all_in_one.html</code>. It works under any solution publisher prefix with zero settings changes.</p>
           </div></li>
@@ -1931,12 +1931,12 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
             <span class="badge badge-brand">${orderedTools.length} Single-File HTML Tools</span>
             <span class="badge badge-safe">Zero Trust · Zero Install</span>
           </div>
-          <h1 style="margin:6px 0 4px;">Explore All Dataverse Open Tools</h1>
-          <p class="lead" style="margin:0;">Filter tools by keyword or category, open any tool online with a Bearer token, or download All-in-One.</p>
+          <h1 style="margin:6px 0 4px;">All ${orderedTools.length} Included Tools</h1>
+          <p class="lead" style="margin:0;">Every tool below is already included inside the 1-file D365 Web Resource and the Online Workbench — filter, read guides, or open directly.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="btn-dl-all-in-one" class="btn btn-primary">📦 Download All-in-One (<span id="all-in-one-size-lbl">~585 KB</span>)</button>
-          <a href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" class="btn">🌐 Launch Online →</a>
+          <button type="button" id="btn-dl-all-in-one" class="btn btn-primary"><span>📦 Download D365 Web Resource (<span id="all-in-one-size-lbl">~369 KB</span>)</span></button>
+          <a href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" class="btn">🌐 Run Online Without Upload →</a>
         </div>
       </div>
       <div id="catalog-aio-status" class="bundle-status" style="display:none;margin-top:10px;"></div>
@@ -1975,7 +1975,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
             <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-sec);cursor:pointer;white-space:nowrap;" title="Deflate + Base91 compress the bundle payload"><input id="chk-bundle-gzip" type="checkbox" checked /> Compress (Deflate+B91)</label>
             <input id="bundle-name" class="bundle-name-input" type="text" value="dvot_all_in_one_custom" title="Web Resource filename (saved as .html)" aria-label="Bundle filename" />
             <button type="button" id="btn-dl-selected" class="btn btn-sm btn-primary" disabled>📦 Download Selected (<span id="btn-sel-size">0 KB</span>)</button>
-            <button type="button" id="btn-dl-all" class="btn btn-sm">📥 <span id="btn-all-mode-lbl">Download All-in-One</span> (<span id="all-size-lbl">~585 KB</span>)</button>
+            <button type="button" id="btn-dl-all" class="btn btn-sm"><span>📥 <span id="btn-all-mode-lbl">Download D365 Web Resource</span> (<span id="all-size-lbl">~369 KB</span>)</span></button>
             <a id="download-host-btn" href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html" class="btn btn-sm">⬇️ Slim Host (<span id="host-size-lbl">${esc(formatBytes(hostSizeBytes))}</span>)</a>
           </div>
         </div>
@@ -2039,9 +2039,9 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
         const hostLbl = document.getElementById('host-size-lbl');
         if (hostLbl) hostLbl.textContent = window.DVOTBundle.formatBytes(HOST_SIZE_BYTES);
         const aioLbl = document.getElementById('all-in-one-size-lbl');
-        if (aioLbl) aioLbl.textContent = '~' + window.DVOTBundle.formatBytes(estAio);
+        if (aioLbl && !aioLbl.dataset.locked) aioLbl.textContent = '~' + window.DVOTBundle.formatBytes(estAio);
         const allModeLbl = document.getElementById('btn-all-mode-lbl');
-        if (allModeLbl) allModeLbl.textContent = incHost ? 'Download All-in-One' : 'Download Complete Bundle';
+        if (allModeLbl) allModeLbl.textContent = incHost ? 'Download D365 Web Resource' : 'Download Complete Bundle';
         document.getElementById('all-count').textContent = String(TOOLS.length);
         document.getElementById('all-size-lbl').textContent = '~' + window.DVOTBundle.formatBytes(estAll);
         document.getElementById('btn-sel-size').textContent = selected.length ? '~' + window.DVOTBundle.formatBytes(estSel) : '0 KB';
