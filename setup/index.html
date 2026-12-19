@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Setup &amp; Usage Guide — How to Install, Connect &amp; Use Dataverse Open Tools</title>
+  <title>Setup &amp; Usage Guide - How to Install, Connect &amp; Use Dataverse Open Tools</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2316213e'/%3E%3Cstop offset='100%25' stop-color='%230078d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M36 8L14 36h15l-3 20 24-28H35z' fill='%2360b4ff' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <meta name="description" content="Step-by-step setup and usage guide for Dataverse Open Tools: deploy 42 single-file tools inside Dynamics 365 as Web Resources, or run from GitHub Pages / localhost with PowerShell, .NET, or Node.js." />
   <meta name="robots" content="index, follow" />
@@ -11,17 +11,17 @@
   <link rel="canonical" href="https://dataverseopentools.github.io/setup/" />
   <meta property="og:site_name" content="Dataverse Open Tools" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Setup &amp; Usage Guide — How to Install, Connect &amp; Use Dataverse Open Tools" />
+  <meta property="og:title" content="Setup &amp; Usage Guide - How to Install, Connect &amp; Use Dataverse Open Tools" />
   <meta property="og:description" content="Step-by-step setup and usage guide for Dataverse Open Tools: deploy 42 single-file tools inside Dynamics 365 as Web Resources, or run from GitHub Pages / localhost with PowerShell, .NET, or Node.js." />
   <meta property="og:url" content="https://dataverseopentools.github.io/setup/" />
   <meta property="og:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Setup &amp; Usage Guide — How to Install, Connect &amp; Use Dataverse Open Tools" />
+  <meta name="twitter:title" content="Setup &amp; Usage Guide - How to Install, Connect &amp; Use Dataverse Open Tools" />
   <meta name="twitter:description" content="Step-by-step setup and usage guide for Dataverse Open Tools: deploy 42 single-file tools inside Dynamics 365 as Web Resources, or run from GitHub Pages / localhost with PowerShell, .NET, or Node.js." />
   <meta name="twitter:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Setup & Usage Guide — How to Install, Connect & Use Dataverse Open Tools","description":"Step-by-step setup and usage guide for Dataverse Open Tools: deploy 42 single-file tools inside Dynamics 365 as Web Resources, or run from GitHub Pages / localhost with PowerShell, .NET, or Node.js.","url":"https://dataverseopentools.github.io/setup/"},{"@type":"HowTo","name":"How to set up Dataverse Open Tools","description":"Step-by-step setup and usage guide for Dataverse Open Tools: deploy 42 single-file tools inside Dynamics 365 as Web Resources, or run from GitHub Pages / localhost with PowerShell, .NET, or Node.js.","step":[{"@type":"HowToStep","position":1,"name":"Choose a mode","text":"Run inside Dynamics 365 as Web Resources (no local CLI required), or run from GitHub Pages / local clone using the dev-server auth proxy."},{"@type":"HowToStep","position":2,"name":"Connect to Dataverse","text":"Upload dvot_all_in_one.html in Power Apps and publish, or sign in with az login, start dev-server, and connect http://127.0.0.1:8787."},{"@type":"HowToStep","position":3,"name":"Run tools safely","text":"Use the sidebar or Ctrl+K Command Palette to open tools under Safe Mode or Zero Trust Security Gateway protection."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataverseopentools.github.io/"},{"@type":"ListItem","position":2,"name":"Setup & Usage","item":"https://dataverseopentools.github.io/setup/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Setup & Usage Guide - How to Install, Connect & Use Dataverse Open Tools","description":"Step-by-step setup and usage guide for Dataverse Open Tools: deploy 42 single-file tools inside Dynamics 365 as Web Resources, or run from GitHub Pages / localhost with PowerShell, .NET, or Node.js.","url":"https://dataverseopentools.github.io/setup/"},{"@type":"HowTo","name":"How to set up Dataverse Open Tools","description":"Step-by-step setup and usage guide for Dataverse Open Tools: deploy 42 single-file tools inside Dynamics 365 as Web Resources, or run from GitHub Pages / localhost with PowerShell, .NET, or Node.js.","step":[{"@type":"HowToStep","position":1,"name":"Choose a mode","text":"Run inside Dynamics 365 as Web Resources (no local CLI required), or run from GitHub Pages / local clone using the dev-server auth proxy."},{"@type":"HowToStep","position":2,"name":"Connect to Dataverse","text":"Upload dvot_all_in_one.html in Power Apps and publish, or sign in with az login, start dev-server, and connect http://127.0.0.1:8787."},{"@type":"HowToStep","position":3,"name":"Run tools safely","text":"Use the sidebar or Ctrl+K Command Palette to open tools under Safe Mode or Zero Trust Security Gateway protection."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataverseopentools.github.io/"},{"@type":"ListItem","position":2,"name":"Setup & Usage","item":"https://dataverseopentools.github.io/setup/"}]}]}</script>
   <style>
     :root {
       --bg: #f5f7fb;
@@ -333,12 +333,12 @@
     <div class="guide-grid">
       <section id="choose" class="card">
         <h2>🧭 1. Two Main Ways to Use Dataverse Open Tools</h2>
-        <p style="color:var(--text-sec);margin-bottom:12px;">Both run the exact same workbench and 42 tools — pick whichever fits your environment best:</p>
+        <p style="color:var(--text-sec);margin-bottom:12px;">Both run the exact same workbench and 42 tools - pick whichever fits your environment best:</p>
         <div class="setup-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
           <div class="setup-card">
             <div>
-              <h3>📦 Way 1 — 1-File All-in-One (Inside Dynamics 365)</h3>
-              <p><strong>Easiest for teams &amp; makers</strong> — zero CLI, zero tokens, zero CORS.</p>
+              <h3>📦 Way 1 - 1-File All-in-One (Inside Dynamics 365)</h3>
+              <p><strong>Easiest for teams &amp; makers</strong> - zero CLI, zero tokens, zero CORS.</p>
               <ul class="bullet-list" style="margin-top:8px;font-size:12.5px;">
                 <li>Download 1 compressed file (<code>dvot_all_in_one.html</code>, ~369 KB)</li>
                 <li>Upload as a single HTML Web Resource &amp; Publish</li>
@@ -349,8 +349,8 @@
           </div>
           <div class="setup-card">
             <div>
-              <h3>🌐 Way 2 — Run Online with a Bearer Token</h3>
-              <p><strong>Fastest across Dev / UAT / Prod</strong> — nothing uploaded into Dataverse.</p>
+              <h3>🌐 Way 2 - Run Online with a Bearer Token</h3>
+              <p><strong>Fastest across Dev / UAT / Prod</strong> - nothing uploaded into Dataverse.</p>
               <ul class="bullet-list" style="margin-top:8px;font-size:12.5px;">
                 <li>Open <code>dataverseopentools.github.io/dvot/</code> and paste a token</li>
                 <li>Environment URL auto-fills from the token's <code>aud</code> claim</li>
@@ -366,8 +366,8 @@
       </section>
 
       <section id="power-platform" class="card">
-        <h2>📦 2. Way 1 — Single-File All-in-One Inside Dynamics 365</h2>
-        <p style="color:var(--text-sec);margin-bottom:12px;">No terminal, no CLI, and no local server required. Deploy the entire suite as <strong>one single HTML Web Resource</strong> (<code>dvot_all_in_one.html</code>, ~369 KB — ~7% of Dataverse's 5 MB limit).</p>
+        <h2>📦 2. Way 1 - Single-File All-in-One Inside Dynamics 365</h2>
+        <p style="color:var(--text-sec);margin-bottom:12px;">No terminal, no CLI, and no local server required. Deploy the entire suite as <strong>one single HTML Web Resource</strong> (<code>dvot_all_in_one.html</code>, ~369 KB - ~7% of Dataverse's 5 MB limit).</p>
         <ol class="step-list">
           <li><div>
             <strong>Download All-in-One HTML:</strong>
@@ -399,12 +399,12 @@
       </section>
 
       <section id="hosted-direct" class="card">
-        <h2>🌐 3. Way 2 — Grab a Bearer Token &amp; Run Online (HTTPS · Zero Upload)</h2>
+        <h2>🌐 3. Way 2 - Grab a Bearer Token &amp; Run Online (HTTPS · Zero Upload)</h2>
         <p style="color:var(--text-sec);margin-bottom:12px;">Use <strong>https://dataverseopentools.github.io/dvot/dvot_host.html</strong> directly from your browser without installing a local server or uploading Web Resources.</p>
         <ol class="step-list">
           <li><div>
-            <strong>Step 1 — Grab an org-scoped Dataverse Bearer token:</strong>
-            <p style="font-size:13px;color:var(--text-sec);margin-top:4px;"><strong>Easiest (zero local install):</strong> Open <a href="https://shell.azure.com" target="_blank" rel="noopener">Azure Cloud Shell (<code>shell.azure.com</code>)</a> in your browser (Bash or PowerShell) — or run locally using Azure CLI / Az PowerShell — and replace <code>https://yourorg.crm.dynamics.com</code> with your Dataverse environment URL:</p>
+            <strong>Step 1 - Grab an org-scoped Dataverse Bearer token:</strong>
+            <p style="font-size:13px;color:var(--text-sec);margin-top:4px;"><strong>Easiest (zero local install):</strong> Open <a href="https://shell.azure.com" target="_blank" rel="noopener">Azure Cloud Shell (<code>shell.azure.com</code>)</a> in your browser (Bash or PowerShell) - or run locally using Azure CLI / Az PowerShell - and replace <code>https://yourorg.crm.dynamics.com</code> with your Dataverse environment URL:</p>
             <div class="code-block"><button type="button" class="copy-mini" data-copy-block>Copy</button><pre><code># Browser Cloud Shell (shell.azure.com) or local Azure CLI:
 az account get-access-token --resource https://yourorg.crm.dynamics.com --query accessToken -o tsv
 
@@ -413,29 +413,29 @@ az account get-access-token --resource https://yourorg.crm.dynamics.com --query 
 
 # Or PowerShell (Az.Accounts):
 (Get-AzAccessToken -ResourceUrl https://yourorg.crm.dynamics.com).Token</code></pre></div>
-            <p style="font-size:12.5px;color:var(--text-sec);margin-top:4px;"><em>Important:</em> Use your Dataverse org URL (<code>https://yourorg.crm*.dynamics.com</code>) as the resource — do <strong>not</strong> paste an <code>api.powerplatform.com</code> token here.</p>
+            <p style="font-size:12.5px;color:var(--text-sec);margin-top:4px;"><em>Important:</em> Use your Dataverse org URL (<code>https://yourorg.crm*.dynamics.com</code>) as the resource - do <strong>not</strong> paste an <code>api.powerplatform.com</code> token here.</p>
           </div></li>
           <li><div>
-            <strong>Step 2 — Paste into the Online Workbench:</strong>
+            <strong>Step 2 - Paste into the Online Workbench:</strong>
             <div style="margin-top:6px;margin-bottom:6px;"><a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html">🌐 Launch Online Workbench →</a></div>
             <ul class="bullet-list" style="font-size:13px;">
               <li>Stay on the default <strong>🌐 Direct Token (Online)</strong> tab and paste your token (accepts raw JWT, <code>Bearer &lt;jwt&gt;</code>, or JSON output from <code>az</code>).</li>
               <li>Your <strong>Dataverse Environment URL</strong> auto-fills directly from the token's <code>aud</code> claim.</li>
-              <li>Click <strong>Test &amp; Connect</strong> — the header turns green (<code>🟢 Direct: yourorg.crm.dynamics.com</code>). Token lives strictly in tab RAM and clears when the tab closes.</li>
+              <li>Click <strong>Test &amp; Connect</strong> - the header turns green (<code>🟢 Direct: yourorg.crm.dynamics.com</code>). Token lives strictly in tab RAM and clears when the tab closes.</li>
             </ul>
           </div></li>
         </ol>
         <div class="callout tip" style="margin-top:14px;margin-bottom:0;">
-          <strong>Good to know:</strong> Access tokens expire after ~60 minutes (when expired, the workbench prompts you to paste a fresh token). Works on <code>https://</code> or <code>localhost</code> only — opening local <code>file://</code> HTML files is blocked by browser CORS. Need impersonation (<code>MSCRMCallerID</code>) or Conditional Access CLI auth? See <a href="#hosted-proxy">Pro-Code Local Proxy ↓</a>.
+          <strong>Good to know:</strong> Access tokens expire after ~60 minutes (when expired, the workbench prompts you to paste a fresh token). Works on <code>https://</code> or <code>localhost</code> only - opening local <code>file://</code> HTML files is blocked by browser CORS. Need impersonation (<code>MSCRMCallerID</code>) or Conditional Access CLI auth? See <a href="#hosted-proxy">Pro-Code Local Proxy ↓</a>.
         </div>
       </section>
 
       <section id="hosted-proxy" class="card">
-        <h2>👩‍💻 4. Pro-Code — Local Proxy (<code>dev-server</code>)</h2>
+        <h2>👩‍💻 4. Pro-Code - Local Proxy (<code>dev-server</code>)</h2>
         <p style="color:var(--text-sec);margin-bottom:12px;">Built for pro-code developers and admins who want multi-environment profiles (<code>Dev / UAT / Prod --read-only</code>), automatic <code>az</code> token refresh, App Registration <code>clientSecret</code> auth, cross-user <code>MSCRMCallerID</code> impersonation, or local <code>file://</code> support.</p>
         <ol class="step-list">
           <li><div>
-            <strong>Step 1 — Sign in locally (or configure App Registration / token):</strong>
+            <strong>Step 1 - Sign in locally (or configure App Registration / token):</strong>
             <div class="code-block"><button type="button" class="copy-mini" data-copy-block>Copy</button><pre><code>az login
 # Install Azure CLI if missing:
 #   macOS:   brew install azure-cli
@@ -443,7 +443,7 @@ az account get-access-token --resource https://yourorg.crm.dynamics.com --query 
             <p style="font-size:12.5px;color:var(--text-sec);margin-top:4px;"><em>Alternatives:</em> Pass <code>--token &lt;jwt&gt;</code> or <code>--client-id &lt;id&gt; --client-secret &lt;secret&gt;</code> via CLI or <code>dev-server.config.json</code>.</p>
           </div></li>
           <li><div>
-            <strong>Step 2 — Download &amp; Start <code>dev-server</code>:</strong>
+            <strong>Step 2 - Download &amp; Start <code>dev-server</code>:</strong>
             <div style="margin:6px 0 8px;display:flex;flex-wrap:wrap;gap:6px;">
               <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.ps1" data-core-href="dev-server/dev-server.ps1" download="dev-server.ps1">PowerShell (dev-server.ps1)</a>
               <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.js" data-core-href="dev-server/dev-server.js" download="dev-server.js">Node.js (dev-server.js)</a>
@@ -458,7 +458,7 @@ node dev-server.js --env https://yourorg.crm.dynamics.com        # Node.js 18+</
             <p style="font-size:12.5px;color:var(--text-sec);margin-top:4px;">See the <a href="https://github.com/DataverseOpenTools/dvot/tree/main/dev-server" target="_blank" rel="noopener"><code>dev-server/</code> folder on GitHub →</a> for all flags and <code>dev-server.config.json</code> options.</p>
           </div></li>
           <li><div>
-            <strong>Step 3 — Connect the Host:</strong>
+            <strong>Step 3 - Connect the Host:</strong>
             <div style="margin-top:6px;margin-bottom:6px;"><a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html">Launch Hosted Workbench →</a></div>
             <ul class="bullet-list" style="font-size:13px;">
               <li>Switch to the <strong>🔌 Local Proxy (Pro-Code)</strong> tab, keep <code>http://127.0.0.1:8787</code>, and click <strong>Test &amp; Connect</strong>.</li>
@@ -472,7 +472,7 @@ node dev-server.js --env https://yourorg.crm.dynamics.com        # Node.js 18+</
       </section>
 
       <section id="local-repo" class="card">
-        <h2>💻 5. Pro-Code — Clone Repo for Tool Development</h2>
+        <h2>💻 5. Pro-Code - Clone Repo for Tool Development</h2>
         <p style="color:var(--text-sec);margin-bottom:10px;">For developers authoring or customizing tools: cloning the repo serves <code>dvot_host.html</code> and <code>tools/dvot_*.html</code> directly from disk at <code>http://127.0.0.1:8787</code> with zero CORS and instant reload.</p>
         <div class="code-block"><button type="button" class="copy-mini" data-copy-block>Copy</button><pre><code>git clone https://github.com/DataverseOpenTools/dvot.git
 cd dvot
@@ -539,7 +539,7 @@ node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com</code></pre
             </tr>
             <tr>
               <td><strong>🔴 Zero Trust (Strict)</strong></td>
-              <td><strong>Every</strong> request — including <code>GET</code> reads — pauses for explicit approval before leaving the browser.</td>
+              <td><strong>Every</strong> request - including <code>GET</code> reads - pauses for explicit approval before leaving the browser.</td>
               <td>Production inspection</td>
             </tr>
           </tbody>
@@ -562,7 +562,7 @@ node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com</code></pre
             </tr>
             <tr>
               <td><strong><code>401 Unauthorized</code> / <code>No token source succeeded</code></strong></td>
-              <td>Your Azure CLI session expired or targets a different tenant/environment. Run <strong><code>az login</code></strong> and verify your target URL with <code>--env https://yourorg.crm.dynamics.com</code> — or paste an org-scoped Bearer token into <code>"token"</code> in <code>dev-server.config.json</code> — then click <strong>Test &amp; Retry Connection</strong>.</td>
+              <td>Your Azure CLI session expired or targets a different tenant/environment. Run <strong><code>az login</code></strong> and verify your target URL with <code>--env https://yourorg.crm.dynamics.com</code> - or paste an org-scoped Bearer token into <code>"token"</code> in <code>dev-server.config.json</code> - then click <strong>Test &amp; Retry Connection</strong>.</td>
             </tr>
             <tr>
               <td><strong>Token audience mismatch (<code>api.powerplatform.com</code> vs. Dataverse)</strong></td>
@@ -587,7 +587,7 @@ node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com</code></pre
             </tr>
             <tr>
               <td><strong><code>az</code> is not recognized</strong></td>
-              <td>Install Azure CLI (<code>winget install Microsoft.AzureCLI</code> on Windows or <code>brew install azure-cli</code> on macOS), restart your terminal, and run <code>az login</code> — or supply a static token in <code>dev-server.config.json</code>.</td>
+              <td>Install Azure CLI (<code>winget install Microsoft.AzureCLI</code> on Windows or <code>brew install azure-cli</code> on macOS), restart your terminal, and run <code>az login</code> - or supply a static token in <code>dev-server.config.json</code>.</td>
             </tr>
             <tr>
               <td><strong>Opening <code>dvot_host.html</code> from <code>file://</code> fails with <code>403</code></strong></td>

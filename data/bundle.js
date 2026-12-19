@@ -284,10 +284,10 @@
         ).join('\n      ');
         outHtml = [
           '<!DOCTYPE html>', '<html lang="en">', '<head>', '  <meta charset="UTF-8">',
-          `  <title>Dataverse Open Tools — Bundled Tool Pack (${bundled.length} tools)</title>`,
+          `  <title>Dataverse Open Tools - Bundled Tool Pack (${bundled.length} tools)</title>`,
           '  <style>body{font-family:Segoe UI,system-ui,sans-serif;max-width:900px;margin:32px auto;padding:0 16px;color:#1e293b}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left}th{background:#f1f5f9}</style>',
           '</head>', '<body>',
-          `  <h1>📦 Dataverse Open Tools — Bundled Tool Pack (${bundled.length} tools)</h1>`,
+          `  <h1>📦 Dataverse Open Tools - Bundled Tool Pack (${bundled.length} tools)</h1>`,
           '  <p>Upload this single HTML Web Resource alongside independent <code>dvot_host.html</code> (name starting with <code>dvot_</code>), or import it in Host via <strong>Load Tool from File</strong>. <strong>Deflate+Base91 compressed payload</strong>.</p>',
           '  <table>', '    <thead><tr><th>Tool</th><th>Source File</th><th>Category</th><th>Version</th><th>Size</th></tr></thead>',
           `    <tbody>\n      ${rowsHtml}\n    </tbody>`, '  </table>', `  ${scriptTag}`, '</body>', '</html>\n'
@@ -309,10 +309,10 @@
           ).join('\n      ');
           outHtml = [
             '<!DOCTYPE html>', '<html lang="en">', '<head>', '  <meta charset="UTF-8">',
-            `  <title>Dataverse Open Tools — Bundled Tool Pack (${bundled.length} tools)</title>`,
+            `  <title>Dataverse Open Tools - Bundled Tool Pack (${bundled.length} tools)</title>`,
             '  <style>body{font-family:Segoe UI,system-ui,sans-serif;max-width:900px;margin:32px auto;padding:0 16px;color:#1e293b}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left}th{background:#f1f5f9}</style>',
             '</head>', '<body>',
-            `  <h1>📦 Dataverse Open Tools — Bundled Tool Pack (${bundled.length} tools)</h1>`,
+            `  <h1>📦 Dataverse Open Tools - Bundled Tool Pack (${bundled.length} tools)</h1>`,
             '  <p>Upload this single HTML Web Resource alongside independent <code>dvot_host.html</code> (name starting with <code>dvot_</code>), or import it in Host via <strong>Load Tool from File</strong>.</p>',
             '  <table>', '    <thead><tr><th>Tool</th><th>Source File</th><th>Category</th><th>Version</th><th>Size</th></tr></thead>',
             `    <tbody>\n      ${rowsHtml}\n    </tbody>`, '  </table>', `  ${scriptTag}`, '</body>', '</html>\n'
