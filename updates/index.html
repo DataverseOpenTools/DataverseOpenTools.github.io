@@ -283,7 +283,7 @@
         <span class="brand-text">Dataverse Open Tools</span>
       </a>
       <nav class="nav-links">
-        <a href="../#tools">Tools</a>
+        <a href="../tools/" class="">Tools</a>
         <a href="../guides/" class="">Guides</a>
         <a href="../setup/" class="">Setup</a>
         <a href="../updates/" class="active">Updates</a>
@@ -423,7 +423,7 @@
             '</div>' +
           '</div>'
         ).join('');
-        const foot = '<a href="' + hEsc(rootPrefix) + '?q=' + encodeURIComponent(raw) + '#tools" class="nav-search-foot">Show ' + matches.length + ' match' + (matches.length === 1 ? '' : 'es') + ' in Catalog →</a>';
+        const foot = '<a href="' + hEsc(rootPrefix) + 'tools/?q=' + encodeURIComponent(raw) + '" class="nav-search-foot">Show ' + matches.length + ' match' + (matches.length === 1 ? '' : 'es') + ' in All Tools →</a>';
         navDropEl.innerHTML = rows + foot;
         navDropEl.hidden = false;
       }
@@ -434,7 +434,7 @@
         if (e.key === 'Escape') { navDropEl.hidden = true; navSearchEl.blur(); }
         else if (e.key === 'Enter' && navSearchEl.value.trim()) {
           e.preventDefault();
-          location.href = rootPrefix + '?q=' + encodeURIComponent(navSearchEl.value.trim()) + '#tools';
+          location.href = rootPrefix + 'tools/?q=' + encodeURIComponent(navSearchEl.value.trim());
         }
       });
       document.addEventListener('click', e => {
@@ -642,7 +642,7 @@
         if (payload.hasPayload && payload.installed.length && payload.installed.length < LATEST_TOOLS.length) {
           const ids = payload.installed.map(x => x.id).join(',');
           const modeQs = payload.mode === 'bundle' ? '&mode=bundle' : '';
-          subsetBtn.href = '../?tools=' + encodeURIComponent(ids) + modeQs + '#bundle-builder';
+          subsetBtn.href = '../tools/?tools=' + encodeURIComponent(ids) + modeQs + '#custom-bundle-details';
           subsetBtn.textContent = '🧩 Rebuild Your ' + payload.installed.length + '-Tool Bundle →';
           subsetBtn.style.display = 'inline-flex';
         } else {
@@ -682,7 +682,7 @@
               report.custom.map(c => hEsc(c.id + ' v' + c.installedVer)).join('</code>, <code>') + '</code></p></section>';
           }
         } else {
-          sections += renderTableCard('📦 All Built-in Tools & Current Versions', 'Download individual HTML Web Resources or pack a custom bundle on the home page.', LATEST_TOOLS, 'latest', false);
+          sections += renderTableCard('📦 All Built-in Tools & Current Versions', 'Download individual HTML Web Resources or pack a custom bundle on the Tools page.', LATEST_TOOLS, 'latest', false);
         }
         document.getElementById('upd-sections').innerHTML = sections || '<div class="upd-empty">No tools found to compare.</div>';
 

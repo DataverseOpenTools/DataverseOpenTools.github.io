@@ -490,7 +490,7 @@ function renderThemeAndCoreScript(prefixToRoot) {
             '</div>' +
           '</div>'
         ).join('');
-        const foot = '<a href="' + hEsc(rootPrefix) + '?q=' + encodeURIComponent(raw) + '#tools" class="nav-search-foot">Show ' + matches.length + ' match' + (matches.length === 1 ? '' : 'es') + ' in Catalog →</a>';
+        const foot = '<a href="' + hEsc(rootPrefix) + 'tools/?q=' + encodeURIComponent(raw) + '" class="nav-search-foot">Show ' + matches.length + ' match' + (matches.length === 1 ? '' : 'es') + ' in All Tools →</a>';
         navDropEl.innerHTML = rows + foot;
         navDropEl.hidden = false;
       }
@@ -501,7 +501,7 @@ function renderThemeAndCoreScript(prefixToRoot) {
         if (e.key === 'Escape') { navDropEl.hidden = true; navSearchEl.blur(); }
         else if (e.key === 'Enter' && navSearchEl.value.trim()) {
           e.preventDefault();
-          location.href = rootPrefix + '?q=' + encodeURIComponent(navSearchEl.value.trim()) + '#tools';
+          location.href = rootPrefix + 'tools/?q=' + encodeURIComponent(navSearchEl.value.trim());
         }
       });
       document.addEventListener('click', e => {
@@ -530,7 +530,7 @@ function renderNav(prefixToRoot, activeKey) {
         <span class="brand-text">Dataverse Open Tools</span>
       </a>
       <nav class="nav-links">
-        <a href="${prefixToRoot}#tools">Tools</a>
+        <a href="${prefixToRoot}tools/" class="${activeKey === 'tools' ? 'active' : ''}">Tools</a>
         <a href="${prefixToRoot}guides/" class="${activeKey === 'guides' ? 'active' : ''}">Guides</a>
         <a href="${prefixToRoot}setup/" class="${activeKey === 'setup' ? 'active' : ''}">Setup</a>
         <a href="${prefixToRoot}updates/" class="${activeKey === 'updates' ? 'active' : ''}">Updates</a>
@@ -1138,7 +1138,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
           </div>
         </div>
         <div class="callout" style="margin-top:14px;margin-bottom:0;">
-          <strong>Other options:</strong> Want only a few specific tools? Expand the <a href="../#custom-bundle-details">Custom Bundle Builder</a> below the homepage tools grid. Building custom tools or want multi-env CLI proxy auth? Jump to <a href="#hosted-proxy">Pro-Code: Local Proxy &amp; Dev Repo ↓</a>.
+          <strong>Other options:</strong> Want only a few specific tools? Expand the <a href="../tools/#custom-bundle-details">Custom Bundle Builder</a> on the Tools page. Building custom tools or want multi-env CLI proxy auth? Jump to <a href="#hosted-proxy">Pro-Code: Local Proxy &amp; Dev Repo ↓</a>.
         </div>
       </section>
 
@@ -1169,7 +1169,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
         <details style="margin-top:14px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--bg);">
           <summary style="cursor:pointer;font-weight:600;font-size:13px;color:var(--text-sec);">Optional: Prefer Slim Host + Custom Subset Bundle or Individual Tools?</summary>
           <div style="margin-top:10px;font-size:13px;color:var(--text-sec);">
-            <p>You can download <a href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html">slim <code>dvot_host.html</code> (${esc(hostSizeLabel)})</a> alongside a smaller subset built in the <a href="../#custom-bundle-details">Custom Bundle Builder</a>, or save individual <code>tools/dvot_*.html</code> files directly.</p>
+            <p>You can download <a href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html">slim <code>dvot_host.html</code> (${esc(hostSizeLabel)})</a> alongside a smaller subset built in the <a href="../tools/#custom-bundle-details">Custom Bundle Builder</a>, or save individual <code>tools/dvot_*.html</code> files directly.</p>
             <p style="margin-top:6px;">If you deploy separate modular Web Resources under a non-<code>dvot</code> publisher prefix (e.g. <code>new_dvot_host.html</code> + <code>new_dvot_bundle_custom.html</code>), open <strong>⚙️ Settings</strong> in the Host, set <strong>Tool Web Resource Prefix</strong> to <code>new_dvot_</code>, and click <strong>Save &amp; Apply</strong> (or click <strong>↻</strong> in the sidebar).</p>
           </div>
         </details>
@@ -1672,7 +1672,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
         if (payload.hasPayload && payload.installed.length && payload.installed.length < LATEST_TOOLS.length) {
           const ids = payload.installed.map(x => x.id).join(',');
           const modeQs = payload.mode === 'bundle' ? '&mode=bundle' : '';
-          subsetBtn.href = '../?tools=' + encodeURIComponent(ids) + modeQs + '#bundle-builder';
+          subsetBtn.href = '../tools/?tools=' + encodeURIComponent(ids) + modeQs + '#custom-bundle-details';
           subsetBtn.textContent = '🧩 Rebuild Your ' + payload.installed.length + '-Tool Bundle →';
           subsetBtn.style.display = 'inline-flex';
         } else {
@@ -1712,7 +1712,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
               report.custom.map(c => hEsc(c.id + ' v' + c.installedVer)).join('</code>, <code>') + '</code></p></section>';
           }
         } else {
-          sections += renderTableCard('📦 All Built-in Tools & Current Versions', 'Download individual HTML Web Resources or pack a custom bundle on the home page.', LATEST_TOOLS, 'latest', false);
+          sections += renderTableCard('📦 All Built-in Tools & Current Versions', 'Download individual HTML Web Resources or pack a custom bundle on the Tools page.', LATEST_TOOLS, 'latest', false);
         }
         document.getElementById('upd-sections').innerHTML = sections || '<div class="upd-empty">No tools found to compare.</div>';
 
@@ -1748,49 +1748,18 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
   return html;
 }
 
-function buildSitemap(orderedTools, categories) {
-  const today = new Date().toISOString().slice(0, 10);
-  const urls = [
-    { loc: `${SITE_ORIGIN}/`, priority: '1.0', changefreq: 'weekly' },
-    { loc: `${SITE_ORIGIN}/setup/`, priority: '0.95', changefreq: 'weekly' },
-    { loc: `${SITE_ORIGIN}/guides/`, priority: '0.9', changefreq: 'weekly' },
-    { loc: `${SITE_ORIGIN}/updates/`, priority: '0.75', changefreq: 'weekly' },
-    ...categories.map(c => ({ loc: `${SITE_ORIGIN}/categories/${categorySlug(c)}/`, priority: '0.85', changefreq: 'weekly' })),
-    ...orderedTools.map(t => ({ loc: `${SITE_ORIGIN}/tools/${t.id}/`, priority: '0.8', changefreq: 'monthly' }))
-  ];
-  const entries = urls.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`).join('\n');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
-}
-
-function buildLlmsTxt(orderedTools, categories) {
-  const lines = [
-    '# Dataverse Open Tools',
-    '',
-    `> ${orderedTools.length} free, zero-trust single-file HTML developer tools for Microsoft Dataverse & Power Platform.`,
-    '',
-    `- Public Site & Bundle Builder: ${SITE_ORIGIN}/`,
-    `- Setup & Usage Guide: ${SITE_ORIGIN}/setup/`,
-    `- All Tool Guides: ${SITE_ORIGIN}/guides/`,
-    `- Update Checker: ${SITE_ORIGIN}/updates/`,
-    `- Hosted Workbench: ${CORE_ORIGIN}/dvot_host.html`,
-    `- Core Source Repository: https://github.com/DataverseOpenTools/dvot`,
-    '',
-    '## Categories',
-    ...categories.map(c => `- [${c}](${SITE_ORIGIN}/categories/${categorySlug(c)}/): ${CATEGORY_INFO[c]?.summary || ''}`),
-    '',
-    '## Tools',
-    ...orderedTools.map(t => `- [${t.name}](${SITE_ORIGIN}/tools/${t.id}/) (${t.category}) — ${t.description} | Launch: ${CORE_ORIGIN}/dvot_host.html?tool=${t.id}`)
-  ];
-  return lines.join('\n') + '\n';
-}
-
-function syncHomeHtml(orderedTools, guides, categories) {
-  if (!fs.existsSync(INDEX_HTML_PATH)) return;
-  let html = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
+function buildToolsCatalogPage(orderedTools, categories) {
+  const canonicalUrl = `${SITE_ORIGIN}/tools/`;
+  const seoTitle = `All ${orderedTools.length} Dataverse & Power Platform Tools | Dataverse Open Tools`;
+  const seoDesc = `Search, filter, launch online, or bundle all ${orderedTools.length} single-file HTML tools for Microsoft Dataverse and Power Platform.`;
+  const siteMeta = fs.existsSync(CORE_SITE_META_PATH)
+    ? JSON.parse(fs.readFileSync(CORE_SITE_META_PATH, 'utf8'))
+    : { hostSizeBytes: 236255 };
+  const hostSizeBytes = Number(siteMeta.hostSizeBytes) || 236255;
 
   const ssrCats = ['All', ...categories].map(c => {
     const count = c === 'All' ? orderedTools.length : orderedTools.filter(t => t.category === c).length;
-    return `<button class="cat-pill${c === 'All' ? ' active' : ''}" data-cat="${esc(c)}">${esc(c)} (${count})</button>`;
+    return `<button type="button" class="cat-pill${c === 'All' ? ' active' : ''}" data-cat="${esc(c)}">${esc(c)} (${count})</button>`;
   }).join('');
 
   const ssrCards = orderedTools.map(t => {
@@ -1819,7 +1788,7 @@ function syncHomeHtml(orderedTools, guides, categories) {
           <div class="tool-foot">
             <span class="tool-file" title="${esc(t.file)}">${esc(fileName)} · v${esc(t.version)}</span>
             <div class="tool-links">
-              <a class="btn btn-sm" href="tools/${encodeURIComponent(t.id)}/" title="Read user guide for ${esc(t.name)}">📖 Guide</a>
+              <a class="btn btn-sm" href="${encodeURIComponent(t.id)}/" title="Read user guide for ${esc(t.name)}">📖 Guide</a>
               <a class="btn btn-sm" href="${esc(fileUrl)}" download="${esc(fileName)}" title="Download single HTML file (${esc(sizeLbl)})">⬇ Save</a>
               <a class="btn btn-sm btn-primary" href="${esc(launchUrl)}">Open →</a>
             </div>
@@ -1827,66 +1796,484 @@ function syncHomeHtml(orderedTools, guides, categories) {
         </article>`;
   }).join('');
 
+  const categoryHubLinks = categories.map(c =>
+    `<a class="hub-link" href="../categories/${categorySlug(c)}/">${CATEGORY_INFO[c]?.icon || '📁'} ${esc(c)}</a>`
+  ).join('\n      ');
+
+  const initialTools = orderedTools.map(t => ({
+    id: t.id,
+    file: t.file,
+    name: t.name,
+    icon: t.icon || '🔧',
+    category: t.category,
+    version: t.version || '1.0.0',
+    sizeBytes: t.sizeBytes || 0,
+    description: t.description || ''
+  }));
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `Dataverse Open Tools — All ${orderedTools.length} Tools`,
+    description: seoDesc,
+    url: canonicalUrl,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: orderedTools.length,
+      itemListElement: orderedTools.map((t, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: t.name,
+        url: `${SITE_ORIGIN}/tools/${t.id}/`
+      }))
+    }
+  };
+
+  const html = `<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl, ogType: 'website' })}
+  <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
+  <style>
+    ${SHARED_CSS}
+    .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 18px 0 14px; }
+    .search-wrap { position: relative; flex: 1; min-width: 240px; max-width: 380px; }
+    .search-input {
+      width: 100%; padding: 9px 14px 9px 36px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg-elev); color: var(--text);
+      font-size: 14px; outline: none;
+    }
+    .search-input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+    .search-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-sec); font-size: 14px; }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cat-pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-sec); cursor: pointer;
+    }
+    .cat-pill:hover { border-color: var(--brand); color: var(--text); }
+    .cat-pill.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .hub-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .hub-link {
+      font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: var(--bg-elev); border: 1px solid var(--border); color: var(--text-sec);
+    }
+    .hub-link:hover { border-color: var(--brand); color: var(--text); text-decoration: none; }
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 15px; margin-bottom: 24px; }
+    .tool-card {
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tool-card:hover { transform: translateY(-2px); border-color: var(--brand); box-shadow: var(--shadow-sm); }
+    .tool-card.selected { border-color: var(--brand); background: var(--brand-soft); }
+    .tool-top { display: flex; align-items: flex-start; gap: 11px; position: relative; }
+    .tool-chk-wrap { margin-left: auto; display: none; align-items: center; gap: 4px; cursor: pointer; flex-shrink: 0; padding: 2px; }
+    body.custom-bundle-open .tool-chk-wrap { display: flex; }
+    .tool-chk { width: 16px; height: 16px; accent-color: var(--brand); cursor: pointer; }
+    .tool-ico {
+      width: 38px; height: 38px; border-radius: 9px; background: var(--bg); border: 1px solid var(--border);
+      display: grid; place-items: center; font-size: 19px; flex-shrink: 0;
+    }
+    .tool-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .tool-title { font-size: 15px; font-weight: 700; color: var(--text); }
+    .tool-cat { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); }
+    .tool-size {
+      font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text-sec); font-family: ui-monospace, monospace;
+    }
+    .tool-desc { font-size: 13px; color: var(--text-sec); margin-top: 4px; }
+    .tool-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .tool-file { font-family: ui-monospace, monospace; font-size: 11px; color: var(--text-sec); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tool-links { display: flex; gap: 6px; flex-shrink: 0; }
+    .custom-bundle-details {
+      margin: 8px 0 42px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    }
+    .custom-bundle-details summary {
+      padding: 13px 16px; cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--text-sec);
+      list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .custom-bundle-details summary::-webkit-details-marker { display: none; }
+    .custom-bundle-details summary:hover { color: var(--text); }
+    .bundle-bar { padding: 12px 16px 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+    .bundle-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .bundle-left, .bundle-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .bundle-name-input {
+      padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 12.5px; font-family: ui-monospace, monospace; width: 220px; outline: none;
+    }
+    .size-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    }
+    .size-pill.warn { border-color: #d97706; color: #d97706; }
+    .size-meter { width: 100%; height: 5px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .size-meter-fill { height: 100%; background: var(--brand); transition: width 0.2s ease, background 0.2s ease; }
+    .bundle-status { font-size: 12.5px; color: var(--text-sec); }
+    .bundle-status.ok { color: #0f766e; font-weight: 600; }
+    .bundle-status.err { color: #dc2626; font-weight: 600; }
+  </style>
+</head>
+<body>
+  ${renderNav('../', 'tools')}
+
+  <main class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../">Home</a><span class="sep">/</span>
+      <strong>All Tools (<span id="tools-count">${orderedTools.length}</span>)</strong>
+    </nav>
+
+    <section class="guide-hero">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+        <div>
+          <div class="meta-row">
+            <span class="badge badge-brand">${orderedTools.length} Single-File HTML Tools</span>
+            <span class="badge badge-safe">Zero Trust · Zero Install</span>
+          </div>
+          <h1 style="margin:6px 0 4px;">Explore All Dataverse Open Tools</h1>
+          <p class="lead" style="margin:0;">Filter tools by keyword or category, open any tool online with a Bearer token, or download All-in-One.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btn-dl-all-in-one" class="btn btn-primary">📦 Download All-in-One (<span id="all-in-one-size-lbl">~585 KB</span>)</button>
+          <a href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" class="btn">🌐 Launch Online →</a>
+        </div>
+      </div>
+      <div id="catalog-aio-status" class="bundle-status" style="display:none;margin-top:10px;"></div>
+    </section>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-ico">🔍</span>
+        <input id="tool-search" class="search-input" type="search" placeholder="Filter tools by name, category, or keyword..." />
+      </div>
+      <div id="cat-pills" class="cat-pills">${ssrCats}</div>
+    </div>
+
+    <nav class="hub-links" aria-label="Browse tool category pages">
+      <span style="font-size:12.5px;font-weight:600;color:var(--text-sec);align-self:center;">Category Guides:</span>
+      ${categoryHubLinks}
+    </nav>
+
+    <div id="tools-grid" class="tools-grid">${ssrCards}</div>
+
+    <details id="custom-bundle-details" class="custom-bundle-details" style="scroll-margin-top:84px;">
+      <summary>
+        <span>🧰 <strong>Optional:</strong> Build a Custom Tool Subset or Download Slim Host + Individual Files</span>
+        <span style="font-size:12px;font-weight:500;">Expand ▾</span>
+      </summary>
+      <div id="bundle-builder" class="bundle-bar" aria-label="Tool Bundle Builder">
+        <div class="bundle-row">
+          <div class="bundle-left">
+            <button type="button" id="btn-sel-all" class="btn btn-sm">Select All (<span id="all-count">${orderedTools.length}</span>)</button>
+            <button type="button" id="btn-sel-filtered" class="btn btn-sm">Select Filtered</button>
+            <button type="button" id="btn-sel-none" class="btn btn-sm">Clear</button>
+            <span id="bundle-size-pill" class="size-pill">0 selected · 0 KB</span>
+          </div>
+          <div class="bundle-right">
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-sec);cursor:pointer;white-space:nowrap;" title="Include dvot_host.html so the output is a single Web Resource"><input id="chk-include-host" type="checkbox" checked /> Include Host (1-File)</label>
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-sec);cursor:pointer;white-space:nowrap;" title="Deflate + Base91 compress the bundle payload"><input id="chk-bundle-gzip" type="checkbox" checked /> Compress (Deflate+B91)</label>
+            <input id="bundle-name" class="bundle-name-input" type="text" value="dvot_all_in_one_custom" title="Web Resource filename (saved as .html)" aria-label="Bundle filename" />
+            <button type="button" id="btn-dl-selected" class="btn btn-sm btn-primary" disabled>📦 Download Selected (<span id="btn-sel-size">0 KB</span>)</button>
+            <button type="button" id="btn-dl-all" class="btn btn-sm">📥 <span id="btn-all-mode-lbl">Download All-in-One</span> (<span id="all-size-lbl">~585 KB</span>)</button>
+            <a id="download-host-btn" href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html" class="btn btn-sm">⬇️ Slim Host (<span id="host-size-lbl">${esc(formatBytes(hostSizeBytes))}</span>)</a>
+          </div>
+        </div>
+        <div class="size-meter" title="Estimated file size vs Dataverse 5 MB default Web Resource limit">
+          <div id="bundle-meter-fill" class="size-meter-fill" style="width:0%"></div>
+        </div>
+        <div id="bundle-status" class="bundle-status">Select tools via the checkboxes above to pack only the tools you want — or download a single tool file via <code>⬇ Save</code>. Uncheck <strong>Include Host</strong> to export standalone <code>dvot_bundle_*.html</code> alongside slim <code>dvot_host.html</code>.</div>
+      </div>
+    </details>
+  </main>
+
+  ${renderFooter('../')}
+  ${renderThemeAndCoreScript('../')}
+  <script src="../data/bundle.js"></script>
+  <script>
+    (function () {
+      let HOST_SIZE_BYTES = ${hostSizeBytes};
+      const DATAVERSE_DEFAULT_WR_LIMIT = 5 * 1024 * 1024;
+      let TOOLS = ${JSON.stringify(initialTools).replace(/</g, '\\u003c')};
+      let activeCat = 'All';
+      let searchQuery = '';
+      const selectedIds = new Set();
+
+      const hEsc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const isIncludeHostEnabled = () => Boolean(document.getElementById('chk-include-host')?.checked);
+      const isBundleGzipEnabled = () => Boolean(document.getElementById('chk-bundle-gzip')?.checked);
+
+      function getFilteredTools() {
+        const q = searchQuery.trim().toLowerCase();
+        return TOOLS.filter(t => {
+          if (activeCat !== 'All' && t.category !== activeCat) return false;
+          if (!q) return true;
+          return (t.name + ' ' + t.category + ' ' + t.description + ' ' + t.file).toLowerCase().includes(q);
+        });
+      }
+
+      function renderCategories() {
+        const cats = ['All', ...new Set(TOOLS.map(t => t.category))];
+        const el = document.getElementById('cat-pills');
+        el.innerHTML = cats.map(c => {
+          const count = c === 'All' ? TOOLS.length : TOOLS.filter(t => t.category === c).length;
+          return '<button type="button" class="cat-pill' + (c === activeCat ? ' active' : '') + '" data-cat="' + hEsc(c) + '">' + hEsc(c) + ' (' + count + ')</button>';
+        }).join('');
+        el.querySelectorAll('.cat-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCat = btn.dataset.cat;
+            renderCategories();
+            renderTools();
+          });
+        });
+      }
+
+      function renderBundleBar() {
+        const selected = TOOLS.filter(t => selectedIds.has(t.id));
+        const incHost = isIncludeHostEnabled();
+        const gzip = isBundleGzipEnabled();
+        const estSel = window.DVOTBundle.estimateBundleBytes(selected, incHost, gzip, HOST_SIZE_BYTES);
+        const estAll = window.DVOTBundle.estimateBundleBytes(TOOLS, incHost, gzip, HOST_SIZE_BYTES);
+        const estAio = window.DVOTBundle.estimateBundleBytes(TOOLS, true, gzip, HOST_SIZE_BYTES);
+
+        const hostLbl = document.getElementById('host-size-lbl');
+        if (hostLbl) hostLbl.textContent = window.DVOTBundle.formatBytes(HOST_SIZE_BYTES);
+        const aioLbl = document.getElementById('all-in-one-size-lbl');
+        if (aioLbl) aioLbl.textContent = '~' + window.DVOTBundle.formatBytes(estAio);
+        const allModeLbl = document.getElementById('btn-all-mode-lbl');
+        if (allModeLbl) allModeLbl.textContent = incHost ? 'Download All-in-One' : 'Download Complete Bundle';
+        document.getElementById('all-count').textContent = String(TOOLS.length);
+        document.getElementById('all-size-lbl').textContent = '~' + window.DVOTBundle.formatBytes(estAll);
+        document.getElementById('btn-sel-size').textContent = selected.length ? '~' + window.DVOTBundle.formatBytes(estSel) : '0 KB';
+
+        const pill = document.getElementById('bundle-size-pill');
+        const pct = Math.min(100, (estSel / DATAVERSE_DEFAULT_WR_LIMIT) * 100);
+        pill.textContent = selected.length
+          ? selected.length + ' / ' + TOOLS.length + ' selected · Est. ' + window.DVOTBundle.formatBytes(estSel) + ' (' + pct.toFixed(1) + '% of 5 MB limit)'
+          : '0 / ' + TOOLS.length + ' selected · All ' + TOOLS.length + ' total: ~' + window.DVOTBundle.formatBytes(estAll);
+        pill.classList.toggle('warn', estSel > DATAVERSE_DEFAULT_WR_LIMIT * 0.9);
+
+        const fill = document.getElementById('bundle-meter-fill');
+        fill.style.width = pct.toFixed(1) + '%';
+        fill.style.background = estSel > DATAVERSE_DEFAULT_WR_LIMIT ? '#dc2626' : (estSel > DATAVERSE_DEFAULT_WR_LIMIT * 0.8 ? '#d97706' : 'var(--brand)');
+        document.getElementById('btn-dl-selected').disabled = selected.length === 0;
+      }
+
+      function renderTools() {
+        const filtered = getFilteredTools();
+        document.getElementById('tools-count').textContent = String(TOOLS.length);
+        const grid = document.getElementById('tools-grid');
+        if (!filtered.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--text-sec);">No tools match your filter.</div>';
+          renderBundleBar();
+          return;
+        }
+        grid.innerHTML = filtered.map(t => {
+          const isSel = selectedIds.has(t.id);
+          const fileName = t.file.replace('tools/', '');
+          const sizeLbl = window.DVOTBundle.formatBytes(t.sizeBytes);
+          return '<article class="tool-card' + (isSel ? ' selected' : '') + '">' +
+            '<div><div class="tool-top">' +
+              '<div class="tool-ico">' + t.icon + '</div>' +
+              '<div><div class="tool-title-row"><span class="tool-title">' + hEsc(t.name) + '</span><span class="tool-cat">' + hEsc(t.category) + '</span><span class="tool-size">' + hEsc(sizeLbl) + '</span></div>' +
+              '<p class="tool-desc">' + hEsc(t.description) + '</p></div>' +
+              '<label class="tool-chk-wrap" title="Include in custom tool bundle"><input type="checkbox" class="tool-chk" data-tool-id="' + hEsc(t.id) + '"' + (isSel ? ' checked' : '') + ' /></label>' +
+            '</div></div>' +
+            '<div class="tool-foot"><span class="tool-file" title="' + hEsc(t.file) + '">' + hEsc(fileName) + ' · v' + hEsc(t.version) + '</span>' +
+              '<div class="tool-links">' +
+                '<a class="btn btn-sm" href="' + encodeURIComponent(t.id) + '/" title="Read user guide">📖 Guide</a>' +
+                '<a class="btn btn-sm" href="' + hEsc(coreUrl(t.file)) + '" download="' + hEsc(fileName) + '" title="Download single HTML file (' + hEsc(sizeLbl) + ')">⬇ Save</a>' +
+                '<a class="btn btn-sm btn-primary" href="' + hEsc(coreUrl('dvot_host.html?tool=' + encodeURIComponent(t.id))) + '">Open →</a>' +
+              '</div></div></article>';
+        }).join('');
+
+        grid.querySelectorAll('.tool-chk').forEach(chk => {
+          chk.addEventListener('change', () => {
+            const id = chk.dataset.toolId;
+            if (chk.checked) selectedIds.add(id);
+            else selectedIds.delete(id);
+            chk.closest('.tool-card')?.classList.toggle('selected', chk.checked);
+            renderBundleBar();
+          });
+        });
+        renderBundleBar();
+      }
+
+      const detailsEl = document.getElementById('custom-bundle-details');
+      detailsEl?.addEventListener('toggle', () => {
+        document.body.classList.toggle('custom-bundle-open', Boolean(detailsEl.open));
+      });
+
+      const toolSearchEl = document.getElementById('tool-search');
+      toolSearchEl?.addEventListener('input', e => {
+        searchQuery = e.target.value || '';
+        if (searchQuery && activeCat !== 'All') { activeCat = 'All'; renderCategories(); }
+        renderTools();
+      });
+
+      document.getElementById('chk-include-host').addEventListener('change', () => {
+        const inp = document.getElementById('bundle-name');
+        const v = inp.value.trim();
+        if (isIncludeHostEnabled() && (v === '' || v === 'dvot_bundle_custom')) inp.value = 'dvot_all_in_one_custom';
+        else if (!isIncludeHostEnabled() && (v === '' || v === 'dvot_all_in_one_custom')) inp.value = 'dvot_bundle_custom';
+        renderBundleBar();
+      });
+      document.getElementById('chk-bundle-gzip').addEventListener('change', renderBundleBar);
+      document.getElementById('btn-sel-all').addEventListener('click', () => { TOOLS.forEach(t => selectedIds.add(t.id)); renderTools(); });
+      document.getElementById('btn-sel-filtered').addEventListener('click', () => { getFilteredTools().forEach(t => selectedIds.add(t.id)); renderTools(); });
+      document.getElementById('btn-sel-none').addEventListener('click', () => { selectedIds.clear(); renderTools(); });
+
+      const getDisables = () => [document.getElementById('btn-dl-selected'), document.getElementById('btn-dl-all'), document.getElementById('btn-dl-all-in-one')];
+      document.getElementById('btn-dl-selected').addEventListener('click', () => {
+        window.DVOTBundle.downloadToolBundle({
+          coreUrl,
+          targetTools: TOOLS.filter(t => selectedIds.has(t.id)),
+          filenameRaw: document.getElementById('bundle-name').value,
+          includeHost: isIncludeHostEnabled(),
+          gzip: isBundleGzipEnabled(),
+          statusEl: document.getElementById('bundle-status'),
+          disableEls: getDisables(),
+          onFinally: renderBundleBar
+        });
+      });
+      document.getElementById('btn-dl-all').addEventListener('click', () => {
+        const incHost = isIncludeHostEnabled();
+        window.DVOTBundle.downloadToolBundle({
+          coreUrl,
+          targetTools: TOOLS,
+          filenameRaw: incHost ? 'dvot_all_in_one' : 'dvot_bundle_all',
+          includeHost: incHost,
+          gzip: isBundleGzipEnabled(),
+          statusEl: document.getElementById('bundle-status'),
+          disableEls: getDisables(),
+          onFinally: renderBundleBar
+        });
+      });
+      document.getElementById('btn-dl-all-in-one')?.addEventListener('click', () => {
+        window.DVOTBundle.downloadAllInOneFast({
+          coreUrl,
+          tools: TOOLS,
+          statusEl: document.getElementById('catalog-aio-status'),
+          disableEls: getDisables()
+        });
+      });
+
+      const initParams = new URLSearchParams(location.search);
+      const initQ = initParams.get('q');
+      const initCat = initParams.get('cat');
+      const initToolsParam = (initParams.get('tools') || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+      const initModeParam = initParams.get('mode');
+      if (initQ) { searchQuery = initQ; if (toolSearchEl) toolSearchEl.value = initQ; }
+      if (initCat && TOOLS.some(t => t.category.toLowerCase() === initCat.toLowerCase())) {
+        activeCat = TOOLS.find(t => t.category.toLowerCase() === initCat.toLowerCase()).category;
+      }
+      if (initModeParam === 'bundle') {
+        document.getElementById('chk-include-host').checked = false;
+        const bNameEl = document.getElementById('bundle-name');
+        if (bNameEl && bNameEl.value === 'dvot_all_in_one_custom') bNameEl.value = 'dvot_bundle_custom';
+      }
+      if (initModeParam === 'bundle' || initToolsParam.length) {
+        if (detailsEl) detailsEl.open = true;
+        document.body.classList.add('custom-bundle-open');
+      }
+      function applyPreselectedTools(scrollToBuilder) {
+        if (!initToolsParam.length) return;
+        const byLower = new Map(TOOLS.map(t => [t.id.toLowerCase(), t.id]));
+        for (const id of initToolsParam) { if (byLower.has(id)) selectedIds.add(byLower.get(id)); }
+        if (scrollToBuilder && selectedIds.size && detailsEl) {
+          detailsEl.open = true;
+          document.body.classList.add('custom-bundle-open');
+          detailsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+      applyPreselectedTools(true);
+
+      if (location.protocol !== 'file:') {
+        Promise.all([
+          fetch(coreUrl('tools/manifest.json'), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+          fetch(coreUrl('tools/site-meta.json'), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null)
+        ]).then(([list, meta]) => {
+          if (meta && typeof meta.hostSizeBytes === 'number' && meta.hostSizeBytes > 0) HOST_SIZE_BYTES = meta.hostSizeBytes;
+          if (Array.isArray(list) && list.length) {
+            TOOLS = list.map(m => ({
+              id: m.id, file: 'tools/' + m.wrName, name: m.name, icon: m.icon || '🔧',
+              category: m.category || 'General', version: m.version || '1.0.0',
+              sizeBytes: m.sizeBytes || 0, description: m.description || ''
+            }));
+            renderCategories();
+            applyPreselectedTools(false);
+            renderTools();
+          } else {
+            renderBundleBar();
+          }
+        });
+      }
+
+      renderCategories();
+      renderTools();
+    })();
+  </script>
+</body>
+</html>
+`;
+  validateInlineScripts(html, 'tools/index.html');
+  return html;
+}
+
+function buildSitemap(orderedTools, categories) {
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = [
+    { loc: `${SITE_ORIGIN}/`, priority: '1.0', changefreq: 'weekly' },
+    { loc: `${SITE_ORIGIN}/tools/`, priority: '0.95', changefreq: 'weekly' },
+    { loc: `${SITE_ORIGIN}/setup/`, priority: '0.95', changefreq: 'weekly' },
+    { loc: `${SITE_ORIGIN}/guides/`, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${SITE_ORIGIN}/updates/`, priority: '0.75', changefreq: 'weekly' },
+    ...categories.map(c => ({ loc: `${SITE_ORIGIN}/categories/${categorySlug(c)}/`, priority: '0.85', changefreq: 'weekly' })),
+    ...orderedTools.map(t => ({ loc: `${SITE_ORIGIN}/tools/${t.id}/`, priority: '0.8', changefreq: 'monthly' }))
+  ];
+  const entries = urls.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+}
+
+function buildLlmsTxt(orderedTools, categories) {
+  const lines = [
+    '# Dataverse Open Tools',
+    '',
+    `> ${orderedTools.length} free, zero-trust single-file HTML developer tools for Microsoft Dataverse & Power Platform.`,
+    '',
+    `- Public Site: ${SITE_ORIGIN}/`,
+    `- Tools Catalog & Custom Bundle Builder: ${SITE_ORIGIN}/tools/`,
+    `- Setup & Usage Guide: ${SITE_ORIGIN}/setup/`,
+    `- All Tool Guides: ${SITE_ORIGIN}/guides/`,
+    `- Update Checker: ${SITE_ORIGIN}/updates/`,
+    `- Hosted Workbench: ${CORE_ORIGIN}/dvot_host.html`,
+    `- Core Source Repository: https://github.com/DataverseOpenTools/dvot`,
+    '',
+    '## Categories',
+    ...categories.map(c => `- [${c}](${SITE_ORIGIN}/categories/${categorySlug(c)}/): ${CATEGORY_INFO[c]?.summary || ''}`),
+    '',
+    '## Tools',
+    ...orderedTools.map(t => `- [${t.name}](${SITE_ORIGIN}/tools/${t.id}/) (${t.category}) — ${t.description} | Launch: ${CORE_ORIGIN}/dvot_host.html?tool=${t.id}`)
+  ];
+  return lines.join('\n') + '\n';
+}
+
+function syncHomeHtml(orderedTools, guides, categories) {
+  if (!fs.existsSync(INDEX_HTML_PATH)) return;
+  let html = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
+
   const analyticsTag = renderAnalyticsTag(false);
   html = html.replace(
     /<!-- SSR_ANALYTICS_START -->[\s\S]*?<!-- SSR_ANALYTICS_END -->/,
     `<!-- SSR_ANALYTICS_START -->${analyticsTag}<!-- SSR_ANALYTICS_END -->`
   );
-  html = html.replace(
-    /<!-- SSR_CATS_START -->[\s\S]*?<!-- SSR_CATS_END -->/,
-    `<!-- SSR_CATS_START -->${ssrCats}<!-- SSR_CATS_END -->`
-  );
-  html = html.replace(
-    /<!-- SSR_TOOLS_START -->[\s\S]*?<!-- SSR_TOOLS_END -->/,
-    `<!-- SSR_TOOLS_START -->${ssrCards}\n        <!-- SSR_TOOLS_END -->`
-  );
   html = html.replace(/(<strong id="hero-tools-count">)[^<]*(<\/strong>)/, `$1${orderedTools.length}$2`);
   html = html.replace(/(<span id="tools-count">)[^<]*(<\/span>)/, `$1${orderedTools.length}$2`);
-  html = html.replace(/(<span id="all-count">)[^<]*(<\/span>)/, `$1${orderedTools.length}$2`);
 
   if (fs.existsSync(CORE_SITE_META_PATH)) {
     const meta = JSON.parse(fs.readFileSync(CORE_SITE_META_PATH, 'utf8'));
     if (typeof meta.hostSizeBytes === 'number' && meta.hostSizeBytes > 0) {
       html = html.replace(/let HOST_SIZE_BYTES = \d+;/, `let HOST_SIZE_BYTES = ${meta.hostSizeBytes};`);
-      html = html.replace(/(<span id="host-size-lbl">)[^<]*(<\/span>)/, `$1${formatBytes(meta.hostSizeBytes)}$2`);
-    }
-    if (Array.isArray(meta.devServerFiles) && meta.devServerFiles.length) {
-      const dsFormatted = JSON.stringify(meta.devServerFiles, null, 6)
-        .replace(/^\[/, '[\n      ')
-        .replace(/\n\]$/, '\n    ]');
-      const prettyEntries = meta.devServerFiles.map(d =>
-        `      { path: '${d.path}', archivePath: '${d.archivePath}', group: '${d.group}', sizeBytes: ${d.sizeBytes} }`
-      ).join(',\n');
-      void dsFormatted;
-      html = html.replace(
-        /let DEV_SERVER_FILES = \[[\s\S]*?\n\s{4}\];/,
-        `let DEV_SERVER_FILES = [\n${prettyEntries}\n    ];`
-      );
-      for (const d of meta.devServerFiles) {
-        const escapedPath = d.path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const re = new RegExp(`(data-core-href="${escapedPath}"[^>]*>[^<]*\\()[^)]+(\\))`);
-        html = html.replace(re, `$1${formatBytes(d.sizeBytes)}$2`);
-      }
-      const formatDevZipLabel = files => {
-        const coreRoot = path.resolve(SITE_ROOT, '..', 'dvot');
-        let allPresent = files.length > 0;
-        let zipBytes = 22; // End of Central Directory record
-        for (const f of files) {
-          const fullPath = path.join(coreRoot, f.path);
-          if (!fs.existsSync(fullPath)) { allPresent = false; break; }
-          const raw = fs.readFileSync(fullPath);
-          const comp = zlib.deflateRawSync(raw);
-          const useDeflate = comp.length < raw.length;
-          const nameLen = Buffer.byteLength(f.archivePath, 'utf8');
-          zipBytes += (30 + nameLen) + (useDeflate ? comp.length : raw.length) + (46 + nameLen);
-        }
-        if (allPresent) return `~${formatBytes(zipBytes)}`;
-        const rawTotal = files.reduce((s, f) => s + (f.sizeBytes || 0), 0);
-        return `${formatBytes(rawTotal)} raw`;
-      };
-      const dotnetFiles = meta.devServerFiles.filter(f => f.group === 'dotnet' || f.group === 'cfg' || f.group === 'doc');
-      html = html.replace(/(id="btn-dl-ds-dotnet"[^>]*>📦 C# \.NET Project \(\.zip · )[^)]+(\)<\/button>)/, `$1${formatDevZipLabel(dotnetFiles)}$2`);
-      html = html.replace(/(id="btn-dl-ds-all"[^>]*>📦 All Dev Servers \(\.zip · )[^)]+(\)<\/button>)/, `$1${formatDevZipLabel(meta.devServerFiles)}$2`);
     }
   }
 
@@ -1934,6 +2321,10 @@ function main() {
     fs.writeFileSync(path.join(outDir, 'index.html'), buildCategoryPage(cat, toolsInCat, categories, guides), 'utf8');
   }
 
+  const toolsRootDir = path.join(SITE_ROOT, 'tools');
+  fs.mkdirSync(toolsRootDir, { recursive: true });
+  fs.writeFileSync(path.join(toolsRootDir, 'index.html'), buildToolsCatalogPage(orderedTools, categories), 'utf8');
+
   const setupDir = path.join(SITE_ROOT, 'setup');
   fs.mkdirSync(setupDir, { recursive: true });
   fs.writeFileSync(path.join(setupDir, 'index.html'), buildSetupPage(orderedTools), 'utf8');
@@ -1951,7 +2342,7 @@ function main() {
 
   syncHomeHtml(orderedTools, guides, categories);
 
-  console.log(`PASS: Built setup/index.html, updates/index.html, ${orderedTools.length} tool guides, ${categories.length} category hubs, guides/index.html, llms.txt, and sitemap.xml (${orderedTools.length + categories.length + 4} URLs).`);
+  console.log(`PASS: Built tools/index.html, setup/index.html, updates/index.html, ${orderedTools.length} tool guides, ${categories.length} category hubs, guides/index.html, llms.txt, and sitemap.xml (${orderedTools.length + categories.length + 5} URLs).`);
 }
 
 main();

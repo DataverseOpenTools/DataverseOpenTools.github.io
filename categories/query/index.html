@@ -272,7 +272,7 @@
         <span class="brand-text">Dataverse Open Tools</span>
       </a>
       <nav class="nav-links">
-        <a href="../../#tools">Tools</a>
+        <a href="../../tools/" class="">Tools</a>
         <a href="../../guides/" class="active">Guides</a>
         <a href="../../setup/" class="">Setup</a>
         <a href="../../updates/" class="">Updates</a>
@@ -512,7 +512,7 @@
             '</div>' +
           '</div>'
         ).join('');
-        const foot = '<a href="' + hEsc(rootPrefix) + '?q=' + encodeURIComponent(raw) + '#tools" class="nav-search-foot">Show ' + matches.length + ' match' + (matches.length === 1 ? '' : 'es') + ' in Catalog →</a>';
+        const foot = '<a href="' + hEsc(rootPrefix) + 'tools/?q=' + encodeURIComponent(raw) + '" class="nav-search-foot">Show ' + matches.length + ' match' + (matches.length === 1 ? '' : 'es') + ' in All Tools →</a>';
         navDropEl.innerHTML = rows + foot;
         navDropEl.hidden = false;
       }
@@ -523,7 +523,7 @@
         if (e.key === 'Escape') { navDropEl.hidden = true; navSearchEl.blur(); }
         else if (e.key === 'Enter' && navSearchEl.value.trim()) {
           e.preventDefault();
-          location.href = rootPrefix + '?q=' + encodeURIComponent(navSearchEl.value.trim()) + '#tools';
+          location.href = rootPrefix + 'tools/?q=' + encodeURIComponent(navSearchEl.value.trim());
         }
       });
       document.addEventListener('click', e => {

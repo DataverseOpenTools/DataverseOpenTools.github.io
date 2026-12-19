@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dataverse Open Tools — Zero-Trust Dataverse Tools</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2316213e'/%3E%3Cstop offset='100%25' stop-color='%230078d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M36 8L14 36h15l-3 20 24-28H35z' fill='%2360b4ff' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <meta name="description" content="Free, zero-trust, single-file HTML Dataverse &amp; Power Platform developer tools: FetchXML Builder, SQL Query, Schema Browser, Plugin Traces, ERD Visualizer, Role Matrix, Personal Views &amp; more." />
+  <meta name="description" content="Free, zero-trust, single-file HTML Dataverse &amp; Power Platform tools: Classic Advanced Find, FetchXML Runner, SQL Query, Flow Diagnostics, Security Role Matrix &amp; more." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0078d4" />
   <link rel="canonical" href="https://dataverseopentools.github.io/" />
@@ -19,10 +19,10 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Dataverse Open Tools — Zero-Trust Dataverse Workbench" />
-  <meta name="twitter:description" content="Zero-trust HTML workbench for Microsoft Dataverse: FetchXML, SQL Query, Schema Browser, Plugin Traces, Flow Diagnostics, Security &amp; Solutions." />
+  <meta name="twitter:description" content="Zero-trust HTML workbench for Microsoft Dataverse: Classic Advanced Find, FetchXML, SQL Query, Flow Diagnostics, Security &amp; Solutions." />
   <meta name="twitter:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
   <!-- SSR_ANALYTICS_START --><!-- SSR_ANALYTICS_END -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Dataverse Open Tools","url":"https://dataverseopentools.github.io/","potentialAction":{"@type":"SearchAction","target":"https://dataverseopentools.github.io/guides/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"SoftwareApplication","name":"Dataverse Open Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser, macOS, Windows, Linux)","description":"Free, zero-trust, single-file HTML developer tools for Microsoft Dataverse and Power Platform inside one unified tabbed workbench.","url":"https://dataverseopentools.github.io/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is Dataverse Open Tools different from desktop tools like XrmToolBox?","acceptedAnswer":{"@type":"Answer","text":"Dataverse Open Tools runs directly in any modern browser across macOS, Linux, and Windows with zero installation. Upload the single All-in-One HTML file into Dynamics 365 as a Web Resource, or open the online workbench and paste an in-memory Bearer token."}},{"@type":"Question","name":"Are Dataverse credentials or OAuth tokens stored in the browser?","acceptedAnswer":{"@type":"Answer","text":"No. Inside Dynamics 365, the workbench uses your active browser session. Online with Direct Token, pasted Bearer tokens live strictly in page RAM and are cleared when the tab closes — never persisted to localStorage, sessionStorage, or cookies."}},{"@type":"Question","name":"How do Zero Trust and Safe Mode protect production Dataverse environments?","acceptedAnswer":{"@type":"Answer","text":"The Host Security Gateway intercepts every tool fetch() call in the browser — requiring explicit approval on every read and write in Zero Trust mode, or on writes in Safe Mode."}},{"@type":"Question","name":"How do I deploy Dataverse Open Tools within Dataverse Web Resource size limits?","acceptedAnswer":{"@type":"Answer","text":"Download the single compressed All-in-One HTML file (dvot_all_in_one.html, ~585 KB, ~11% of Dataverse's 5 MB Web Resource limit) and upload it once into your Solution."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Dataverse Open Tools","url":"https://dataverseopentools.github.io/","potentialAction":{"@type":"SearchAction","target":"https://dataverseopentools.github.io/tools/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"SoftwareApplication","name":"Dataverse Open Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser, macOS, Windows, Linux)","description":"Free, zero-trust, single-file HTML workbench with 42+ Microsoft Dataverse & Power Platform tools.","url":"https://dataverseopentools.github.io/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is Dataverse Open Tools different from desktop tools like XrmToolBox?","acceptedAnswer":{"@type":"Answer","text":"Dataverse Open Tools runs directly in any modern browser across macOS, Linux, and Windows with zero installation. Upload the single All-in-One HTML file into Dynamics 365 as a Web Resource, or open the online workbench and paste an in-memory Bearer token."}},{"@type":"Question","name":"Are Dataverse credentials or OAuth tokens stored in the browser?","acceptedAnswer":{"@type":"Answer","text":"No. Inside Dynamics 365, the workbench uses your active browser session. Online with Direct Token, pasted Bearer tokens live strictly in page RAM and clear when the tab closes — never saved to localStorage, sessionStorage, or cookies."}},{"@type":"Question","name":"How do Zero Trust and Safe Mode protect production Dataverse environments?","acceptedAnswer":{"@type":"Answer","text":"The Host Security Gateway intercepts every tool fetch() call in the browser — requiring explicit approval on every read and write in Zero Trust mode, or on writes in Safe Mode."}},{"@type":"Question","name":"How do I deploy Dataverse Open Tools within Dataverse Web Resource size limits?","acceptedAnswer":{"@type":"Answer","text":"Download the single compressed All-in-One HTML file (dvot_all_in_one.html, ~585 KB, ~11% of Dataverse's 5 MB Web Resource limit) and upload it once into your Solution."}}]}]}</script>
   <style>
     :root {
       --bg: #f5f7fb;
@@ -36,8 +36,6 @@
       --brand-soft: rgba(0, 120, 212, 0.1);
       --accent: #0f766e;
       --accent-soft: rgba(15, 118, 110, 0.12);
-      --code-bg: #111827;
-      --code-fg: #e5edf8;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
       --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
       --hero-grad: radial-gradient(circle at 18% 12%, rgba(0, 120, 212, 0.14), transparent 45%),
@@ -56,8 +54,6 @@
       --brand-soft: rgba(74, 163, 243, 0.15);
       --accent: #2dd4bf;
       --accent-soft: rgba(45, 212, 191, 0.14);
-      --code-bg: #0a0f18;
-      --code-fg: #dbe6f5;
       --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
       --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
       --hero-grad: radial-gradient(circle at 18% 12%, rgba(74, 163, 243, 0.18), transparent 45%),
@@ -76,6 +72,11 @@
 
     a { color: var(--brand); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em; padding: 1px 5px; border-radius: 5px;
+      background: var(--bg-muted); border: 1px solid var(--border);
+    }
 
     .container { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
 
@@ -86,14 +87,8 @@
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      height: 62px;
-    }
-    .brand {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-weight: 700; font-size: 16px; color: var(--text);
-    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 62px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: var(--text); }
     .brand:hover { text-decoration: none; }
     .brand-icon {
       width: 32px; height: 32px; border-radius: 8px;
@@ -150,8 +145,7 @@
       box-shadow: 0 6px 18px rgba(0, 120, 212, 0.26);
     }
     .btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); color: #fff; }
-    .btn-lg { padding: 13px 24px; font-size: 15px; border-radius: 10px; }
-    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 6px; }
+    .btn-lg { padding: 13px 22px; font-size: 15px; border-radius: 10px; }
     .icon-btn { width: 36px; height: 36px; padding: 0; font-size: 16px; }
 
     /* Hero */
@@ -160,35 +154,28 @@
       border-bottom: 1px solid var(--border);
       padding: 68px 0 58px;
     }
-    .hero-grid {
-      display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 36px; align-items: center;
-    }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 36px; align-items: center; }
     h1 {
       font-size: clamp(30px, 4.2vw, 46px);
       line-height: 1.13; letter-spacing: -0.025em; font-weight: 800;
       margin-bottom: 16px;
     }
-    .hero-sub {
-      font-size: 16.5px; color: var(--text-sec); max-width: 600px; margin-bottom: 26px;
-    }
+    .hero-sub { font-size: 16.5px; color: var(--text-sec); max-width: 600px; margin-bottom: 26px; }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 24px; }
-    .hero-stats {
-      display: flex; flex-wrap: wrap; gap: 22px; font-size: 13px; color: var(--text-sec);
-    }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 22px; font-size: 13px; color: var(--text-sec); }
     .hero-stats strong { color: var(--text); font-weight: 700; }
+    .bundle-status { font-size: 12.5px; color: var(--text-sec); }
+    .bundle-status.ok { color: #0f766e; font-weight: 600; }
+    .bundle-status.err { color: #dc2626; font-weight: 600; }
 
-    /* Hero Workbench Preview Card */
+    /* Hero Summary Card */
     .preview-card {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: var(--shadow-md);
-      overflow: hidden;
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 14px; box-shadow: var(--shadow-md); overflow: hidden;
     }
     .preview-bar {
       background: linear-gradient(90deg, #005a9e, #0078d4);
-      color: #fff;
-      padding: 10px 14px;
+      color: #fff; padding: 10px 14px;
       display: flex; align-items: center; justify-content: space-between;
       font-size: 12.5px; font-weight: 600;
     }
@@ -197,8 +184,7 @@
     .preview-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .preview-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; border-radius: 8px; background: var(--bg-muted);
-      font-size: 12.5px;
+      padding: 10px 12px; border-radius: 8px; background: var(--bg-muted); font-size: 12.5px;
     }
     .preview-tag {
       padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
@@ -206,35 +192,20 @@
     }
 
     /* Sections */
-    section { padding: 54px 0; }
+    section { padding: 56px 0; }
+    .alt-section { background: var(--bg-elev); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .section-head { margin-bottom: 26px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     .section-head h2 { font-size: 26px; font-weight: 750; letter-spacing: -0.015em; }
     .section-head p { color: var(--text-sec); font-size: 14.5px; max-width: 660px; margin-top: 4px; }
 
-    /* Feature / Mode Cards */
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .pro-code-note {
-      margin-top: 16px;
-      padding: 12px 16px;
-      border-radius: 10px;
-      border: 1px dashed var(--border);
-      background: var(--bg);
-      font-size: 13px;
-      color: var(--text-sec);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
     .card {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; justify-content: space-between;
     }
+    .alt-section .card { background: var(--bg); }
     .card-icon {
       width: 38px; height: 38px; border-radius: 9px;
       background: var(--brand-soft); color: var(--brand);
@@ -243,192 +214,15 @@
     .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
     .card p { font-size: 13.5px; color: var(--text-sec); }
     .card-steps { margin-top: 10px; padding-left: 18px; font-size: 13px; color: var(--text-sec); display: flex; flex-direction: column; gap: 4px; }
-    .card-steps code { font-size: 12px; }
-    .card-link { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 600; }
+    .card-link { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 600; }
 
-    /* Code Box */
-    .proxy-runner {
-      margin-top: 22px;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
-      box-shadow: var(--shadow-sm);
-    }
-    .proxy-step-title { font-size: 13.5px; font-weight: 700; margin: 12px 0 6px; display: flex; align-items: center; gap: 8px; }
-    .proxy-step-title:first-child { margin-top: 0; }
-    .proxy-note { font-size: 12.5px; color: var(--text-sec); margin-top: 6px; }
-    .proxy-tabs { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
-    .proxy-tab {
-      padding: 6px 12px; border-radius: 7px; font-size: 12.5px; font-weight: 600;
-      border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-sec);
-      cursor: pointer; transition: all 0.12s ease;
-    }
-    .proxy-tab:hover { border-color: var(--brand); color: var(--text); }
-    .proxy-tab.active { background: var(--brand); border-color: var(--brand); color: #fff; }
-    .code-box {
-      background: var(--code-bg); color: var(--code-fg);
-      border-radius: 10px; padding: 14px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px;
-      overflow-x: auto;
-    }
-    .copy-btn {
-      background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 6px; padding: 5px 10px; font-size: 12px; cursor: pointer; flex-shrink: 0;
-    }
-    .copy-btn:hover { background: rgba(255,255,255,0.2); }
-    .proxy-downloads {
-      margin-top: 10px;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .proxy-dl-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .proxy-dl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-
-    /* Tools Catalog */
-    .tools-section { background: var(--bg-elev); border-bottom: 1px solid var(--border); }
-    .toolbar {
-      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
-      margin-bottom: 22px;
-    }
-    .search-wrap { position: relative; flex: 1; min-width: 240px; max-width: 360px; }
-    .search-input {
-      width: 100%; padding: 9px 12px 9px 34px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
-      font-size: 13.5px; outline: none;
-    }
-    .search-input:focus { border-color: var(--brand); }
-    .search-ico { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--text-sec); pointer-events: none; }
-
-    .cat-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .cat-pill {
-      padding: 6px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text-sec);
-      cursor: pointer; transition: all 0.12s ease;
-    }
-    .cat-pill:hover { border-color: var(--brand); color: var(--text); }
-    .cat-pill.active { background: var(--brand); border-color: var(--brand); color: #fff; }
-
-    .tools-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px;
-    }
-    .tool-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 16px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .tool-card:hover { transform: translateY(-2px); border-color: var(--brand); box-shadow: var(--shadow-sm); }
-    .tool-card.selected { border-color: var(--brand); background: var(--brand-soft); }
-    .tool-top { display: flex; align-items: flex-start; gap: 11px; position: relative; }
-    .tool-chk-wrap {
-      margin-left: auto; display: none; align-items: center; gap: 4px;
-      cursor: pointer; flex-shrink: 0; padding: 2px;
-    }
-    body.custom-bundle-open .tool-chk-wrap { display: flex; }
-    .tool-chk { width: 16px; height: 16px; accent-color: var(--brand); cursor: pointer; }
-    .tool-ico {
-      width: 38px; height: 38px; border-radius: 9px;
-      background: var(--bg-elev); border: 1px solid var(--border);
-      display: grid; place-items: center; font-size: 19px; flex-shrink: 0;
-    }
-    .tool-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .tool-title { font-size: 15px; font-weight: 700; color: var(--text); }
-    .tool-cat {
-      font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px;
-      background: var(--brand-soft); color: var(--brand);
-    }
-    .tool-size {
-      font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px;
-      background: var(--bg-elev); border: 1px solid var(--border); color: var(--text-sec);
-      font-family: ui-monospace, monospace;
-    }
-    .tool-desc { font-size: 13px; color: var(--text-sec); margin-top: 4px; }
-    .tool-foot {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding-top: 10px; border-top: 1px solid var(--border);
-    }
-    .tool-file { font-family: ui-monospace, monospace; font-size: 11px; color: var(--text-sec); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .tool-links { display: flex; gap: 6px; flex-shrink: 0; }
-
-    /* Bundle Builder (collapsed under secondary disclosure) */
-    .custom-bundle-details {
-      margin-top: 22px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .custom-bundle-details summary {
-      padding: 12px 16px;
-      cursor: pointer;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-sec);
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .custom-bundle-details summary::-webkit-details-marker { display: none; }
-    .custom-bundle-details summary:hover { color: var(--text); }
-    .bundle-bar {
-      padding: 0 16px 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .bundle-row {
+    .pro-code-note {
+      margin-top: 18px; padding: 12px 16px; border-radius: 10px;
+      border: 1px dashed var(--border); background: var(--bg-elev);
+      font-size: 13px; color: var(--text-sec);
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .bundle-left, .bundle-right {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-    }
-    .bundle-name-input {
-      padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border);
-      background: var(--bg-elev); color: var(--text); font-size: 12.5px;
-      font-family: ui-monospace, monospace; width: 220px; outline: none;
-    }
-    .bundle-name-input:focus { border-color: var(--brand); }
-    .size-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      background: var(--bg-elev); border: 1px solid var(--border); color: var(--text);
-    }
-    .size-pill.warn { border-color: #d97706; color: #d97706; }
-    .size-meter {
-      width: 100%; height: 5px; border-radius: 999px; background: var(--border); overflow: hidden;
-    }
-    .size-meter-fill {
-      height: 100%; background: var(--brand); transition: width 0.2s ease, background 0.2s ease;
-    }
-    .bundle-status { font-size: 12.5px; color: var(--text-sec); }
-    .bundle-status.ok { color: #0f766e; font-weight: 600; }
-    .bundle-status.err { color: #dc2626; font-weight: 600; }
 
-    /* Category Hubs & FAQ */
-    .hub-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .hub-link {
-      font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
-      background: var(--bg); border: 1px solid var(--border); color: var(--text-sec);
-    }
-    .hub-link:hover { border-color: var(--brand); color: var(--text); text-decoration: none; }
     .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .faq-item {
       background: var(--bg-elev); border: 1px solid var(--border); border-radius: 11px; padding: 16px 18px;
@@ -437,11 +231,7 @@
     .faq-item h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
     .faq-item p { font-size: 13.5px; color: var(--text-sec); }
 
-    /* Footer */
-    footer {
-      padding: 32px 0;
-      font-size: 13px; color: var(--text-sec);
-    }
+    footer { padding: 32px 0; font-size: 13px; color: var(--text-sec); border-top: 1px solid var(--border); }
     .footer-inner { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
 
@@ -463,7 +253,7 @@
         <span class="brand-text">Dataverse Open Tools</span>
       </a>
       <nav class="nav-links">
-        <a href="#tools">Tools</a>
+        <a href="tools/">Tools</a>
         <a href="guides/">Guides</a>
         <a href="setup/">Setup</a>
         <a href="updates/">Updates</a>
@@ -488,24 +278,23 @@
         <div>
           <h1>Zero-trust tools for Microsoft Dataverse &amp; Power Platform.</h1>
           <p class="hero-sub">
-            Self-contained HTML tools for Microsoft Dataverse inside one unified workbench. Download <strong>1 All-in-One HTML file</strong> as a Dynamics 365 Web Resource, or run <strong>online in your browser</strong> with a pasted Bearer token — with zero build steps, zero stored credentials, and a Zero-Trust Security Gateway.
+            <strong>42 self-contained HTML tools</strong> inside one unified browser workbench. Download <strong>1 All-in-One HTML file</strong> as a Dynamics 365 Web Resource, or run <strong>online in your browser</strong> with zero installation and a Zero-Trust Security Gateway.
           </p>
           <div class="hero-cta">
-            <button type="button" id="btn-hero-dl-aio" class="btn btn-primary btn-lg" title="One compressed HTML Web Resource containing the Host + all tools (1 upload, any publisher prefix)">📦 Download All-in-One (<span id="hero-aio-size-lbl">~585 KB</span>)</button>
+            <button type="button" id="btn-hero-dl-aio" class="btn btn-primary btn-lg" title="One compressed HTML Web Resource containing Host + all tools">📦 Download All-in-One (<span id="hero-aio-size-lbl">~585 KB</span>)</button>
             <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn btn-lg">🌐 Launch Online Workbench →</a>
-            <a href="setup/#hosted-direct" class="btn btn-lg">🔑 How to grab a token</a>
-            <a href="#tools" class="btn btn-lg">Explore Tools</a>
+            <a href="tools/" class="btn btn-lg">🧰 Explore <span id="tools-count">42</span> Tools</a>
           </div>
           <div id="hero-aio-status" class="bundle-status" style="display:none;margin:-10px 0 18px;"></div>
           <div class="hero-stats">
             <span><strong id="hero-tools-count">42</strong> Built-in Tools</span>
             <span><strong>1-File</strong> Web Resource</span>
             <span><strong>Zero Trust</strong> Security Gateway</span>
-            <span><strong>0</strong> Browser Tokens Saved</span>
+            <span><strong>0</strong> Stored Credentials</span>
           </div>
         </div>
 
-        <div class="preview-card" aria-label="Architecture summary">
+        <div class="preview-card" aria-label="Workbench highlights">
           <div class="preview-bar">
             <span>⚡ Dataverse Open Tools</span>
             <div class="preview-dots"><span></span><span></span><span></span></div>
@@ -516,15 +305,15 @@
               <span class="preview-tag">~585 KB</span>
             </div>
             <div class="preview-row">
-              <span><strong>2. Online via Direct Token</strong><br><small style="color:var(--text-sec)">Paste Bearer token in RAM · Auto-fills org URL</small></span>
-              <span class="preview-tag">Zero Upload</span>
+              <span><strong>2. Online via Direct Token</strong><br><small style="color:var(--text-sec)">Connect straight from HTTPS · Zero upload</small></span>
+              <span class="preview-tag">RAM-Only</span>
             </div>
             <div class="preview-row">
               <span><strong>Zero-Trust Security Gateway</strong><br><small style="color:var(--text-sec)">Safe Mode (approve writes) or Zero Trust (all calls)</small></span>
-              <span class="preview-tag">Fetch Interceptor</span>
+              <span class="preview-tag">Fetch Guard</span>
             </div>
             <div class="preview-row">
-              <span><strong>42 Built-in Tools</strong><br><small style="color:var(--text-sec)">Ctrl+K Command Palette &amp; Network Console</small></span>
+              <span><strong>Ctrl+K Command Palette &amp; Network Console</strong><br><small style="color:var(--text-sec)">Inspect every API request, header &amp; payload live</small></span>
               <span class="preview-tag">Zero Install</span>
             </div>
           </div>
@@ -532,1209 +321,146 @@
       </div>
     </section>
 
-    <section id="tools" class="tools-section">
+    <section id="highlights" class="alt-section">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Included Tools (<span id="tools-count">42</span>)</h2>
-            <p>All tools come packed inside the single <strong>All-in-One</strong> Web Resource or ready to launch online from the browser.</p>
+            <h2>Everything Makers &amp; Admins Need in One Tab</h2>
+            <p>Replace heavy desktop installs and brittle scripts with fast, audit-safe browser tools across your entire Dataverse stack.</p>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" id="btn-dl-all-in-one" class="btn btn-primary">📦 Download All-in-One (<span id="all-in-one-size-lbl">~585 KB</span>)</button>
-            <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn">🌐 Launch Online →</a>
-          </div>
+          <a href="tools/" class="btn btn-primary">🧰 Browse All 42 Tools →</a>
         </div>
 
-        <div class="toolbar">
-          <div class="search-wrap">
-            <span class="search-ico">🔍</span>
-            <input id="tool-search" class="search-input" type="search" placeholder="Filter tools by name, category, or keyword..." />
-          </div>
-          <div id="cat-pills" class="cat-pills"><!-- SSR_CATS_START --><button class="cat-pill active" data-cat="All">All (42)</button><button class="cat-pill" data-cat="Configuration">Configuration (4)</button><button class="cat-pill" data-cat="Data">Data (6)</button><button class="cat-pill" data-cat="Diagnostics">Diagnostics (6)</button><button class="cat-pill" data-cat="Extensibility">Extensibility (6)</button><button class="cat-pill" data-cat="Flow">Flow (5)</button><button class="cat-pill" data-cat="Metadata">Metadata (4)</button><button class="cat-pill" data-cat="Query">Query (5)</button><button class="cat-pill" data-cat="Security">Security (4)</button><button class="cat-pill" data-cat="Solutions">Solutions (2)</button><!-- SSR_CATS_END --></div>
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <div class="card-icon">🔎</div>
+              <h3>Classic Advanced Find, FetchXML &amp; SQL</h3>
+              <p>Missing classic Advanced Find? Build visual queries with AND/OR grouping &amp; <code>@me</code>, check record counts, edit views, and run FetchXML or T-SQL SELECT queries side-by-side.</p>
+            </div>
+            <a class="card-link" href="tools/?cat=Query">Explore Query tools →</a>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-icon">🔄</div>
+              <h3>Power Automate Flow Diagnostics &amp; Diffs</h3>
+              <p>Visualize 7-day flow run calendars, decode Peek-Code JSON into readable field/table names, audit Scheduled Flows, and run 3-pass semantic diffs across deployments.</p>
+            </div>
+            <a class="card-link" href="tools/?cat=Flow">Explore Flow tools →</a>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-icon">🕵️</div>
+              <h3>Plugin Traces, Audit Diffs &amp; Env Timeline</h3>
+              <p>Trace full plugin correlation cascades, inspect field-level audit diffs, detect shared-Dev team collisions, and correlate events along one environment timeline.</p>
+            </div>
+            <a class="card-link" href="tools/?cat=Diagnostics">Explore Diagnostics tools →</a>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-icon">🛡️</div>
+              <h3>Access Diagnostics &amp; Role Matrix</h3>
+              <p>Test effective user permissions with <code>RetrievePrincipalAccess</code>, compare Security Role privileges across tables, edit Column Security Profiles, and inspect Business Units &amp; Queues.</p>
+            </div>
+            <a class="card-link" href="tools/?cat=Security">Explore Security tools →</a>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-icon">📐</div>
+              <h3>Schema Browser, SVG ERDs &amp; Solution Layers</h3>
+              <p>Inspect EntityDefinitions &amp; OptionSet integer values, auto-draw interactive SVG ERDs, inspect managed vs Active Solution Layers, and diagnose delete blockers fast.</p>
+            </div>
+            <a class="card-link" href="tools/?cat=Metadata">Explore Metadata &amp; Solutions →</a>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-icon">⚙️</div>
+              <h3>Personal Views, Bulk Ops &amp; Env Vars</h3>
+              <p>Promote Personal Views &amp; Dashboards to System Views, run safe throttled bulk updates/deletes, import CSV/JSON data, and validate Environment Variables.</p>
+            </div>
+            <a class="card-link" href="tools/?cat=Configuration">Explore Configuration &amp; Data →</a>
+          </article>
         </div>
-
-        <nav class="hub-links" aria-label="Browse tool category pages">
-          <span style="font-size:12.5px;font-weight:600;color:var(--text-sec);align-self:center;">Category Guides:</span>
-          <a class="hub-link" href="categories/query/">🔍 Query</a>
-          <a class="hub-link" href="categories/metadata/">📐 Metadata</a>
-          <a class="hub-link" href="categories/diagnostics/">🕵️ Diagnostics</a>
-          <a class="hub-link" href="categories/flow/">🔄 Flow</a>
-          <a class="hub-link" href="categories/security/">🛡️ Security</a>
-          <a class="hub-link" href="categories/data/">📊 Data</a>
-          <a class="hub-link" href="categories/extensibility/">🧩 Extensibility</a>
-          <a class="hub-link" href="categories/configuration/">⚙️ Configuration</a>
-          <a class="hub-link" href="categories/solutions/">📦 Solutions</a>
-        </nav>
-
-        <div id="tools-grid" class="tools-grid"><!-- SSR_TOOLS_START -->
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🗺️</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">App &amp; Sitemap Auditor</span>
-                  <span class="tool-cat">Configuration</span>
-                  <span class="tool-size">10.1 KB</span>
-                </div>
-                <p class="tool-desc">Inspect Model-Driven Apps (appmodules), assigned Security Roles, app components, and parsed SiteMap XML navigation trees (Area → Group → SubArea &amp; privileges).</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="app-sitemap" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_appsitemap.html">dvot_appsitemap.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/app-sitemap/" title="Read user guide for App &amp; Sitemap Auditor">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_appsitemap.html" download="dvot_appsitemap.html" title="Download single HTML file (10.1 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=app-sitemap">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">⚙️</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Environment Variables</span>
-                  <span class="tool-cat">Configuration</span>
-                  <span class="tool-size">11.9 KB</span>
-                </div>
-                <p class="tool-desc">Inspect Default vs Current Environment Variable values, validate JSON configs, spot missing values, and safely update overrides.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="env-vars" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_envvars.html">dvot_envvars.html · v1.1.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/env-vars/" title="Read user guide for Environment Variables">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_envvars.html" download="dvot_envvars.html" title="Download single HTML file (11.9 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=env-vars">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🔭</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Personal Views</span>
-                  <span class="tool-cat">Configuration</span>
-                  <span class="tool-size">101.9 KB</span>
-                </div>
-                <p class="tool-desc">Discover, run FetchXML + LayoutXML, edit XML, manage sharing (GrantAccess/RevokeAccess), reassign, clone to users, or promote personal views, charts, and dashboards to System Views across all enabled users.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="personal-views" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_personalviews.html">dvot_personalviews.html · v1.1.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/personal-views/" title="Read user guide for Personal Views">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_personalviews.html" download="dvot_personalviews.html" title="Download single HTML file (101.9 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=personal-views">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">👤</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">User Settings &amp; Views</span>
-                  <span class="tool-cat">Configuration</span>
-                  <span class="tool-size">20.9 KB</span>
-                </div>
-                <p class="tool-desc">Inspect and bulk-update User Settings (paging limit, timezone, UI language) and manage or reassign user-owned Personal Views and Personal Dashboards.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="user-settings" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_usersettings.html">dvot_usersettings.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/user-settings/" title="Read user guide for User Settings &amp; Views">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_usersettings.html" download="dvot_usersettings.html" title="Download single HTML file (20.9 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=user-settings">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">♻️</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Bulk Operations</span>
-                  <span class="tool-cat">Data</span>
-                  <span class="tool-size">11.1 KB</span>
-                </div>
-                <p class="tool-desc">Preview records with FetchXML and execute throttled bulk PATCH, state activation/deactivation, or DELETE operations safely under Host Security Gateway.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="bulk-ops" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_bulkops.html">dvot_bulkops.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/bulk-ops/" title="Read user guide for Bulk Operations">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_bulkops.html" download="dvot_bulkops.html" title="Download single HTML file (11.1 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=bulk-ops">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">📤</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">CSV / JSON Data Importer</span>
-                  <span class="tool-cat">Data</span>
-                  <span class="tool-size">15.4 KB</span>
-                </div>
-                <p class="tool-desc">Load a CSV or JSON file, map columns to Dataverse attributes (with Lookup @odata.bind wrapping, boolean/number parsing, and Alternate Key upserts), dry-run validate, and execute throttled creates or updates.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="data-importer" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_dataimporter.html">dvot_dataimporter.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/data-importer/" title="Read user guide for CSV / JSON Data Importer">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_dataimporter.html" download="dvot_dataimporter.html" title="Download single HTML file (15.4 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=data-importer">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">👯</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Duplicate Rules Auditor</span>
-                  <span class="tool-cat">Data</span>
-                  <span class="tool-size">14.0 KB</span>
-                </div>
-                <p class="tool-desc">Inspect all Dataverse Duplicate Detection Rules, match conditions, operator parameters, case-sensitivity, and test records via RetrieveDuplicates.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="dup-rules" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_duprules.html">dvot_duprules.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/dup-rules/" title="Read user guide for Duplicate Rules Auditor">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_duprules.html" download="dvot_duprules.html" title="Download single HTML file (14.0 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=dup-rules">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🔎</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Record Inspector</span>
-                  <span class="tool-cat">Data</span>
-                  <span class="tool-size">13.4 KB</span>
-                </div>
-                <p class="tool-desc">Inspect all fields (including hidden attributes) on any Dataverse record by pasting a URL or GUID, edit updatable values, or jump to Access Diagnostics.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="record-inspector" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_recordinspector.html">dvot_recordinspector.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/record-inspector/" title="Read user guide for Record Inspector">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_recordinspector.html" download="dvot_recordinspector.html" title="Download single HTML file (13.4 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=record-inspector">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">📊</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Row Counter</span>
-                  <span class="tool-cat">Data</span>
-                  <span class="tool-size">29.5 KB</span>
-                </div>
-                <p class="tool-desc">Count records across Dataverse tables (Total, Active, Inactive, Custom Filter) with HTTP headers inspection &amp; CSV export.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="row-counter" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_rowcounter.html">dvot_rowcounter.html · v1.0.1</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/row-counter/" title="Read user guide for Row Counter">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_rowcounter.html" download="dvot_rowcounter.html" title="Download single HTML file (29.5 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=row-counter">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">💾</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Storage Analyzer</span>
-                  <span class="tool-cat">Data</span>
-                  <span class="tool-size">6.2 KB</span>
-                </div>
-                <p class="tool-desc">Identify Dataverse log and file storage bloat across AsyncOperations, Plugin Traces, Audits, Notes/Attachments, and Bulk Delete jobs.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="storage-analyzer" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_storage.html">dvot_storage.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/storage-analyzer/" title="Read user guide for Storage Analyzer">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_storage.html" download="dvot_storage.html" title="Download single HTML file (6.2 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=storage-analyzer">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🕵️</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Audit History Explorer</span>
-                  <span class="tool-cat">Diagnostics</span>
-                  <span class="tool-size">15.0 KB</span>
-                </div>
-                <p class="tool-desc">Search Dataverse audit logs, run RetrieveRecordChangeHistory on any record, inspect old-vs-new field value diffs via RetrieveAuditDetails, and check which tables have IsAuditEnabled turned on.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="audit-history" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_audithistory.html">dvot_audithistory.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/audit-history/" title="Read user guide for Audit History Explorer">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_audithistory.html" download="dvot_audithistory.html" title="Download single HTML file (15.0 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=audit-history">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🕒</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Environment Timeline</span>
-                  <span class="tool-cat">Diagnostics</span>
-                  <span class="tool-size">167.5 KB</span>
-                </div>
-                <p class="tool-desc">Unified chronological event timeline across Dataverse &amp; Power Automate: Audits, Plugin Traces, Flow Runs (+ opt-in live Running flows via api.powerplatform.com), System Jobs, Solution Operations, and Sync Logs.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="env-timeline" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_envtimeline.html">dvot_envtimeline.html · v1.0.2</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/env-timeline/" title="Read user guide for Environment Timeline">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_envtimeline.html" download="dvot_envtimeline.html" title="Download single HTML file (167.5 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=env-timeline">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">📜</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Plugin Trace Logs</span>
-                  <span class="tool-cat">Diagnostics</span>
-                  <span class="tool-size">13.6 KB</span>
-                </div>
-                <p class="tool-desc">Stream and filter Dataverse plugintracelog entries, trace full correlation cascades by depth, inspect stack traces, and spot slow plugins.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="plugin-traces" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_plugintraces.html">dvot_plugintraces.html · v1.1.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/plugin-traces/" title="Read user guide for Plugin Trace Logs">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_plugintraces.html" download="dvot_plugintraces.html" title="Download single HTML file (13.6 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=plugin-traces">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🕸️</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Process Cascade Tracer</span>
-                  <span class="tool-cat">Diagnostics</span>
-                  <span class="tool-size">59.4 KB</span>
-                </div>
-                <p class="tool-desc">Trace multi-hop automation chains across Cloud Flows, Plugins, Webhooks, Classic Workflows, and Business Rules with an interactive Flowchart, Cascade Tree, Edge Table, and loop detection.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="process-chain" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_processchain.html">dvot_processchain.html · v1.1.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/process-chain/" title="Read user guide for Process Cascade Tracer">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_processchain.html" download="dvot_processchain.html" title="Download single HTML file (59.4 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=process-chain">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">⚡</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Table Automation Map</span>
-                  <span class="tool-cat">Diagnostics</span>
-                  <span class="tool-size">10.0 KB</span>
-                </div>
-                <p class="tool-desc">Unified view of every Plugin Step, Business Rule, Classic Workflow, Business Process Flow, Cloud Flow trigger, and Bound Custom API on any Dataverse table.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="table-map" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_tablemap.html">dvot_tablemap.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/table-map/" title="Read user guide for Table Automation Map">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_tablemap.html" download="dvot_tablemap.html" title="Download single HTML file (10.0 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=table-map">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">📡</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Team Change Radar</span>
-                  <span class="tool-cat">Diagnostics</span>
-                  <span class="tool-size">52.7 KB</span>
-                </div>
-                <p class="tool-desc">Track who modified which Dataverse components in a shared Dev environment, flag multi-solution collisions and Default-Solution orphans, inspect Dev x Component matrices, and drill into layer stacks &amp; audit trails.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="team-changes" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_teamchanges.html">dvot_teamchanges.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/team-changes/" title="Read user guide for Team Change Radar">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_teamchanges.html" download="dvot_teamchanges.html" title="Download single HTML file (52.7 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=team-changes">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🎀</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Command Bar &amp; Ribbon</span>
-                  <span class="tool-cat">Extensibility</span>
-                  <span class="tool-size">17.2 KB</span>
-                </div>
-                <p class="tool-desc">Inspect Modern Command Bar buttons (appactions Power Fx &amp; JavaScript) and Classic RibbonDiffXml diffs (ribbondiffs) per table.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="ribbon-inspector" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_ribbon.html">dvot_ribbon.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/ribbon-inspector/" title="Read user guide for Command Bar &amp; Ribbon">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_ribbon.html" download="dvot_ribbon.html" title="Download single HTML file (17.2 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=ribbon-inspector">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🧰</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Custom API &amp; Action Runner</span>
-                  <span class="tool-cat">Extensibility</span>
-                  <span class="tool-size">14.1 KB</span>
-                </div>
-                <p class="tool-desc">Browse Custom APIs (with Request Parameters, Response Properties &amp; linked Plugin Types) and Classic Actions, auto-build inputs, execute GET/POST requests, and copy snippets.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="custom-api" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_customapi.html">dvot_customapi.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/custom-api/" title="Read user guide for Custom API &amp; Action Runner">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_customapi.html" download="dvot_customapi.html" title="Download single HTML file (14.1 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=custom-api">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🧩</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Plugin Step Manager</span>
-                  <span class="tool-cat">Extensibility</span>
-                  <span class="tool-size">9.9 KB</span>
-                </div>
-                <p class="tool-desc">Browse registered Plugin Assemblies, Types, SDK Message Processing Steps, and Pre/Post Images, with 1-click step Enable/Disable.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="plugin-manager" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_plugins.html">dvot_plugins.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/plugin-manager/" title="Read user guide for Plugin Step Manager">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_plugins.html" download="dvot_plugins.html" title="Download single HTML file (9.9 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=plugin-manager">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🗂️</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Web Resource Manager</span>
-                  <span class="tool-cat">Extensibility</span>
-                  <span class="tool-size">49.6 KB</span>
-                </div>
-                <p class="tool-desc">Browse Dataverse Web Resources in a virtual folder tree, edit code inline or upload local files, preview images/SVGs, compare diffs, add to solutions, publish via PublishXml, and delete.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="wr-manager" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_wrmanager.html">dvot_wrmanager.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/wr-manager/" title="Read user guide for Web Resource Manager">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_wrmanager.html" download="dvot_wrmanager.html" title="Download single HTML file (49.6 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=wr-manager">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">💻</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Web Resource Search</span>
-                  <span class="tool-cat">Extensibility</span>
-                  <span class="tool-size">17.9 KB</span>
-                </div>
-                <p class="tool-desc">Decode and full-text / regex search across all JavaScript, HTML, CSS, XML, and ResX Web Resources to spot legacy Xrm.Page calls, hardcoded URLs/GUIDs, or field usage.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="wr-code-search" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_wrsearch.html">dvot_wrsearch.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/wr-code-search/" title="Read user guide for Web Resource Search">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_wrsearch.html" download="dvot_wrsearch.html" title="Download single HTML file (17.9 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=wr-code-search">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🪝</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Webhook Inspector</span>
-                  <span class="tool-cat">Extensibility</span>
-                  <span class="tool-size">11.3 KB</span>
-                </div>
-                <p class="tool-desc">Inspect Dataverse Service Endpoints and Webhooks, linked SDK Message Processing Steps, recent Async delivery failures, and build sample RemoteExecutionContext payloads.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="webhook-inspector" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_webhooks.html">dvot_webhooks.html · v1.1.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/webhook-inspector/" title="Read user guide for Webhook Inspector">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_webhooks.html" download="dvot_webhooks.html" title="Download single HTML file (11.3 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=webhook-inspector">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🔗</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Connection Audit</span>
-                  <span class="tool-cat">Flow</span>
-                  <span class="tool-size">7.9 KB</span>
-                </div>
-                <p class="tool-desc">Audit Connection References, map which Cloud Flows depend on each connection, and flag disconnected references or turned-off flows.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="conn-refs" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_connrefs.html">dvot_connrefs.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/conn-refs/" title="Read user guide for Connection Audit">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_connrefs.html" download="dvot_connrefs.html" title="Download single HTML file (7.9 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=conn-refs">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">📅</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Flow Calendar</span>
-                  <span class="tool-cat">Flow</span>
-                  <span class="tool-size">49.8 KB</span>
-                </div>
-                <p class="tool-desc">Visualise Power Automate cloud flow run history across a 7-day hourly timeline with response headers inspection.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="flow-calendar" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_flowcalendar.html">dvot_flowcalendar.html · v1.0.1</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/flow-calendar/" title="Read user guide for Flow Calendar">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_flowcalendar.html" download="dvot_flowcalendar.html" title="Download single HTML file (49.8 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=flow-calendar">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🧬</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Flow CodeView Reader</span>
-                  <span class="tool-cat">Flow</span>
-                  <span class="tool-size">81.0 KB</span>
-                </div>
-                <p class="tool-desc">Decode Cloud Flow clientdata or Peek-Code JSON into a readable action tree by resolving OptionSet integer codes to labels and GUIDs to actual Dataverse record names.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="flow-codeview" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_flowcodeview.html">dvot_flowcodeview.html · v1.0.1</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/flow-codeview/" title="Read user guide for Flow CodeView Reader">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_flowcodeview.html" download="dvot_flowcodeview.html" title="Download single HTML file (81.0 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=flow-codeview">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">⚖️</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Flow State Diff</span>
-                  <span class="tool-cat">Flow</span>
-                  <span class="tool-size">52.3 KB</span>
-                </div>
-                <p class="tool-desc">Snapshot Cloud Flow states before deployment and run a 3-pass semantic diff (Turned Off, Turned On, Renamed, Replaced Same-Name, Added, Removed) against live Dataverse or timestamped JSON backups.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="flow-state-diff" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_flowstatediff.html">dvot_flowstatediff.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/flow-state-diff/" title="Read user guide for Flow State Diff">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_flowstatediff.html" download="dvot_flowstatediff.html" title="Download single HTML file (52.3 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=flow-state-diff">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">⏰</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Scheduled Flows</span>
-                  <span class="tool-cat">Flow</span>
-                  <span class="tool-size">50.2 KB</span>
-                </div>
-                <p class="tool-desc">List all Scheduled Power Automate Cloud Flows by Solution with decoded recurrence timing, time zone, state, and a chronological Timeline view of upcoming runs.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="flow-schedules" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_flowschedules.html">dvot_flowschedules.html · v1.1.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/flow-schedules/" title="Read user guide for Scheduled Flows">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_flowschedules.html" download="dvot_flowschedules.html" title="Download single HTML file (50.2 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=flow-schedules">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">📐</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">ERD Visualizer</span>
-                  <span class="tool-cat">Metadata</span>
-                  <span class="tool-size">10.8 KB</span>
-                </div>
-                <p class="tool-desc">Select Dataverse tables to render an interactive pure-SVG Entity-Relationship diagram (1:N, N:1, N:N), export SVG, or copy Mermaid erDiagram.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="erd-visualizer" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_erd.html">dvot_erd.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/erd-visualizer/" title="Read user guide for ERD Visualizer">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_erd.html" download="dvot_erd.html" title="Download single HTML file (10.8 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=erd-visualizer">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">📋</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Form &amp; View XML</span>
-                  <span class="tool-cat">Metadata</span>
-                  <span class="tool-size">10.9 KB</span>
-                </div>
-                <p class="tool-desc">Audit FormXML JavaScript libraries, OnLoad/OnSave/OnChange handlers, tabs &amp; fields, plus SavedQuery view layouts and FetchXML.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="form-view" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_formview.html">dvot_formview.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/form-view/" title="Read user guide for Form &amp; View XML">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_formview.html" download="dvot_formview.html" title="Download single HTML file (10.9 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=form-view">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🌍</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Label Explorer</span>
-                  <span class="tool-cat">Metadata</span>
-                  <span class="tool-size">6.6 KB</span>
-                </div>
-                <p class="tool-desc">Inspect localized Display Labels across all provisioned Dataverse languages (RetrieveProvisionedLanguages) for Tables and Columns, and export translation CSVs.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="label-explorer" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_labels.html">dvot_labels.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/label-explorer/" title="Read user guide for Label Explorer">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_labels.html" download="dvot_labels.html" title="Download single HTML file (6.6 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=label-explorer">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">📖</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Schema Browser</span>
-                  <span class="tool-cat">Metadata</span>
-                  <span class="tool-size">20.7 KB</span>
-                </div>
-                <p class="tool-desc">Explore Dataverse EntityDefinitions, columns, OptionSet integer mappings, relationships, keys, and Global Option Sets.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="schema-browser" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_schemabrowser.html">dvot_schemabrowser.html · v1.1.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/schema-browser/" title="Read user guide for Schema Browser">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_schemabrowser.html" download="dvot_schemabrowser.html" title="Download single HTML file (20.7 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=schema-browser">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🔎</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Advanced Find</span>
-                  <span class="tool-cat">Query</span>
-                  <span class="tool-size">160.5 KB</span>
-                </div>
-                <p class="tool-desc">Classic OOTB-style Advanced Find for Dataverse: grouped command ribbon, tabular filter grid with inline Select row, vertical AND/OR brackets, horizontal Edit Columns + Configure Sorting designer, System/Personal Views, clickable Results grid, and toggleable FetchXML/SQL drawer.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="advanced-find" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_advancedfind.html">dvot_advancedfind.html · v3.2.2</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/advanced-find/" title="Read user guide for Advanced Find">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_advancedfind.html" download="dvot_advancedfind.html" title="Download single HTML file (160.5 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=advanced-find">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🔍</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">FetchXML Runner</span>
-                  <span class="tool-cat">Query</span>
-                  <span class="tool-size">18.5 KB</span>
-                </div>
-                <p class="tool-desc">Execute FetchXML queries (with paging-cookie pagination, aggregates, $batch fallback, sortable/resizable grid, XML formatting, JS/Xrm snippets, and CSV/JSON export).</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="fetchxml-playground" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_fetchxml.html">dvot_fetchxml.html · v1.3.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/fetchxml-playground/" title="Read user guide for FetchXML Runner">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_fetchxml.html" download="dvot_fetchxml.html" title="Download single HTML file (18.5 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=fetchxml-playground">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🌐</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">OData Web API</span>
-                  <span class="tool-cat">Query</span>
-                  <span class="tool-size">16.9 KB</span>
-                </div>
-                <p class="tool-desc">Execute GET, POST, PATCH, PUT, and DELETE Dataverse OData Web API requests with custom headers, JSON body editor, @odata.nextLink paging, sortable/resizable grid, JS/C# code snippets, and CSV/JSON export.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="webapi-playground" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_webapi.html">dvot_webapi.html · v1.1.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/webapi-playground/" title="Read user guide for OData Web API">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_webapi.html" download="dvot_webapi.html" title="Download single HTML file (16.9 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=webapi-playground">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">☁️</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Power Platform API</span>
-                  <span class="tool-cat">Query</span>
-                  <span class="tool-size">45.8 KB</span>
-                </div>
-                <p class="tool-desc">Test modern Microsoft Power Platform REST API endpoints (api.powerplatform.com) using a pasted Bearer token (e.g. pac auth token): cloudFlows, flowRuns, flowActions, Environments, Connections, Governance, AppManagement, sortable/resizable grid, and Licensing.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="powerplatform-api" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_powerplatformapi.html">dvot_powerplatformapi.html · v1.1.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/powerplatform-api/" title="Read user guide for Power Platform API">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_powerplatformapi.html" download="dvot_powerplatformapi.html" title="Download single HTML file (45.8 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=powerplatform-api">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🗄️</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">SQL Query</span>
-                  <span class="tool-cat">Query</span>
-                  <span class="tool-size">25.8 KB</span>
-                </div>
-                <p class="tool-desc">Execute read-only T-SQL SELECT queries via Dataverse Web API (?sql=), auto-resolve FROM tables, expand SELECT * from metadata, sortable/resizable grid, follow @odata.nextLink paging, generate snippets, and export CSV/JSON.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="sql-playground" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_sql.html">dvot_sql.html · v1.1.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/sql-playground/" title="Read user guide for SQL Query">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_sql.html" download="dvot_sql.html" title="Download single HTML file (25.8 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=sql-playground">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🛡️</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Access Diagnostics</span>
-                  <span class="tool-cat">Security</span>
-                  <span class="tool-size">15.0 KB</span>
-                </div>
-                <p class="tool-desc">Diagnose effective record permissions via RetrievePrincipalAccess and inspect Security Roles, Team memberships, and record ownership.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="access-checker" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_accesschecker.html">dvot_accesschecker.html · v1.1.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/access-checker/" title="Read user guide for Access Diagnostics">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_accesschecker.html" download="dvot_accesschecker.html" title="Download single HTML file (15.0 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=access-checker">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🏢</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">BU &amp; Queue Explorer</span>
-                  <span class="tool-cat">Security</span>
-                  <span class="tool-size">16.1 KB</span>
-                </div>
-                <p class="tool-desc">Visualize Business Unit hierarchy trees, default teams &amp; divisions, plus inspect Public/Private Queues, email routing, and queue members.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="bu-queues" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_buqueues.html">dvot_buqueues.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/bu-queues/" title="Read user guide for BU &amp; Queue Explorer">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_buqueues.html" download="dvot_buqueues.html" title="Download single HTML file (16.1 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=bu-queues">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🔐</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Column Security Profiles</span>
-                  <span class="tool-cat">Security</span>
-                  <span class="tool-size">12.7 KB</span>
-                </div>
-                <p class="tool-desc">Compare Field Level Security permissions (Read / Create / Update) across Column Security Profiles, discover secured columns (IsSecured eq true), edit permissions, and inspect assigned users &amp; teams.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="field-security" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_fieldsecurity.html">dvot_fieldsecurity.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/field-security/" title="Read user guide for Column Security Profiles">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_fieldsecurity.html" download="dvot_fieldsecurity.html" title="Download single HTML file (12.7 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=field-security">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">🎭</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Role Matrix</span>
-                  <span class="tool-cat">Security</span>
-                  <span class="tool-size">8.3 KB</span>
-                </div>
-                <p class="tool-desc">Compare Dataverse Security Role table privileges side-by-side (Create, Read, Write, Delete, Append, Assign, Share) and export security audit CSVs.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="role-matrix" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_rolematrix.html">dvot_rolematrix.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/role-matrix/" title="Read user guide for Role Matrix">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_rolematrix.html" download="dvot_rolematrix.html" title="Download single HTML file (8.3 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=role-matrix">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">📦</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Solution Inspector &amp; History</span>
-                  <span class="tool-cat">Solutions</span>
-                  <span class="tool-size">13.3 KB</span>
-                </div>
-                <p class="tool-desc">Browse Dataverse Solutions, inspect Solution Components, run RetrieveMissingDependencies, audit Solution History / ImportJobs, and trigger ExportSolution ZIP downloads.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="solution-inspector" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_solutioninspector.html">dvot_solutioninspector.html · v1.0.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/solution-inspector/" title="Read user guide for Solution Inspector &amp; History">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_solutioninspector.html" download="dvot_solutioninspector.html" title="Download single HTML file (13.3 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=solution-inspector">Open →</a>
-            </div>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">📦</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">Solution Layers</span>
-                  <span class="tool-cat">Solutions</span>
-                  <span class="tool-size">14.6 KB</span>
-                </div>
-                <p class="tool-desc">Inspect managed vs Active unmanaged solution component layers (msdyn_componentlayer) and diagnose delete blockers via RetrieveDependenciesForDelete.</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="solution-layers" />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="tools/dvot_solutionlayers.html">dvot_solutionlayers.html · v1.1.0</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/solution-layers/" title="Read user guide for Solution Layers">📖 Guide</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/tools/dvot_solutionlayers.html" download="dvot_solutionlayers.html" title="Download single HTML file (14.6 KB)">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=solution-layers">Open →</a>
-            </div>
-          </div>
-        </article>
-        <!-- SSR_TOOLS_END --></div>
-
-        <details id="custom-bundle-details" class="custom-bundle-details" style="scroll-margin-top:84px;">
-          <summary>
-            <span>🧰 <strong>Optional:</strong> Build a Custom Tool Subset or Download Slim Host + Individual Files</span>
-            <span style="font-size:12px;font-weight:500;">Expand ▾</span>
-          </summary>
-          <div id="bundle-builder" class="bundle-bar" aria-label="Tool Bundle Builder" style="padding-top:12px;">
-            <div class="bundle-row">
-              <div class="bundle-left">
-                <button type="button" id="btn-sel-all" class="btn btn-sm">Select All (<span id="all-count">42</span>)</button>
-                <button type="button" id="btn-sel-filtered" class="btn btn-sm">Select Filtered</button>
-                <button type="button" id="btn-sel-none" class="btn btn-sm">Clear</button>
-                <span id="bundle-size-pill" class="size-pill">0 selected · 0 KB</span>
-              </div>
-              <div class="bundle-right">
-                <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-sec);cursor:pointer;white-space:nowrap;" title="Include dvot_host.html so the output is a single Web Resource (1 upload, works under any publisher prefix)"><input id="chk-include-host" type="checkbox" checked /> Include Host (1-File)</label>
-                <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-sec);cursor:pointer;white-space:nowrap;" title="Deflate + Base91 compress the bundle payload"><input id="chk-bundle-gzip" type="checkbox" checked /> Compress (Deflate+B91)</label>
-                <input id="bundle-name" class="bundle-name-input" type="text" value="dvot_all_in_one_custom" title="Web Resource filename (saved as .html)" aria-label="Bundle filename" />
-                <button type="button" id="btn-dl-selected" class="btn btn-sm btn-primary" disabled>📦 Download Selected (<span id="btn-sel-size">0 KB</span>)</button>
-                <button type="button" id="btn-dl-all" class="btn btn-sm">📥 <span id="btn-all-mode-lbl">Download All-in-One</span> (<span id="all-size-lbl">~585 KB</span>)</button>
-                <a id="download-host-btn" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html" class="btn btn-sm">⬇️ Slim Host (<span id="host-size-lbl">230.7 KB</span>)</a>
-              </div>
-            </div>
-            <div class="size-meter" title="Estimated file size vs Dataverse 5 MB default Web Resource limit">
-              <div id="bundle-meter-fill" class="size-meter-fill" style="width:0%"></div>
-            </div>
-            <div id="bundle-status" class="bundle-status">Use the checkboxes shown on tool cards above to pack only the tools you want — or download a single tool file via <code>⬇ Save</code> on any card. Uncheck <strong>Include Host</strong> to export a standalone <code>dvot_bundle_*.html</code> alongside slim <code>dvot_host.html</code>.</div>
-          </div>
-        </details>
       </div>
     </section>
 
-    <section id="how-it-works">
+    <section id="why-dvot">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Built for Speed. Engineered for Zero Trust.</h2>
+            <p>Designed from day one so makers and enterprise teams can inspect production safely without installing software or leaking tokens.</p>
+          </div>
+          <a href="guides/" class="btn">📖 Read All Guides →</a>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <div class="card-icon">🌍</div>
+              <h3>Works on Any OS, Zero Install</h3>
+              <p>No Windows-only binaries, no NuGet plugins, and no terminal required. Run natively inside Dynamics 365 or from your browser on Windows, macOS, or Linux.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <div class="card-icon">🛡️</div>
+              <h3>Approval Gate on Every API Write</h3>
+              <p><strong>Safe Mode</strong> intercepts mutating <code>POST</code>, <code>PATCH</code>, and <code>DELETE</code> calls so you review the exact endpoint and payload first — or switch to <strong>Zero Trust</strong> to approve reads too.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <div class="card-icon">🔒</div>
+              <h3>Zero Browser Credential Storage</h3>
+              <p>Inside Dynamics 365 it uses your active session. Online, pasted Bearer tokens stay strictly in page RAM and wipe immediately when you close the tab.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="alt-section">
       <div class="container">
         <div class="section-head">
           <div>
             <h2>Two Simple Ways to Get Started</h2>
-            <p>Upload one HTML file inside Dynamics 365, or use online in your browser with a Bearer token — no build tools or local install required.</p>
+            <p>Pick either 1-file Web Resource upload inside Dynamics 365, or instant online access from your browser.</p>
           </div>
           <a href="setup/" class="btn">📖 Full Setup Guide →</a>
         </div>
 
         <div class="grid-2">
           <div class="card">
-            <div class="card-icon">📦</div>
-            <h3>1. Single-File All-in-One (Inside Dynamics 365)</h3>
-            <p>Best for makers and teams. Runs inside your environment using your existing Dynamics 365 login — zero tokens or terminal needed.</p>
-            <ol class="card-steps">
-              <li>Download <strong>All-in-One</strong> (<code>dvot_all_in_one.html</code>, 1 compressed file with all tools).</li>
-              <li>Upload as an <strong>HTML Web Resource</strong> in a Solution &amp; Publish.</li>
-              <li>Open its Web Resource URL to launch all tools immediately.</li>
-            </ol>
-            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;">
-              <button type="button" id="btn-card-dl-aio" class="btn btn-sm btn-primary">📦 Download All-in-One (<span id="card-aio-size-lbl">~585 KB</span>)</button>
-              <a class="card-link" style="margin-top:0;" href="setup/#power-platform">Web Resource steps →</a>
+            <div>
+              <div class="card-icon">📦</div>
+              <h3>1. Single-File All-in-One (Inside Dynamics 365)</h3>
+              <p>Best for makers and teams. Runs inside your environment using your existing Dynamics 365 login — zero tokens or CLI needed.</p>
+              <ol class="card-steps">
+                <li>Download <strong>All-in-One</strong> (<code>dvot_all_in_one.html</code>, ~585 KB) from the hero button above.</li>
+                <li>Upload as <strong>1 HTML Web Resource</strong> in a Solution &amp; Publish.</li>
+                <li>Open its Web Resource URL to launch all tools immediately.</li>
+              </ol>
             </div>
+            <a class="card-link" href="setup/#power-platform">Web Resource upload steps →</a>
           </div>
           <div class="card">
-            <div class="card-icon">🌐</div>
-            <h3>2. Use Online with a Bearer Token (Zero Upload)</h3>
-            <p>Best when switching across Dev / UAT / Prod from your browser without uploading anything into Dataverse.</p>
-            <ol class="card-steps">
-              <li>Grab an org-scoped Dataverse <strong>Bearer token</strong> (<a href="setup/#hosted-direct">How to grab a Bearer token →</a>).</li>
-              <li>Click <strong>Launch Online Workbench →</strong> and paste the token — your Environment URL auto-fills from the token.</li>
-              <li>Inspect and query immediately (token stays strictly in tab memory).</li>
-            </ol>
-            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;">
-              <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn btn-sm btn-primary">🌐 Launch Online Workbench →</a>
-              <a class="card-link" style="margin-top:0;" href="setup/#hosted-direct">How to grab a token →</a>
+            <div>
+              <div class="card-icon">🌐</div>
+              <h3>2. Use Online with a Bearer Token (Zero Upload)</h3>
+              <p>Best when switching across Dev / UAT / Prod from your browser without uploading anything into Dataverse.</p>
+              <ol class="card-steps">
+                <li>Click <strong>Launch Online Workbench →</strong> above to open the connection popup.</li>
+                <li>Paste an org-scoped Bearer token (follow the guide inside the popup).</li>
+                <li>Your Environment URL auto-fills from the token so you can start right away.</li>
+              </ol>
             </div>
+            <a class="card-link" href="setup/#hosted-direct">Online setup guide →</a>
           </div>
         </div>
 
         <div class="pro-code-note">
-          <span>👩‍💻 <strong>Pro-Code &amp; Tool Developers:</strong> Need local repo development, multi-env <code>dev-server</code> profiles, <code>clientSecret</code> auth, or CLI auto-refresh?</span>
+          <span>👩‍💻 <strong>Pro-Code &amp; Tool Developers:</strong> Need local repo authoring, multi-env <code>dev-server</code> profiles, <code>clientSecret</code> auth, or CLI auto-refresh?</span>
           <a href="setup/#hosted-proxy" style="font-weight:600;">Pro-Code Local Proxy &amp; Dev Setup Guide →</a>
         </div>
       </div>
@@ -1745,7 +471,7 @@
         <div class="section-head">
           <div>
             <h2>Frequently Asked Questions</h2>
-            <p>How Dataverse Open Tools works across Dynamics 365 Web Resources and online browsers.</p>
+            <p>Quick answers on architecture, security, and deployment.</p>
           </div>
         </div>
         <div class="faq-grid">
@@ -1755,23 +481,15 @@
           </article>
           <article class="faq-item">
             <h3>Are Dataverse credentials or OAuth tokens stored in the browser?</h3>
-            <p>No. Inside Dynamics 365, the workbench uses your active browser session. When using Direct Token online, any pasted Bearer token (including optional <code>api.powerplatform.com</code> tokens) stays strictly in page RAM and clears as soon as the tab closes — never saved to browser storage.</p>
+            <p>No. Inside Dynamics 365, the workbench uses your active browser session. When connecting online via Direct Token, any pasted Bearer token stays strictly in tab RAM and clears as soon as the tab closes.</p>
           </article>
           <article class="faq-item">
             <h3>How do Zero Trust and Safe Mode protect production Dataverse environments?</h3>
-            <p>The Host Security Gateway intercepts every tool <code>fetch()</code> call in the browser — requiring explicit approval on every read &amp; write in <strong>Zero Trust</strong>, or on writes in <strong>Safe Mode</strong>. (Pro-code local proxy setups can also lock <code>readOnly: true</code> server-side.)</p>
+            <p>The Host Security Gateway intercepts every tool <code>fetch()</code> call in the browser — requiring explicit approval on every read &amp; write in <strong>Zero Trust</strong>, or on writes in <strong>Safe Mode</strong>.</p>
           </article>
           <article class="faq-item">
-            <h3>How do I deploy within Dataverse's 5 MB Web Resource limit?</h3>
-            <p>All tools are gzip-compressed inside the single <strong>All-in-One</strong> Web Resource (<code>dvot_all_in_one.html</code>) at only <strong>~585 KB</strong> (~11% of 5 MB) — one upload, zero prefix configuration.</p>
-          </article>
-          <article class="faq-item">
-            <h3>Do I need a local server or CLI to run online?</h3>
-            <p>No. On <code>dataverseopentools.github.io</code>, you can paste a Bearer token directly in the <strong>Direct Token</strong> popup (including from browser-based Azure Cloud Shell — <a href="setup/#hosted-direct">see how to grab a token →</a>). A <a href="setup/#hosted-proxy">local proxy</a> is only needed for optional pro-code workflows.</p>
-          </article>
-          <article class="faq-item">
-            <h3>Can I still download only a single tool or a custom subset?</h3>
-            <p>Yes. Click <strong>⬇ Save</strong> on any tool card to download a standalone tool file, or expand the <a href="#custom-bundle-details">Custom Bundle Builder</a> below the tools grid to package only selected tools.</p>
+            <h3>Can I still download a single tool or custom subset?</h3>
+            <p>Yes. Visit the <a href="tools/">Tools page</a> to save any individual HTML tool file or expand the optional Custom Bundle Builder at the bottom of the catalog.</p>
           </article>
         </div>
       </div>
@@ -1782,6 +500,7 @@
     <div class="container footer-inner">
       <div>⚡ <strong>Dataverse Open Tools</strong> · Zero-trust open workbench for Dataverse</div>
       <div class="footer-links">
+        <a href="tools/">All Tools</a>
         <a href="setup/">Setup &amp; Usage Guide</a>
         <a href="guides/">All Tool Guides</a>
         <a href="updates/">Check for Updates</a>
@@ -1794,9 +513,10 @@
     </div>
   </footer>
 
+  <script src="data/search-index.js"></script>
+  <script src="data/bundle.js"></script>
   <script>
     let HOST_SIZE_BYTES = 236255;
-    const DATAVERSE_DEFAULT_WR_LIMIT = 5 * 1024 * 1024;
     const CORE_BASE = (() => {
       const qp = new URLSearchParams(location.search).get('core');
       if (qp) return qp.replace(/\/+$/, '');
@@ -1812,627 +532,78 @@
       el.setAttribute('href', coreUrl(el.dataset.coreHref));
     });
 
-    let TOOLS = [
-      { id: 'fetchxml-playground', file: 'tools/dvot_fetchxml.html', name: 'FetchXML Runner', icon: '🔍', category: 'Query', version: '1.2.0', sizeBytes: 20541, description: 'Execute FetchXML queries (with paging-cookie pagination, aggregates, $batch fallback, XML formatting, JS/Xrm snippets, and CSV/JSON export).' },
-      { id: 'advanced-find', file: 'tools/dvot_advancedfind.html', name: 'Advanced Find', icon: '🔎', category: 'Query', version: '3.1.0', sizeBytes: 138890, description: 'Modern OOTB-style Advanced Find for Dataverse: unified filter & related-table tree, Group AND/OR checkboxes, Does-Not-Have-Related shortcut, Edit Columns reordering, System/Personal View Save/Save As/Delete, full-width Results grid with total count, Recent history, CSV Labels/Raw IDs, and toggleable FetchXML Advanced mode.' },
-      { id: 'webapi-playground', file: 'tools/dvot_webapi.html', name: 'OData Web API', icon: '🌐', category: 'Query', version: '1.0.0', sizeBytes: 18664, description: 'Execute GET, POST, PATCH, PUT, and DELETE Dataverse OData Web API requests with custom headers, JSON body editor, @odata.nextLink paging, JS/C# code snippets, and CSV/JSON export.' },
-      { id: 'powerplatform-api', file: 'tools/dvot_powerplatformapi.html', name: 'Power Platform API', icon: '☁️', category: 'Query', version: '1.0.0', sizeBytes: 47606, description: 'Test modern Microsoft Power Platform REST API endpoints (api.powerplatform.com) using a pasted Bearer token (e.g. pac auth token): cloudFlows, flowRuns, flowActions, Environments, Connections, Governance, AppManagement, and Licensing.' },
-      { id: 'sql-playground', file: 'tools/dvot_sql.html', name: 'SQL Query', icon: '🗄️', category: 'Query', version: '1.0.0', sizeBytes: 27994, description: 'Execute read-only T-SQL SELECT queries via Dataverse Web API (?sql=), auto-resolve FROM tables, expand SELECT * from metadata, follow @odata.nextLink paging, generate snippets, and export CSV/JSON.' },
-      { id: 'schema-browser', file: 'tools/dvot_schemabrowser.html', name: 'Schema Browser', icon: '📖', category: 'Metadata', version: '1.1.0', sizeBytes: 21232, description: 'Explore Dataverse EntityDefinitions, columns, OptionSet integer mappings, relationships, keys, and Global Option Sets.' },
-      { id: 'erd-visualizer', file: 'tools/dvot_erd.html', name: 'ERD Visualizer', icon: '📐', category: 'Metadata', version: '1.0.0', sizeBytes: 11026, description: 'Select Dataverse tables to render an interactive pure-SVG Entity-Relationship diagram (1:N, N:1, N:N), export SVG, or copy Mermaid erDiagram.' },
-      { id: 'plugin-traces', file: 'tools/dvot_plugintraces.html', name: 'Plugin Trace Logs', icon: '📜', category: 'Diagnostics', version: '1.1.0', sizeBytes: 13886, description: 'Stream and filter Dataverse plugintracelog entries, trace full correlation cascades by depth, inspect stack traces, and spot slow plugins.' },
-      { id: 'audit-history', file: 'tools/dvot_audithistory.html', name: 'Audit History Explorer', icon: '🕵️', category: 'Diagnostics', version: '1.0.0', sizeBytes: 15335, description: 'Search Dataverse audit logs, run RetrieveRecordChangeHistory on any record, inspect old-vs-new field value diffs via RetrieveAuditDetails, and check which tables have IsAuditEnabled turned on.' },
-      { id: 'access-checker', file: 'tools/dvot_accesschecker.html', name: 'Access Diagnostics', icon: '🛡️', category: 'Security', version: '1.1.0', sizeBytes: 15402, description: 'Diagnose effective record permissions via RetrievePrincipalAccess and inspect Security Roles, Team memberships, and record ownership.' },
-      { id: 'role-matrix', file: 'tools/dvot_rolematrix.html', name: 'Role Matrix', icon: '🎭', category: 'Security', version: '1.0.0', sizeBytes: 8470, description: 'Compare Dataverse Security Role table privileges side-by-side (Create, Read, Write, Delete, Append, Assign, Share) and export security audit CSVs.' },
-      { id: 'field-security', file: 'tools/dvot_fieldsecurity.html', name: 'Column Security Profiles', icon: '🔐', category: 'Security', version: '1.0.0', sizeBytes: 12989, description: 'Compare Field Level Security permissions (Read / Create / Update) across Column Security Profiles, discover secured columns (IsSecured eq true), edit permissions, and inspect assigned users & teams.' },
-      { id: 'bu-queues', file: 'tools/dvot_buqueues.html', name: 'BU & Queue Explorer', icon: '🏢', category: 'Security', version: '1.0.0', sizeBytes: 16503, description: 'Visualize Business Unit hierarchy trees, default teams & divisions, plus inspect Public/Private Queues, email routing, and queue members.' },
-      { id: 'solution-layers', file: 'tools/dvot_solutionlayers.html', name: 'Solution Layers', icon: '📦', category: 'Solutions', version: '1.1.0', sizeBytes: 14973, description: 'Inspect managed vs Active unmanaged solution component layers (msdyn_componentlayer) and diagnose delete blockers via RetrieveDependenciesForDelete.' },
-      { id: 'solution-inspector', file: 'tools/dvot_solutioninspector.html', name: 'Solution Inspector & History', icon: '📦', category: 'Solutions', version: '1.0.0', sizeBytes: 13606, description: 'Browse Dataverse Solutions, inspect Solution Components, run RetrieveMissingDependencies, audit Solution History / ImportJobs, and trigger ExportSolution ZIP downloads.' },
-      { id: 'env-vars', file: 'tools/dvot_envvars.html', name: 'Environment Variables', icon: '⚙️', category: 'Configuration', version: '1.1.0', sizeBytes: 12195, description: 'Inspect Default vs Current Environment Variable values, validate JSON configs, spot missing values, and safely update overrides.' },
-      { id: 'user-settings', file: 'tools/dvot_usersettings.html', name: 'User Settings & Views', icon: '👤', category: 'Configuration', version: '1.0.0', sizeBytes: 21382, description: 'Inspect and bulk-update User Settings (paging limit, timezone, UI language) and manage or reassign user-owned Personal Views and Personal Dashboards.' },
-      { id: 'personal-views', file: 'tools/dvot_personalviews.html', name: 'Personal Views', icon: '🔭', category: 'Configuration', version: '1.0.0', sizeBytes: 103969, description: 'Discover, run FetchXML + LayoutXML, edit XML, manage sharing (GrantAccess/RevokeAccess), reassign, clone to users, or promote personal views, charts, and dashboards to System Views across all enabled users.' },
-      { id: 'app-sitemap', file: 'tools/dvot_appsitemap.html', name: 'App & Sitemap Auditor', icon: '🗺️', category: 'Configuration', version: '1.0.0', sizeBytes: 10320, description: 'Inspect Model-Driven Apps (appmodules), assigned Security Roles, app components, and parsed SiteMap XML navigation trees (Area → Group → SubArea & privileges).' },
-      { id: 'record-inspector', file: 'tools/dvot_recordinspector.html', name: 'Record Inspector', icon: '🔎', category: 'Data', version: '1.0.0', sizeBytes: 13710, description: 'Inspect all fields (including hidden attributes) on any Dataverse record by pasting a URL or GUID, edit updatable values, or jump to Access Diagnostics.' },
-      { id: 'bulk-ops', file: 'tools/dvot_bulkops.html', name: 'Bulk Operations', icon: '♻️', category: 'Data', version: '1.0.0', sizeBytes: 10957, description: 'Preview records with FetchXML and execute throttled bulk PATCH, state activation/deactivation, or DELETE operations safely under Host Security Gateway.' },
-      { id: 'data-importer', file: 'tools/dvot_dataimporter.html', name: 'CSV / JSON Data Importer', icon: '📤', category: 'Data', version: '1.0.0', sizeBytes: 15734, description: 'Load a CSV or JSON file, map columns to Dataverse attributes (with Lookup @odata.bind wrapping, boolean/number parsing, and Alternate Key upserts), dry-run validate, and execute throttled creates or updates.' },
-      { id: 'row-counter', file: 'tools/dvot_rowcounter.html', name: 'Row Counter', icon: '📊', category: 'Data', version: '1.0.0', sizeBytes: 49607, description: 'Count records across Dataverse tables (Total, Active, Inactive, Custom Filter) with HTTP headers inspection & CSV export.' },
-      { id: 'storage-analyzer', file: 'tools/dvot_storage.html', name: 'Storage Analyzer', icon: '💾', category: 'Data', version: '1.0.0', sizeBytes: 6393, description: 'Identify Dataverse log and file storage bloat across AsyncOperations, Plugin Traces, Audits, Notes/Attachments, and Bulk Delete jobs.' },
-      { id: 'dup-rules', file: 'tools/dvot_duprules.html', name: 'Duplicate Rules Auditor', icon: '👯', category: 'Data', version: '1.0.0', sizeBytes: 14289, description: 'Inspect all Dataverse Duplicate Detection Rules, match conditions, operator parameters, case-sensitivity, and test records via RetrieveDuplicates.' },
-      { id: 'table-map', file: 'tools/dvot_tablemap.html', name: 'Table Automation Map', icon: '⚡', category: 'Diagnostics', version: '1.0.0', sizeBytes: 10200, description: 'Unified view of every Plugin Step, Business Rule, Classic Workflow, Business Process Flow, Cloud Flow trigger, and Bound Custom API on any Dataverse table.' },
-      { id: 'process-chain', file: 'tools/dvot_processchain.html', name: 'Process Cascade Tracer', icon: '🕸️', category: 'Diagnostics', version: '1.1.0', sizeBytes: 61238, description: 'Trace multi-hop automation chains across Cloud Flows, Plugins, Webhooks, Classic Workflows, and Business Rules with an interactive Flowchart, Cascade Tree, Edge Table, and loop detection.' },
-      { id: 'env-timeline', file: 'tools/dvot_envtimeline.html', name: 'Environment Timeline', icon: '🕒', category: 'Diagnostics', version: '1.0.0', sizeBytes: 161523, description: 'Unified chronological activity and event timeline across Dataverse: Audits, Plugin Traces, Flow Runs, System Jobs, Solution Operations, and Sync Logs.' },
-      { id: 'team-changes', file: 'tools/dvot_teamchanges.html', name: 'Team Change Radar', icon: '📡', category: 'Diagnostics', version: '1.0.0', sizeBytes: 53946, description: 'Track who modified which Dataverse components in a shared Dev environment, flag multi-solution collisions and Default-Solution orphans, inspect Dev x Component matrices, and drill into layer stacks & audit trails.' },
-      { id: 'flow-calendar', file: 'tools/dvot_flowcalendar.html', name: 'Flow Calendar', icon: '📅', category: 'Flow', version: '1.0.0', sizeBytes: 69456, description: 'Visualise Power Automate cloud flow run history across a 7-day hourly timeline with response headers inspection.' },
-      { id: 'flow-schedules', file: 'tools/dvot_flowschedules.html', name: 'Scheduled Flows', icon: '⏰', category: 'Flow', version: '1.1.0', sizeBytes: 51634, description: 'List all Scheduled Power Automate Cloud Flows by Solution with decoded recurrence timing, time zone, state, and a chronological Timeline view of upcoming runs.' },
-      { id: 'flow-state-diff', file: 'tools/dvot_flowstatediff.html', name: 'Flow State Diff', icon: '⚖️', category: 'Flow', version: '1.0.0', sizeBytes: 54340, description: 'Snapshot Cloud Flow states before deployment and run a 3-pass semantic diff (Turned Off, Turned On, Renamed, Replaced Same-Name, Added, Removed) against live Dataverse or timestamped JSON backups.' },
-      { id: 'flow-codeview', file: 'tools/dvot_flowcodeview.html', name: 'Flow CodeView Reader', icon: '🧬', category: 'Flow', version: '1.0.0', sizeBytes: 84022, description: 'Decode Cloud Flow clientdata or Peek-Code JSON into a readable action tree by resolving OptionSet integer codes to labels and GUIDs to actual Dataverse record names.' },
-      { id: 'conn-refs', file: 'tools/dvot_connrefs.html', name: 'Connection Audit', icon: '🔗', category: 'Flow', version: '1.0.0', sizeBytes: 8094, description: 'Audit Connection References, map which Cloud Flows depend on each connection, and flag disconnected references or turned-off flows.' },
-      { id: 'plugin-manager', file: 'tools/dvot_plugins.html', name: 'Plugin Step Manager', icon: '🧩', category: 'Extensibility', version: '1.0.0', sizeBytes: 10148, description: 'Browse registered Plugin Assemblies, Types, SDK Message Processing Steps, and Pre/Post Images, with 1-click step Enable/Disable.' },
-      { id: 'custom-api', file: 'tools/dvot_customapi.html', name: 'Custom API & Action Runner', icon: '🧰', category: 'Extensibility', version: '1.0.0', sizeBytes: 14456, description: 'Browse Custom APIs (with Request Parameters, Response Properties & linked Plugin Types) and Classic Actions, auto-build inputs, execute GET/POST requests, and copy snippets.' },
-      { id: 'webhook-inspector', file: 'tools/dvot_webhooks.html', name: 'Webhook Inspector', icon: '🪝', category: 'Extensibility', version: '1.1.0', sizeBytes: 11600, description: 'Inspect Dataverse Service Endpoints and Webhooks, linked SDK Message Processing Steps, recent Async delivery failures, and build sample RemoteExecutionContext payloads.' },
-      { id: 'wr-code-search', file: 'tools/dvot_wrsearch.html', name: 'Web Resource Search', icon: '💻', category: 'Extensibility', version: '1.0.0', sizeBytes: 18314, description: 'Decode and full-text / regex search across all JavaScript, HTML, CSS, XML, and ResX Web Resources to spot legacy Xrm.Page calls, hardcoded URLs/GUIDs, or field usage.' },
-      { id: 'wr-manager', file: 'tools/dvot_wrmanager.html', name: 'Web Resource Manager', icon: '🗂️', category: 'Extensibility', version: '1.0.0', sizeBytes: 51055, description: 'Browse Dataverse Web Resources in a virtual folder tree, edit code inline or upload local files, preview images/SVGs, compare diffs, add to solutions, publish via PublishXml, and delete.' },
-      { id: 'ribbon-inspector', file: 'tools/dvot_ribbon.html', name: 'Command Bar & Ribbon', icon: '🎀', category: 'Extensibility', version: '1.0.0', sizeBytes: 17647, description: 'Inspect Modern Command Bar buttons (appactions Power Fx & JavaScript) and Classic RibbonDiffXml diffs (ribbondiffs) per table.' },
-      { id: 'form-view', file: 'tools/dvot_formview.html', name: 'Form & View XML', icon: '📋', category: 'Metadata', version: '1.0.0', sizeBytes: 11191, description: 'Audit FormXML JavaScript libraries, OnLoad/OnSave/OnChange handlers, tabs & fields, plus SavedQuery view layouts and FetchXML.' },
-      { id: 'label-explorer', file: 'tools/dvot_labels.html', name: 'Label Explorer', icon: '🌍', category: 'Metadata', version: '1.0.0', sizeBytes: 6767, description: 'Inspect localized Display Labels across all provisioned Dataverse languages (RetrieveProvisionedLanguages) for Tables and Columns, and export translation CSVs.' }
-    ];
-
-    let activeCat = 'All';
-    let searchQuery = '';
-    const selectedIds = new Set();
-    const htmlCache = new Map();
-
-    function formatBytes(bytes) {
-      const n = Number(bytes) || 0;
-      if (n < 1024) return `${n} B`;
-      if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
-      return `${(n / (1024 * 1024)).toFixed(2)} MB`;
-    }
-
-    function isIncludeHostEnabled() {
-      const el = document.getElementById('chk-include-host');
-      return el ? el.checked : true;
-    }
-
-    function isBundleGzipEnabled() {
-      const el = document.getElementById('chk-bundle-gzip');
-      return el ? el.checked : true;
-    }
-
-    function estimateBundleBytes(items, includeHost = isIncludeHostEnabled()) {
-      if (!items.length) return 0;
-      const raw = items.reduce((s, t) => s + (t.sizeBytes || 0), 0);
-      if (isBundleGzipEnabled()) {
-        const payloadBytes = Math.round(raw * 0.242) + (includeHost ? 42500 : 4500);
-        return payloadBytes;
-      }
-      const rawPayload = Math.round(raw * 0.805) + (includeHost ? 200 : 1500);
-      const minHostBytes = Math.round(HOST_SIZE_BYTES * 0.735);
-      return includeHost ? (minHostBytes + rawPayload) : rawPayload;
-    }
-
-    const _JS_REGEX_KW = new Set(['return', 'throw', 'case', 'delete', 'void', 'typeof', 'in', 'of', 'instanceof', 'new', 'await', 'yield', 'else', 'do']);
-    const _JS_CTRL_KW = new Set(['if', 'while', 'for', 'with']);
-    const _JS_ASI_KW = new Set(['return', 'throw', 'break', 'continue', 'yield']);
-
-    function _minifyCss(css) {
-      let out = '';
-      for (let i = 0, n = css.length; i < n;) {
-        const ch = css[i];
-        if (ch === '/' && css[i + 1] === '*') {
-          i += 2;
-          while (i < n && !(css[i] === '*' && css[i + 1] === '/')) i++;
-          i += 2; continue;
-        }
-        if (ch === '\'' || ch === '"') {
-          const q = ch; let s = q; i++;
-          while (i < n) { const c = css[i++]; s += c; if (c === '\\' && i < n) s += css[i++]; else if (c === q) break; }
-          out += s; continue;
-        }
-        if (/\s/.test(ch)) {
-          while (i < n && /\s/.test(css[i])) i++;
-          const prev = out[out.length - 1] || '', next = css[i] || '';
-          if (!out.length || !next || '{}:;,'.includes(prev) || '{}:;,'.includes(next)) continue;
-          out += ' '; continue;
-        }
-        if (ch === '}' && out.endsWith(';')) out = out.slice(0, -1);
-        out += ch; i++;
-      }
-      return out.trim();
-    }
-
-    function _minifyJsSeg(code, start, out, stopOnBrace) {
-      const n = code.length;
-      let i = start, prevKind = 'start', lastPunct = '', braceDepth = 0;
-      const parenStack = [];
-      const isIdCh = c => /[A-Za-z0-9_$\u0080-\uffff]/.test(c);
-      while (i < n) {
-        const ch = code[i], next = code[i + 1];
-        if (stopOnBrace && ch === '}' && braceDepth === 0) return i;
-        if (ch === '/' && next === '/') { i += 2; while (i < n && code[i] !== '\n') i++; continue; }
-        if (ch === '/' && next === '*') { i += 2; while (i < n && !(code[i] === '*' && code[i + 1] === '/')) i++; i += 2; continue; }
-        if (ch === '\'' || ch === '"') {
-          const q = ch; out.push(q); i++;
-          while (i < n) { const c = code[i++]; out.push(c); if (c === '\\' && i < n) out.push(code[i++]); else if (c === q) break; }
-          prevKind = 'str'; lastPunct = ch; continue;
-        }
-        if (ch === '`') {
-          out.push('`'); i++;
-          while (i < n) {
-            const c = code[i++]; out.push(c);
-            if (c === '\\' && i < n) { out.push(code[i++]); continue; }
-            if (c === '$' && code[i] === '{') {
-              out.push('{'); i = _minifyJsSeg(code, i + 1, out, true);
-              if (code[i] === '}') { out.push('}'); i++; }
-              continue;
-            }
-            if (c === '`') break;
-          }
-          prevKind = 'str'; lastPunct = '`'; continue;
-        }
-        if (ch === '/') {
-          const isRegex = prevKind === 'start' || prevKind === 'punct' || prevKind === 'regexKw' || prevKind === 'asiKw' ||
-            (prevKind === 'close' && lastPunct === ')' && parenStack._lastCtrl === true);
-          if (isRegex) {
-            out.push('/'); i++; let inClass = false;
-            while (i < n) {
-              const c = code[i++]; out.push(c);
-              if (c === '\\' && i < n) { out.push(code[i++]); continue; }
-              if (c === '[') inClass = true; else if (c === ']') inClass = false;
-              else if (c === '/' && !inClass) break;
-              if (c === '\n') break;
-            }
-            while (i < n && /[gimsuvy]/.test(code[i])) out.push(code[i++]);
-            prevKind = 'str'; lastPunct = '/'; continue;
-          }
-        }
-        if (/\s/.test(ch)) {
-          let hasNl = false;
-          while (i < n && /\s/.test(code[i])) { if (code[i++] === '\n') hasNl = true; }
-          if (!out.length || i >= n) continue;
-          const lastCh = out[out.length - 1], nextCh = code[i];
-          if (hasNl) {
-            const safeJoin = prevKind !== 'asiKw' && (';,{([?:='.includes(lastCh) || '}),;]'.includes(nextCh));
-            if (!safeJoin) { out.push('\n'); continue; }
-          }
-          if ((isIdCh(lastCh) && isIdCh(nextCh)) || (lastCh === '+' && nextCh === '+') || (lastCh === '-' && nextCh === '-')) out.push(' ');
-          continue;
-        }
-        if (isIdCh(ch) && !/[0-9]/.test(ch)) {
-          let w = ''; while (i < n && isIdCh(code[i])) w += code[i++];
-          out.push(w); lastPunct = '';
-          prevKind = _JS_ASI_KW.has(w) ? 'asiKw' : (_JS_REGEX_KW.has(w) ? 'regexKw' : (_JS_CTRL_KW.has(w) ? 'ctrlKw' : 'id'));
-          continue;
-        }
-        if (/[0-9]/.test(ch) || (ch === '.' && /[0-9]/.test(next))) {
-          let num = '';
-          while (i < n && /[0-9a-fA-FxXoObBn._eE]/.test(code[i])) {
-            num += ((code[i] === 'e' || code[i] === 'E') && (code[i + 1] === '+' || code[i + 1] === '-')) ? code[i++] + code[i++] : code[i++];
-          }
-          out.push(num); lastPunct = ''; prevKind = 'num'; continue;
-        }
-        if ((ch === '+' && next === '+') || (ch === '-' && next === '-')) {
-          out.push(ch, next); i += 2;
-          prevKind = (prevKind === 'id' || prevKind === 'close' || prevKind === 'postfix') ? 'postfix' : 'punct';
-          lastPunct = ch + next; continue;
-        }
-        if (stopOnBrace) { if (ch === '{') braceDepth++; else if (ch === '}') braceDepth--; }
-        if (ch === '(') parenStack.push(prevKind === 'ctrlKw');
-        if (ch === ')') parenStack._lastCtrl = parenStack.length ? parenStack.pop() : false;
-        out.push(ch); i++; lastPunct = ch;
-        prevKind = (ch === ')' || ch === ']') ? 'close' : 'punct';
-      }
-      return i;
-    }
-
-    function minifyHtmlDoc(html) {
-      const src = String(html || ''), parts = [];
-      let last = 0, m;
-      const tagRx = new RegExp('<(style|script|pre|textarea)\\b([^>]*)>([\\s\\S]*?)<\\/\\1>', 'gi');
-      const compactMarkup = s => s
-        .replace(/<!--(?!\s*DVOT_)[\s\S]*?-->/g, '')
-        .replace(/^[ \t]+/gm, '')
-        .replace(/>\s*\n+\s*</g, '><')
-        .replace(/\n{2,}/g, '\n');
-      while ((m = tagRx.exec(src))) {
-        if (m.index > last) parts.push(compactMarkup(src.slice(last, m.index)));
-        const tag = m[1].toLowerCase(), attrs = m[2] || '', inner = m[3] || '';
-        if (tag === 'style') parts.push(`<style${attrs}>${_minifyCss(inner)}</style>`);
-        else if (tag === 'script') {
-          let body = inner;
-          if (/application\/json/i.test(attrs)) { try { body = JSON.stringify(JSON.parse(inner)); } catch { body = inner.trim(); } }
-          else {
-            const jsOut = []; _minifyJsSeg(inner, 0, jsOut, false);
-            body = jsOut.join('').replace(/(const\s+SHARED_TOOL_CSS\s*=\s*`)([\s\S]*?)(`;)/, (_, p1, cssText, p3) => `${p1}${_minifyCss(cssText)}${p3}`);
-          }
-          parts.push(`<script${attrs}>${body}</` + 'script>');
-        } else parts.push(m[0]);
-        last = m.index + m[0].length;
-      }
-      if (last < src.length) parts.push(compactMarkup(src.slice(last)));
-      return parts.join('').trim();
-    }
-
-    const _B91_ALPHA = (() => {
-      let s = '';
-      for (let c = 33; c <= 126; c++) if (c !== 38 && c !== 60 && c !== 62) s += String.fromCharCode(c);
-      return s;
-    })();
-
-    function encodeBase91(bytes) {
-      const out = [];
-      let b = 0, n = 0;
-      for (let i = 0; i < bytes.length; i++) {
-        b |= bytes[i] << n; n += 8;
-        if (n > 13) {
-          let v = b & 8191;
-          if (v > 88) { b >>= 13; n -= 13; } else { v = b & 16383; b >>= 14; n -= 14; }
-          out.push(_B91_ALPHA[v % 91], _B91_ALPHA[(v / 91) | 0]);
-        }
-      }
-      if (n) {
-        out.push(_B91_ALPHA[b % 91]);
-        if (n > 7 || b > 90) out.push(_B91_ALPHA[(b / 91) | 0]);
-      }
-      return out.join('');
-    }
-
-    async function deflateRawTextToBase91(text) {
-      const cs = new CompressionStream('deflate-raw');
-      const stream = new Blob([new TextEncoder().encode(text)]).stream().pipeThrough(cs);
-      const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
-      return encodeBase91(bytes);
-    }
-
-    function buildSelfExtractingAioHtml(encodedBody) {
-      const endSc = '</' + 'script>';
-      return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Dataverse Open Tools</title><style>body{margin:0;font-family:Segoe UI,system-ui,sans-serif;background:#1e1e1e;color:#d4d4d4;display:grid;place-items:center;height:100vh;font-size:13px}</style></head><body><div>Loading Dataverse Open Tools...</div><script type="text/plain" id="dvopentools-bundle">DVOTAIO1\n${encodedBody}${endSc}<script>(async()=>{let B='';for(let c=33;c<=126;c++)if(c!==38&&c!==60&&c!==62)B+=String.fromCharCode(c);const D=new Int8Array(128).fill(-1);for(let i=0;i<91;i++)D[B.charCodeAt(i)]=i;const s=document.getElementById('dvopentools-bundle').textContent,r=s.slice(s.indexOf('\\n')+1),o=[];let v=-1,b=0,n=0;for(let i=0;i<r.length;i++){const k=r.charCodeAt(i),c=k<128?D[k]:-1;if(c<0)continue;if(v<0)v=c;else{v+=c*91;b|=v<<n;n+=(v&8191)>88?13:14;do{o.push(b&255);b>>=8;n-=8}while(n>7);v=-1}}if(v>=0)o.push((b|(v<<n))&255);const j=JSON.parse(await new Response(new Blob([new Uint8Array(o)]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()),t='<script type="application/json" id="dvopentools-bundle">'+JSON.stringify({bundleVersion:1,tools:j.t}).replace(/</g,'\\\\u003c')+'${endSc}',x=j.h.includes('<!-- DVOT_ALL_IN_ONE_BUNDLE_SLOT -->')?j.h.replace('<!-- DVOT_ALL_IN_ONE_BUNDLE_SLOT -->',()=>t):j.h.replace(new RegExp('<\\\\/body>','i'),()=>t+'</body>');document.open();document.write(x);document.close()})().catch(e=>{document.body.textContent='Failed to load Dataverse Open Tools: '+(e?.message||e)})${endSc}</body></html>\n`;
-    }
-
-    function getFilteredTools() {
-      const q = searchQuery.trim().toLowerCase();
-      return TOOLS.filter(t => {
-        if (activeCat !== 'All' && t.category !== activeCat) return false;
-        if (!q) return true;
-        return `${t.name} ${t.category} ${t.description} ${t.file}`.toLowerCase().includes(q);
-      });
-    }
+    let TOOLS = (Array.isArray(window.__DVOT_TOOLS) ? window.__DVOT_TOOLS : []).map(t => ({
+      id: t.id,
+      file: 'tools/dvot_' + t.id.replace(/-/g, '') + '.html',
+      name: t.name,
+      icon: t.icon || '🔧',
+      category: t.category || 'General',
+      version: '1.0.0',
+      sizeBytes: 0,
+      description: t.description || ''
+    }));
 
     function esc(s) {
       return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function renderCategories() {
-      const cats = ['All', ...new Set(TOOLS.map(t => t.category))];
-      const el = document.getElementById('cat-pills');
-      el.innerHTML = cats.map(c => {
-        const count = c === 'All' ? TOOLS.length : TOOLS.filter(t => t.category === c).length;
-        return `<button class="cat-pill${c === activeCat ? ' active' : ''}" data-cat="${esc(c)}">${esc(c)} (${count})</button>`;
-      }).join('');
-      el.querySelectorAll('.cat-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeCat = btn.dataset.cat;
-          renderCategories();
-          renderTools();
-        });
-      });
-    }
-
-    function renderBundleBar() {
-      const selected = TOOLS.filter(t => selectedIds.has(t.id));
-      const incHost = isIncludeHostEnabled();
-      const estSel = estimateBundleBytes(selected, incHost);
-      const estAll = estimateBundleBytes(TOOLS, incHost);
-      const estAllInOne = estimateBundleBytes(TOOLS, true);
-
-      document.getElementById('host-size-lbl').textContent = formatBytes(HOST_SIZE_BYTES);
-      for (const id of ['all-in-one-size-lbl', 'hero-aio-size-lbl', 'card-aio-size-lbl']) {
-        const el = document.getElementById(id);
-        if (el) el.textContent = `~${formatBytes(estAllInOne)}`;
+    function updateHeroStats() {
+      const count = TOOLS.length || 42;
+      const tc = document.getElementById('tools-count');
+      const hc = document.getElementById('hero-tools-count');
+      if (tc) tc.textContent = String(count);
+      if (hc) hc.textContent = String(count);
+      const hasSizes = TOOLS.some(t => t.sizeBytes > 0);
+      if (hasSizes && window.DVOTBundle) {
+        const est = window.DVOTBundle.estimateBundleBytes(TOOLS, true, true, HOST_SIZE_BYTES);
+        const lbl = document.getElementById('hero-aio-size-lbl');
+        if (lbl) lbl.textContent = '~' + window.DVOTBundle.formatBytes(est);
       }
-      const allModeLbl = document.getElementById('btn-all-mode-lbl');
-      if (allModeLbl) allModeLbl.textContent = incHost ? 'Download All-in-One' : 'Download Complete Bundle';
-      document.getElementById('all-count').textContent = String(TOOLS.length);
-      document.getElementById('all-size-lbl').textContent = `~${formatBytes(estAll)}`;
-      document.getElementById('btn-sel-size').textContent = selected.length ? `~${formatBytes(estSel)}` : '0 KB';
-
-      const pill = document.getElementById('bundle-size-pill');
-      const pct = Math.min(100, (estSel / DATAVERSE_DEFAULT_WR_LIMIT) * 100);
-      pill.textContent = selected.length
-        ? `${selected.length} / ${TOOLS.length} selected · Est. ${formatBytes(estSel)} (${pct.toFixed(1)}% of 5 MB limit)`
-        : `0 / ${TOOLS.length} selected · All ${TOOLS.length} total: ~${formatBytes(estAll)}`;
-      pill.classList.toggle('warn', estSel > DATAVERSE_DEFAULT_WR_LIMIT * 0.9);
-
-      const fill = document.getElementById('bundle-meter-fill');
-      fill.style.width = `${pct.toFixed(1)}%`;
-      fill.style.background = estSel > DATAVERSE_DEFAULT_WR_LIMIT ? '#dc2626' : (estSel > DATAVERSE_DEFAULT_WR_LIMIT * 0.8 ? '#d97706' : 'var(--brand)');
-
-      document.getElementById('btn-dl-selected').disabled = selected.length === 0;
     }
 
-    function renderTools() {
-      const filtered = getFilteredTools();
-
-      document.getElementById('tools-count').textContent = String(TOOLS.length);
-      const heroCountEl = document.getElementById('hero-tools-count');
-      if (heroCountEl) heroCountEl.textContent = String(TOOLS.length);
-      const grid = document.getElementById('tools-grid');
-      if (!filtered.length) {
-        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--text-sec);">No tools match your filter.</div>';
-        renderBundleBar();
-        return;
-      }
-      grid.innerHTML = filtered.map(t => {
-        const isSel = selectedIds.has(t.id);
-        const fileName = t.file.replace('tools/', '');
-        const sizeLbl = formatBytes(t.sizeBytes);
-        return `
-        <article class="tool-card${isSel ? ' selected' : ''}">
-          <div>
-            <div class="tool-top">
-              <div class="tool-ico">${t.icon}</div>
-              <div>
-                <div class="tool-title-row">
-                  <span class="tool-title">${esc(t.name)}</span>
-                  <span class="tool-cat">${esc(t.category)}</span>
-                  <span class="tool-size">${esc(sizeLbl)}</span>
-                </div>
-                <p class="tool-desc">${esc(t.description)}</p>
-              </div>
-              <label class="tool-chk-wrap" title="Include in custom tool bundle">
-                <input type="checkbox" class="tool-chk" data-tool-id="${esc(t.id)}"${isSel ? ' checked' : ''} />
-              </label>
-            </div>
-          </div>
-          <div class="tool-foot">
-            <span class="tool-file" title="${esc(t.file)}">${esc(fileName)} · v${esc(t.version)}</span>
-            <div class="tool-links">
-              <a class="btn btn-sm" href="tools/${encodeURIComponent(t.id)}/" title="Read user guide for ${esc(t.name)}">📖 Guide</a>
-              <a class="btn btn-sm" href="${esc(coreUrl(t.file))}" download="${esc(fileName)}" title="Download single HTML file (${esc(sizeLbl)})">⬇ Save</a>
-              <a class="btn btn-sm btn-primary" href="${esc(coreUrl(`dvot_host.html?tool=${encodeURIComponent(t.id)}`))}">Open →</a>
-            </div>
-          </div>
-        </article>`;
-      }).join('');
-
-      grid.querySelectorAll('.tool-chk').forEach(chk => {
-        chk.addEventListener('change', () => {
-          const id = chk.dataset.toolId;
-          if (chk.checked) selectedIds.add(id);
-          else selectedIds.delete(id);
-          chk.closest('.tool-card')?.classList.toggle('selected', chk.checked);
-          renderBundleBar();
-        });
-      });
-
-      renderBundleBar();
-    }
-
-    function normalizeBundleFilename(raw, fallbackName = 'dvot_bundle_custom') {
-      let clean = String(raw || fallbackName)
-        .trim()
-        .replace(/[^a-zA-Z0-9._-]+/g, '_')
-        .replace(/\.html?$/i, '');
-      if (!clean) clean = fallbackName;
-      if (!clean.toLowerCase().startsWith('dvot_')) clean = 'dvot_' + clean;
-      return `${clean}.html`;
-    }
-
-    async function fetchTextCached(relPath) {
-      if (htmlCache.has(relPath)) return htmlCache.get(relPath);
-      const res = await fetch(coreUrl(relPath), { cache: 'no-store' });
-      if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${relPath}`);
-      const text = await res.text();
-      htmlCache.set(relPath, text);
-      return text;
-    }
-
-    async function fetchToolHtmlText(tool) {
-      return fetchTextCached(tool.file);
-    }
-
-    function triggerBlobDownload(blob, fileName) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = fileName;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
-    }
-
-    async function downloadToolBundle(targetTools, filenameRaw, opts = {}) {
-      if (!targetTools.length) return;
-      const includeHost = opts.includeHost !== undefined ? Boolean(opts.includeHost) : isIncludeHostEnabled();
-      const statusEl = document.getElementById(opts.statusElId || 'bundle-status') || document.getElementById('bundle-status');
-      const dlSelBtn = document.getElementById('btn-dl-selected');
-      const dlAllBtn = document.getElementById('btn-dl-all');
-      const aioBtns = ['btn-hero-dl-aio', 'btn-card-dl-aio', 'btn-dl-all-in-one']
-        .map(id => document.getElementById(id)).filter(Boolean);
-      dlSelBtn.disabled = true;
-      dlAllBtn.disabled = true;
-      aioBtns.forEach(b => { b.disabled = true; });
-      if (statusEl) {
-        statusEl.style.display = 'block';
-        statusEl.className = 'bundle-status';
-        statusEl.textContent = includeHost
-          ? `Fetching host & ${targetTools.length} tool file(s) to build compressed All-in-One Web Resource…`
-          : `Fetching ${targetTools.length} tool file(s) and building bundle…`;
-      }
-
-      try {
-        const hostPromise = includeHost ? fetchTextCached('dvot_host.html') : Promise.resolve('');
-        const [hostSource, bundled] = await Promise.all([
-          hostPromise,
-          Promise.all(targetTools.map(async t => ({
-            id: t.id,
-            wrName: t.file.replace('tools/', ''),
-            html: minifyHtmlDoc(await fetchToolHtmlText(t))
-          })))
-        ]);
-        const hostRaw = includeHost ? minifyHtmlDoc(hostSource) : '';
-
-        const fallbackName = includeHost ? 'dvot_all_in_one_custom' : 'dvot_bundle_custom';
-        const fileName = normalizeBundleFilename(filenameRaw, fallbackName);
-        const wantComp = opts.forceGzip !== undefined ? Boolean(opts.forceGzip) : isBundleGzipEnabled();
-        const canComp = wantComp && typeof CompressionStream !== 'undefined';
-        const createdAt = new Date().toISOString();
-        const bundleTitle = fileName.replace(/\.html$/i, '');
-
-        let outHtml;
-        if (includeHost && !hostRaw.includes('discoverEmbeddedBundleTools')) {
-          throw new Error('Fetched dvot_host.html is an older build without All-in-One unpacking support (wait for dvot GitHub Pages deploy, or uncheck All-in-One to export a bundle).');
-        }
-        if (canComp && includeHost) {
-          const encoded = await deflateRawTextToBase91(JSON.stringify({ h: hostRaw, t: bundled }));
-          outHtml = buildSelfExtractingAioHtml(encoded);
-        } else if (canComp) {
-          const encoded = await deflateRawTextToBase91(JSON.stringify({ tools: bundled }));
-          const scriptTag = `<script type="text/plain" id="dvopentools-bundle">DVOT3\t${bundleTitle}\t${createdAt}\t${bundled.length}\n${encoded}</` + 'script>';
-          const rowsHtml = targetTools.map(t =>
-            `<tr><td>${esc(t.icon)} ${esc(t.name)}</td><td><code>${esc(t.file.replace('tools/', ''))}</code></td><td>${esc(t.category)}</td><td>v${esc(t.version)}</td><td>${esc(formatBytes(t.sizeBytes))}</td></tr>`
-          ).join('\n      ');
-          outHtml = [
-            '<!DOCTYPE html>', '<html lang="en">', '<head>', '  <meta charset="UTF-8">',
-            `  <title>Dataverse Open Tools — Bundled Tool Pack (${bundled.length} tools)</title>`,
-            '  <style>body{font-family:Segoe UI,system-ui,sans-serif;max-width:900px;margin:32px auto;padding:0 16px;color:#1e293b}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left}th{background:#f1f5f9}</style>',
-            '</head>', '<body>',
-            `  <h1>📦 Dataverse Open Tools — Bundled Tool Pack (${bundled.length} tools)</h1>`,
-            '  <p>Upload this single HTML Web Resource alongside independent <code>dvot_host.html</code> (name starting with <code>dvot_</code>), or import it in Host via <strong>Load Tool from File</strong>. <strong>Deflate+Base91 compressed payload</strong> (unpacked automatically by <code>dvot_host.html</code>).</p>',
-            '  <table>', '    <thead><tr><th>Tool</th><th>Source File</th><th>Category</th><th>Version</th><th>Size</th></tr></thead>',
-            `    <tbody>\n      ${rowsHtml}\n    </tbody>`, '  </table>', `  ${scriptTag}`, '</body>', '</html>\n'
-          ].join('\n');
-        } else {
-          const payload = { bundleVersion: 1, name: bundleTitle, createdAt, tools: bundled };
-          const safeJson = JSON.stringify(payload).replace(/</g, '\\u003c');
-          const scriptTag = `<script type="application/json" id="dvopentools-bundle">${safeJson}</` + 'script>';
-          if (includeHost) {
-            const slotMarker = '<!-- DVOT_ALL_IN_ONE_BUNDLE_SLOT -->';
-            if (hostRaw.includes(slotMarker)) outHtml = hostRaw.replace(slotMarker, () => scriptTag);
-            else {
-              const bodyIdx = hostRaw.lastIndexOf('</body>');
-              outHtml = bodyIdx >= 0 ? `${hostRaw.slice(0, bodyIdx)}  ${scriptTag}\n${hostRaw.slice(bodyIdx)}` : `${hostRaw}\n${scriptTag}\n`;
+    document.getElementById('btn-hero-dl-aio')?.addEventListener('click', async () => {
+      const statusEl = document.getElementById('hero-aio-status');
+      const btnEl = document.getElementById('btn-hero-dl-aio');
+      if (!TOOLS.some(t => t.file && t.sizeBytes > 0) && location.protocol !== 'file:') {
+        try {
+          const r = await fetch(coreUrl('tools/manifest.json'), { cache: 'no-store' });
+          if (r.ok) {
+            const list = await r.json();
+            if (Array.isArray(list) && list.length) {
+              TOOLS = list.map(m => ({
+                id: m.id, file: 'tools/' + m.wrName, name: m.name, icon: m.icon || '🔧',
+                category: m.category || 'General', version: m.version || '1.0.0',
+                sizeBytes: m.sizeBytes || 0, description: m.description || ''
+              }));
             }
-          } else {
-            const rowsHtml = targetTools.map(t =>
-              `<tr><td>${esc(t.icon)} ${esc(t.name)}</td><td><code>${esc(t.file.replace('tools/', ''))}</code></td><td>${esc(t.category)}</td><td>v${esc(t.version)}</td><td>${esc(formatBytes(t.sizeBytes))}</td></tr>`
-            ).join('\n      ');
-            outHtml = [
-              '<!DOCTYPE html>', '<html lang="en">', '<head>', '  <meta charset="UTF-8">',
-              `  <title>Dataverse Open Tools — Bundled Tool Pack (${bundled.length} tools)</title>`,
-              '  <style>body{font-family:Segoe UI,system-ui,sans-serif;max-width:900px;margin:32px auto;padding:0 16px;color:#1e293b}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left}th{background:#f1f5f9}</style>',
-              '</head>', '<body>',
-              `  <h1>📦 Dataverse Open Tools — Bundled Tool Pack (${bundled.length} tools)</h1>`,
-              '  <p>Upload this single HTML Web Resource alongside independent <code>dvot_host.html</code> (name starting with <code>dvot_</code>), or import it in Host via <strong>Load Tool from File</strong>.</p>',
-              '  <table>', '    <thead><tr><th>Tool</th><th>Source File</th><th>Category</th><th>Version</th><th>Size</th></tr></thead>',
-              `    <tbody>\n      ${rowsHtml}\n    </tbody>`, '  </table>', `  ${scriptTag}`, '</body>', '</html>\n'
-            ].join('\n');
           }
-        }
-
-        const blob = new Blob([outHtml], { type: 'text/html;charset=utf-8' });
-        triggerBlobDownload(blob, fileName);
-
-        if (statusEl) {
-          statusEl.className = 'bundle-status ok';
-          const modeNote = canComp
-            ? 'deflate+Base91 compressed'
-            : (wantComp ? 'uncompressed (CompressionStream unavailable in this browser)' : 'uncompressed');
-          statusEl.textContent = includeHost
-            ? `Downloaded single All-in-One file ${fileName} (Host + ${bundled.length} tools · actual size: ${formatBytes(blob.size)}, ${modeNote}). Upload as 1 HTML Web Resource in Dataverse (works with any prefix).`
-            : `Downloaded ${fileName} (${bundled.length} tools · actual size: ${formatBytes(blob.size)}, ${modeNote}). Upload alongside slim dvot_host.html or load in Host.`;
-        }
-      } catch (err) {
-        if (statusEl) {
-          statusEl.className = 'bundle-status err';
-          statusEl.textContent = location.protocol === 'file:'
-            ? 'Browser file:// security blocks fetching ./tools/*.html for bundling. Serve via GitHub Pages or dev-server (http://127.0.0.1:8787), or run --build-all-in-one / --build-bundle from dev-server CLI.'
-            : `Bundle build failed: ${err.message}`;
-        }
-      } finally {
-        dlAllBtn.disabled = false;
-        aioBtns.forEach(b => { b.disabled = false; });
-        renderBundleBar();
+        } catch {}
       }
-    }
+      window.DVOTBundle.downloadAllInOneFast({
+        coreUrl,
+        tools: TOOLS,
+        statusEl,
+        disableEls: [btnEl]
+      });
+    });
 
-    async function downloadAllInOneFast(statusElId = 'hero-aio-status') {
-      const statusEl = document.getElementById(statusElId) || document.getElementById('bundle-status');
-      const aioBtns = ['btn-hero-dl-aio', 'btn-card-dl-aio', 'btn-dl-all-in-one']
-        .map(id => document.getElementById(id)).filter(Boolean);
-      aioBtns.forEach(b => { b.disabled = true; });
-      if (statusEl) {
-        statusEl.style.display = 'block';
-        statusEl.className = 'bundle-status';
-        statusEl.textContent = 'Downloading compressed All-in-One file (dvot_all_in_one.html)…';
-      }
-      try {
-        const res = await fetch(coreUrl('dvot_all_in_one.html'), { cache: 'no-store' });
-        if (res.ok) {
-          const text = await res.text();
-          if ((text.includes('discoverEmbeddedBundleTools') || text.includes('DVOTAIO1')) && text.includes('id="dvopentools-bundle"')) {
-            const blob = new Blob([text], { type: 'text/html;charset=utf-8' });
-            triggerBlobDownload(blob, 'dvot_all_in_one.html');
-            if (statusEl) {
-              statusEl.className = 'bundle-status ok';
-              statusEl.textContent = `Downloaded dvot_all_in_one.html (Host + ${TOOLS.length} tools · ${formatBytes(blob.size)}, compressed). Upload as 1 HTML Web Resource in Dataverse.`;
-            }
-            return;
-          }
-        }
-      } catch {} finally {
-        aioBtns.forEach(b => { b.disabled = false; });
-      }
-      return downloadToolBundle(TOOLS, 'dvot_all_in_one', { includeHost: true, forceGzip: true, statusElId });
-    }
-
-    document.getElementById('chk-include-host').addEventListener('change', () => {
-      const inp = document.getElementById('bundle-name');
-      const v = inp.value.trim();
-      if (isIncludeHostEnabled() && (v === '' || v === 'dvot_bundle_custom')) inp.value = 'dvot_all_in_one_custom';
-      else if (!isIncludeHostEnabled() && (v === '' || v === 'dvot_all_in_one_custom')) inp.value = 'dvot_bundle_custom';
-      renderBundleBar();
-    });
-    document.getElementById('chk-bundle-gzip').addEventListener('change', renderBundleBar);
-    document.getElementById('btn-sel-all').addEventListener('click', () => {
-      TOOLS.forEach(t => selectedIds.add(t.id));
-      renderTools();
-    });
-    document.getElementById('btn-sel-filtered').addEventListener('click', () => {
-      getFilteredTools().forEach(t => selectedIds.add(t.id));
-      renderTools();
-    });
-    document.getElementById('btn-sel-none').addEventListener('click', () => {
-      selectedIds.clear();
-      renderTools();
-    });
-    document.getElementById('btn-dl-selected').addEventListener('click', () => {
-      const target = TOOLS.filter(t => selectedIds.has(t.id));
-      const customName = document.getElementById('bundle-name').value;
-      downloadToolBundle(target, customName);
-    });
-    document.getElementById('btn-dl-all').addEventListener('click', () => {
-      const incHost = isIncludeHostEnabled();
-      downloadToolBundle(TOOLS, incHost ? 'dvot_all_in_one' : 'dvot_bundle_all', { includeHost: incHost });
-    });
-    document.getElementById('btn-hero-dl-aio')?.addEventListener('click', () => downloadAllInOneFast('hero-aio-status'));
-    document.getElementById('btn-card-dl-aio')?.addEventListener('click', () => downloadAllInOneFast('hero-aio-status'));
-    document.getElementById('btn-dl-all-in-one')?.addEventListener('click', () => downloadAllInOneFast('bundle-status'));
-
-    // Live-sync tool catalog, host size, and dev-server metadata from core dvot repo
     if (location.protocol !== 'file:') {
       Promise.all([
         fetch(coreUrl('tools/manifest.json'), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
         fetch(coreUrl('tools/site-meta.json'), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null)
       ]).then(([list, meta]) => {
-        if (meta && typeof meta.hostSizeBytes === 'number' && meta.hostSizeBytes > 0) {
-          HOST_SIZE_BYTES = meta.hostSizeBytes;
-        }
-        if (meta && Array.isArray(meta.devServerFiles) && meta.devServerFiles.length) {
-          DEV_SERVER_FILES = meta.devServerFiles;
-        }
+        if (meta && typeof meta.hostSizeBytes === 'number' && meta.hostSizeBytes > 0) HOST_SIZE_BYTES = meta.hostSizeBytes;
         if (Array.isArray(list) && list.length) {
           TOOLS = list.map(m => ({
-            id: m.id,
-            file: 'tools/' + m.wrName,
-            name: m.name,
-            icon: m.icon || '🔧',
-            category: m.category || 'General',
-            version: m.version || '1.0.0',
-            sizeBytes: m.sizeBytes || 0,
-            description: m.description || ''
+            id: m.id, file: 'tools/' + m.wrName, name: m.name, icon: m.icon || '🔧',
+            category: m.category || 'General', version: m.version || '1.0.0',
+            sizeBytes: m.sizeBytes || 0, description: m.description || ''
           }));
-          renderCategories();
-          applyPreselectedTools(false);
-          renderTools();
-        } else {
-          renderBundleBar();
         }
+        updateHeroStats();
       });
     }
 
-    const toolSearchEl = document.getElementById('tool-search');
     const navSearchEl = document.getElementById('nav-tool-search');
     const navDropEl = document.getElementById('nav-search-results');
 
@@ -2440,7 +611,7 @@
       if (!navDropEl) return;
       const q = String(rawQ || '').trim().toLowerCase();
       if (!q) { navDropEl.hidden = true; navDropEl.innerHTML = ''; return; }
-      const matches = TOOLS.filter(t => `${t.name} ${t.category} ${t.description} ${t.file}`.toLowerCase().includes(q));
+      const matches = TOOLS.filter(t => `${t.name} ${t.category} ${t.description} ${t.id}`.toLowerCase().includes(q));
       if (!matches.length) {
         navDropEl.innerHTML = `<div class="nav-search-item"><span style="color:var(--text-sec);">No matching tools for "${esc(rawQ.trim())}"</span></div>`;
         navDropEl.hidden = false;
@@ -2458,38 +629,20 @@
             <a href="${esc(coreUrl(`dvot_host.html?tool=${encodeURIComponent(t.id)}`))}">Open →</a>
           </div>
         </div>`).join('');
-      const foot = `<a href="#tools" id="nav-search-jump" class="nav-search-foot">Show ${matches.length} match${matches.length === 1 ? '' : 'es'} in Catalog ↓</a>`;
+      const foot = `<a href="tools/?q=${encodeURIComponent(rawQ.trim())}" class="nav-search-foot">Show ${matches.length} match${matches.length === 1 ? '' : 'es'} in All Tools →</a>`;
       navDropEl.innerHTML = rowsHtml + foot;
       navDropEl.hidden = false;
-      document.getElementById('nav-search-jump')?.addEventListener('click', () => {
-        navDropEl.hidden = true;
-        if (activeCat !== 'All') { activeCat = 'All'; renderCategories(); renderTools(); }
-      });
     }
 
-    function applyToolSearch(val, { showDropdown = false } = {}) {
-      searchQuery = val || '';
-      if (toolSearchEl && toolSearchEl.value !== searchQuery) toolSearchEl.value = searchQuery;
-      if (navSearchEl && navSearchEl.value !== searchQuery) navSearchEl.value = searchQuery;
-      if (searchQuery && activeCat !== 'All') {
-        activeCat = 'All';
-        renderCategories();
-      }
-      renderTools();
-      if (showDropdown) renderNavSearchResults(searchQuery);
-    }
-
-    toolSearchEl?.addEventListener('input', e => applyToolSearch(e.target.value, { showDropdown: false }));
-    navSearchEl?.addEventListener('input', e => applyToolSearch(e.target.value, { showDropdown: true }));
+    navSearchEl?.addEventListener('input', e => renderNavSearchResults(e.target.value));
     navSearchEl?.addEventListener('focus', () => { if (navSearchEl.value.trim()) renderNavSearchResults(navSearchEl.value); });
     navSearchEl?.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         navDropEl.hidden = true;
         navSearchEl.blur();
-      } else if (e.key === 'Enter') {
+      } else if (e.key === 'Enter' && navSearchEl.value.trim()) {
         e.preventDefault();
-        if (navDropEl) navDropEl.hidden = true;
-        document.getElementById('tools')?.scrollIntoView({ behavior: 'smooth' });
+        location.href = `tools/?q=${encodeURIComponent(navSearchEl.value.trim())}`;
       }
     });
     document.addEventListener('click', e => {
@@ -2505,223 +658,13 @@
       }
     });
 
-    let customBundleDetailsEl = document.getElementById('custom-bundle-details');
-    customBundleDetailsEl?.addEventListener('toggle', () => {
-      document.body.classList.toggle('custom-bundle-open', Boolean(customBundleDetailsEl.open));
-    });
-
-    let DEV_SERVER_FILES = [
-      { path: 'dev-server/dev-server.ps1', archivePath: 'dev-server/dev-server.ps1', group: 'ps', sizeBytes: 56720 },
-      { path: 'dev-server/DvOpenTools.Proxy.csproj', archivePath: 'dev-server/DvOpenTools.Proxy.csproj', group: 'dotnet', sizeBytes: 325 },
-      { path: 'dev-server/Properties/launchSettings.json', archivePath: 'dev-server/Properties/launchSettings.json', group: 'dotnet', sizeBytes: 479 },
-      { path: 'dev-server/Program.cs', archivePath: 'dev-server/Program.cs', group: 'dotnet', sizeBytes: 67615 },
-      { path: 'dev-server/dev-server.js', archivePath: 'dev-server/dev-server.js', group: 'node', sizeBytes: 58360 },
-      { path: 'dev-server/dev-server.config.example.json', archivePath: 'dev-server/dev-server.config.example.json', group: 'cfg', sizeBytes: 921 },
-      { path: 'dev-server/README.md', archivePath: 'dev-server/README.md', group: 'doc', sizeBytes: 14256 }
-    ];
-
-    const CRC32_TABLE = (() => {
-      const tbl = new Uint32Array(256);
-      for (let i = 0; i < 256; i++) {
-        let c = i;
-        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
-        tbl[i] = c >>> 0;
-      }
-      return tbl;
-    })();
-
-    function crc32Bytes(u8) {
-      let crc = 0xFFFFFFFF;
-      for (let i = 0; i < u8.length; i++) {
-        crc = CRC32_TABLE[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8);
-      }
-      return (crc ^ 0xFFFFFFFF) >>> 0;
-    }
-
-    async function deflateRawBytes(rawBytes) {
-      if (typeof CompressionStream === 'undefined') return null;
-      try {
-        const cs = new CompressionStream('deflate-raw');
-        const stream = new Blob([rawBytes]).stream().pipeThrough(cs);
-        return new Uint8Array(await new Response(stream).arrayBuffer());
-      } catch {
-        return null;
-      }
-    }
-
-    async function buildZipBytes(entries) {
-      const enc = new TextEncoder();
-      const now = new Date();
-      const dosTime = ((now.getHours() & 0x1F) << 11) | ((now.getMinutes() & 0x3F) << 5) | ((now.getSeconds() >> 1) & 0x1F);
-      const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7F) << 9) | (((now.getMonth() + 1) & 0x0F) << 5) | (now.getDate() & 0x1F);
-
-      const prepared = await Promise.all(entries.map(async e => {
-        const nameBytes = enc.encode(e.name);
-        const rawBytes = typeof e.data === 'string' ? enc.encode(e.data) : e.data;
-        const deflated = await deflateRawBytes(rawBytes);
-        const useDeflate = deflated && deflated.length < rawBytes.length;
-        return {
-          nameBytes,
-          rawBytes,
-          payload: useDeflate ? deflated : rawBytes,
-          method: useDeflate ? 8 : 0,
-          crc: crc32Bytes(rawBytes)
-        };
-      }));
-
-      const locals = [];
-      const centrals = [];
-      let offset = 0;
-
-      for (const item of prepared) {
-        const { nameBytes, rawBytes, payload, method, crc } = item;
-        const compSize = payload.length;
-        const rawSize = rawBytes.length;
-
-        const lh = new ArrayBuffer(30 + nameBytes.length);
-        const lv = new DataView(lh);
-        lv.setUint32(0, 0x04034B50, true);
-        lv.setUint16(4, 20, true);
-        lv.setUint16(6, 0x0800, true); // UTF-8 filename flag
-        lv.setUint16(8, method, true); // Deflate (8) or Store (0)
-        lv.setUint16(10, dosTime, true);
-        lv.setUint16(12, dosDate, true);
-        lv.setUint32(14, crc, true);
-        lv.setUint32(18, compSize, true);
-        lv.setUint32(22, rawSize, true);
-        lv.setUint16(26, nameBytes.length, true);
-        lv.setUint16(28, 0, true);
-        new Uint8Array(lh, 30).set(nameBytes);
-        const lhU8 = new Uint8Array(lh);
-        locals.push(lhU8, payload);
-
-        const ch = new ArrayBuffer(46 + nameBytes.length);
-        const cv = new DataView(ch);
-        cv.setUint32(0, 0x02014B50, true);
-        cv.setUint16(4, 20, true);
-        cv.setUint16(6, 20, true);
-        cv.setUint16(8, 0x0800, true);
-        cv.setUint16(10, method, true);
-        cv.setUint16(12, dosTime, true);
-        cv.setUint16(14, dosDate, true);
-        cv.setUint32(16, crc, true);
-        cv.setUint32(20, compSize, true);
-        cv.setUint32(24, rawSize, true);
-        cv.setUint16(28, nameBytes.length, true);
-        cv.setUint16(30, 0, true);
-        cv.setUint16(32, 0, true);
-        cv.setUint16(34, 0, true);
-        cv.setUint16(36, 0, true);
-        cv.setUint32(38, 0, true);
-        cv.setUint32(42, offset, true);
-        new Uint8Array(ch, 46).set(nameBytes);
-        centrals.push(new Uint8Array(ch));
-
-        offset += lhU8.length + compSize;
-      }
-
-      const cdOffset = offset;
-      let cdSize = 0;
-      for (const c of centrals) cdSize += c.length;
-
-      const eocd = new ArrayBuffer(22);
-      const ev = new DataView(eocd);
-      ev.setUint32(0, 0x06054B50, true);
-      ev.setUint16(4, 0, true);
-      ev.setUint16(6, 0, true);
-      ev.setUint16(8, prepared.length, true);
-      ev.setUint16(10, prepared.length, true);
-      ev.setUint32(12, cdSize, true);
-      ev.setUint32(16, cdOffset, true);
-      ev.setUint16(20, 0, true);
-
-      const total = offset + cdSize + 22;
-      const out = new Uint8Array(total);
-      let pos = 0;
-      for (const part of locals) { out.set(part, pos); pos += part.length; }
-      for (const c of centrals) { out.set(c, pos); pos += c.length; }
-      out.set(new Uint8Array(eocd), pos);
-      return out;
-    }
-
-    async function downloadDevServerZip(files, zipFilename) {
-      const statusEl = document.getElementById('ds-dl-status');
-      const btnNet = document.getElementById('btn-dl-ds-dotnet');
-      const btnAll = document.getElementById('btn-dl-ds-all');
-      btnNet.disabled = true;
-      btnAll.disabled = true;
-      statusEl.className = 'bundle-status';
-      statusEl.textContent = `Packing ${files.length} dev-server file(s) into ${zipFilename}…`;
-      try {
-        const entries = await Promise.all(files.map(async f => {
-          const res = await fetch(coreUrl(f.path), { cache: 'no-store' });
-          if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${f.path}`);
-          return { name: f.archivePath, data: new Uint8Array(await res.arrayBuffer()) };
-        }));
-        const zipU8 = await buildZipBytes(entries);
-        const blob = new Blob([zipU8], { type: 'application/zip' });
-        triggerBlobDownload(blob, zipFilename);
-        statusEl.className = 'bundle-status ok';
-        statusEl.textContent = `Downloaded ${zipFilename} (${entries.length} files · ${formatBytes(blob.size)}, compressed). Extract and run from your terminal.`;
-      } catch (err) {
-        statusEl.className = 'bundle-status err';
-        statusEl.textContent = location.protocol === 'file:'
-          ? 'Browser file:// blocks ZIP assembly across local files — use the direct file download links above, or open via GitHub Pages / http://127.0.0.1:8787.'
-          : `ZIP build failed: ${err.message}`;
-      } finally {
-        btnNet.disabled = false;
-        btnAll.disabled = false;
-      }
-    }
-
-      document.getElementById('btn-dl-ds-dotnet')?.addEventListener('click', () => {
-      downloadDevServerZip(
-        DEV_SERVER_FILES.filter(f => f.group === 'dotnet' || f.group === 'cfg' || f.group === 'doc'),
-        'dvot-dev-server-dotnet.zip'
-      );
-    });
-    document.getElementById('btn-dl-ds-all')?.addEventListener('click', () => {
-      downloadDevServerZip(DEV_SERVER_FILES, 'dvot-dev-servers.zip');
-    });
-
-    document.querySelectorAll('[data-auth-cmd]').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('[data-auth-cmd]').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        const cmdEl = document.getElementById('auth-cmd');
-        if (cmdEl) cmdEl.textContent = tab.dataset.authCmd;
-      });
-    });
-
-    document.querySelectorAll('[data-proxy-cmd]').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('[data-proxy-cmd]').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        const cmdEl = document.getElementById('proxy-cmd');
-        if (cmdEl) cmdEl.textContent = tab.dataset.proxyCmd;
-      });
-    });
-
-    document.querySelectorAll('[data-copy]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const target = document.getElementById(btn.dataset.copy);
-        if (!target) return;
-        try {
-          await navigator.clipboard.writeText(target.textContent.trim());
-          const prev = btn.textContent;
-          btn.textContent = 'Copied!';
-          setTimeout(() => { btn.textContent = prev; }, 1600);
-        } catch {}
-      });
-    });
-
     const themeBtn = document.getElementById('theme-toggle');
     function applyHomeTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
-      themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+      if (themeBtn) themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
       try { localStorage.setItem('dvopentools::homeTheme', theme); } catch {}
     }
-    themeBtn.addEventListener('click', () => {
+    themeBtn?.addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       applyHomeTheme(next);
     });
@@ -2731,43 +674,6 @@
         applyHomeTheme('dark');
       }
     } catch {}
-
-    const initParams = new URLSearchParams(location.search);
-    const initQ = initParams.get('q');
-    if (initQ) {
-      searchQuery = initQ;
-      if (toolSearchEl) toolSearchEl.value = initQ;
-      if (navSearchEl) navSearchEl.value = initQ;
-    }
-    const initToolsParam = (initParams.get('tools') || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-    const initModeParam = initParams.get('mode');
-    if (initModeParam === 'bundle') {
-      const incHostEl = document.getElementById('chk-include-host');
-      if (incHostEl) incHostEl.checked = false;
-      const bNameEl = document.getElementById('bundle-name');
-      if (bNameEl && bNameEl.value === 'dvot_all_in_one_custom') bNameEl.value = 'dvot_bundle_custom';
-    }
-    if (initModeParam === 'bundle' || initToolsParam.length) {
-      if (customBundleDetailsEl) customBundleDetailsEl.open = true;
-      document.body.classList.add('custom-bundle-open');
-    }
-    function applyPreselectedTools(scrollToBuilder = false) {
-      if (!initToolsParam.length) return;
-      const validIds = new Set(TOOLS.map(t => t.id.toLowerCase()));
-      for (const id of initToolsParam) {
-        if (validIds.has(id)) selectedIds.add(TOOLS.find(t => t.id.toLowerCase() === id).id);
-      }
-      if (scrollToBuilder && selectedIds.size) {
-        const detEl = document.getElementById('custom-bundle-details');
-        if (detEl) detEl.open = true;
-        document.body.classList.add('custom-bundle-open');
-        (detEl || document.getElementById('bundle-builder'))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-    applyPreselectedTools(true);
-
-    renderCategories();
-    renderTools();
   </script>
 </body>
 </html>
