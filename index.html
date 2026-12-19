@@ -21,6 +21,7 @@
   <meta name="twitter:title" content="Dataverse Open Tools — Zero-Trust Dataverse Workbench" />
   <meta name="twitter:description" content="Zero-trust HTML workbench for Microsoft Dataverse: FetchXML, SQL Query, Schema Browser, Plugin Traces, Flow Diagnostics, Security &amp; Solutions." />
   <meta name="twitter:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
+  <!-- SSR_ANALYTICS_START --><!-- SSR_ANALYTICS_END -->
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Dataverse Open Tools","url":"https://dataverseopentools.github.io/","potentialAction":{"@type":"SearchAction","target":"https://dataverseopentools.github.io/guides/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"SoftwareApplication","name":"Dataverse Open Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser, macOS, Windows, Linux)","description":"Free, zero-trust, single-file HTML developer tools for Microsoft Dataverse and Power Platform inside one unified tabbed workbench.","url":"https://dataverseopentools.github.io/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is Dataverse Open Tools different from desktop tools like XrmToolBox?","acceptedAnswer":{"@type":"Answer","text":"Dataverse Open Tools runs directly in any modern browser across macOS, Linux, and Windows with zero installation or NuGet packages. You can upload tools into Dynamics 365 as Web Resources or run from GitHub Pages paired with a local proxy."}},{"@type":"Question","name":"Are Dataverse credentials or OAuth tokens stored in the browser?","acceptedAnswer":{"@type":"Answer","text":"No. Inside Power Platform, the workbench uses your active Dynamics 365 browser session. Outside Power Platform, Dataverse OAuth tokens from Azure CLI (az) or local config stay strictly in your local dev-server process memory. The two optional api.powerplatform.com features (Power Platform API and Environment Timeline Live Flows) keep any pasted pac auth token strictly in page memory and never persist it to browser storage."}},{"@type":"Question","name":"How do Zero Trust and Safe Mode protect production Dataverse environments?","acceptedAnswer":{"@type":"Answer","text":"Dataverse Open Tools enforces two layers: the browser Host Security Gateway intercepts every iframe fetch() call (requiring approval on every read and write in Zero Trust or writes in Safe Mode), while dev-server supports readOnly, minSecurityPolicy floor locking, and strict allowedOrigins enforcement at the local proxy."}},{"@type":"Question","name":"How do I deploy Dataverse Open Tools within Dataverse Web Resource size limits?","acceptedAnswer":{"@type":"Answer","text":"Use the Bundle Builder on this page to download the single All-in-One HTML file (dvot_all_in_one.html, Host + all tools gzip-compressed in ~585 KB) for 1-click upload, or export a standalone dvot_bundle_*.html file alongside slim dvot_host.html under the 5 MB default Web Resource limit."}}]}]}</script>
   <style>
     :root {
@@ -432,6 +433,7 @@
         <a href="#tools">Tools</a>
         <a href="guides/">Guides</a>
         <a href="setup/">Setup</a>
+        <a href="updates/">Updates</a>
         <a href="https://github.com/DataverseOpenTools/dvot/blob/main/DV-Open-Tools-Developer-Guide.md" target="_blank" rel="noopener">Dev Guide</a>
       </nav>
       <div class="nav-search-wrap">
@@ -506,7 +508,7 @@
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" id="btn-dl-all-in-one" class="btn btn-primary">📦 Download All-in-One (<span id="all-in-one-size-lbl">~585 KB</span>)</button>
-            <a id="download-host-btn" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html" class="btn">⬇️ Slim Host (<span id="host-size-lbl">176.9 KB</span>)</a>
+            <a id="download-host-btn" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html" class="btn">⬇️ Slim Host (<span id="host-size-lbl">179.6 KB</span>)</a>
             <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn">Launch Host Workbench →</a>
           </div>
         </div>
@@ -532,7 +534,7 @@
           <a class="hub-link" href="categories/solutions/">📦 Solutions</a>
         </nav>
 
-        <div class="bundle-bar" aria-label="Tool Bundle Builder">
+        <div id="bundle-builder" class="bundle-bar" aria-label="Tool Bundle Builder" style="scroll-margin-top:84px;">
           <div class="bundle-row">
             <div class="bundle-left">
               <strong>📦 Bundle Builder</strong>
@@ -1728,14 +1730,14 @@
               <div class="proxy-dl-group">
                 <strong style="font-size:13px;">⬇️ Download Local Proxy:</strong>
                 <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.ps1" data-core-href="dev-server/dev-server.ps1" download="dev-server.ps1">PowerShell · dev-server.ps1 (51.7 KB)</a>
-                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.js" data-core-href="dev-server/dev-server.js" download="dev-server.js">Node.js · dev-server.js (45.0 KB)</a>
+                <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.js" data-core-href="dev-server/dev-server.js" download="dev-server.js">Node.js · dev-server.js (45.2 KB)</a>
                 <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/DvOpenTools.Proxy.csproj" data-core-href="dev-server/DvOpenTools.Proxy.csproj" download="DvOpenTools.Proxy.csproj">C# .csproj (325 B)</a>
                 <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/Program.cs" data-core-href="dev-server/Program.cs" download="Program.cs">C# Program.cs (62.1 KB)</a>
                 <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dev-server/dev-server.config.example.json" data-core-href="dev-server/dev-server.config.example.json" download="dev-server.config.json">Config JSON Template (921 B)</a>
               </div>
               <div class="proxy-dl-group">
                 <button type="button" id="btn-dl-ds-dotnet" class="btn btn-sm btn-primary">📦 C# .NET Project (.zip · ~20.9 KB)</button>
-                <button type="button" id="btn-dl-ds-all" class="btn btn-sm btn-primary">📦 All Dev Servers (.zip · ~47.0 KB)</button>
+                <button type="button" id="btn-dl-ds-all" class="btn btn-sm btn-primary">📦 All Dev Servers (.zip · ~47.1 KB)</button>
               </div>
             </div>
             <div id="ds-dl-status" class="bundle-status"><strong>Step 3 — Open Workbench:</strong> If you downloaded only the proxy above, click <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html"><strong>Open Host →</strong></a> and connect <code>http://127.0.0.1:8787</code>. (Only open <code>http://127.0.0.1:8787/dvot_host.html</code> if you cloned the full repo.) Supports multi-env <code>dev-server.config.json</code> profiles with <code>readOnly</code> &amp; <code>minSecurityPolicy</code>. <a href="setup/#troubleshooting">Troubleshooting →</a></div>
@@ -1788,6 +1790,7 @@
       <div class="footer-links">
         <a href="setup/">Setup &amp; Usage Guide</a>
         <a href="guides/">All Tool Guides</a>
+        <a href="updates/">Check for Updates</a>
         <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html">Host Workbench</a>
         <a href="https://github.com/DataverseOpenTools/dvot/blob/main/tools/dvot_template.html" target="_blank" rel="noopener">Tool Template</a>
         <a href="https://github.com/DataverseOpenTools/dvot/blob/main/dev-server/README.md" target="_blank" rel="noopener">Local Proxy Servers</a>
@@ -1798,7 +1801,7 @@
   </footer>
 
   <script>
-    let HOST_SIZE_BYTES = 181125;
+    let HOST_SIZE_BYTES = 183904;
     const DATAVERSE_DEFAULT_WR_LIMIT = 5 * 1024 * 1024;
     const CORE_BASE = (() => {
       const qp = new URLSearchParams(location.search).get('core');
@@ -2273,6 +2276,7 @@
             description: m.description || ''
           }));
           renderCategories();
+          applyPreselectedTools(false);
           renderTools();
         } else {
           renderBundleBar();
@@ -2358,7 +2362,7 @@
       { path: 'dev-server/DvOpenTools.Proxy.csproj', archivePath: 'dev-server/DvOpenTools.Proxy.csproj', group: 'dotnet', sizeBytes: 325 },
       { path: 'dev-server/Properties/launchSettings.json', archivePath: 'dev-server/Properties/launchSettings.json', group: 'dotnet', sizeBytes: 479 },
       { path: 'dev-server/Program.cs', archivePath: 'dev-server/Program.cs', group: 'dotnet', sizeBytes: 63551 },
-      { path: 'dev-server/dev-server.js', archivePath: 'dev-server/dev-server.js', group: 'node', sizeBytes: 46030 },
+      { path: 'dev-server/dev-server.js', archivePath: 'dev-server/dev-server.js', group: 'node', sizeBytes: 46282 },
       { path: 'dev-server/dev-server.config.example.json', archivePath: 'dev-server/dev-server.config.example.json', group: 'cfg', sizeBytes: 921 },
       { path: 'dev-server/README.md', archivePath: 'dev-server/README.md', group: 'doc', sizeBytes: 14256 }
     ];
@@ -2575,12 +2579,32 @@
       }
     } catch {}
 
-    const initQ = new URLSearchParams(location.search).get('q');
+    const initParams = new URLSearchParams(location.search);
+    const initQ = initParams.get('q');
     if (initQ) {
       searchQuery = initQ;
       if (toolSearchEl) toolSearchEl.value = initQ;
       if (navSearchEl) navSearchEl.value = initQ;
     }
+    const initToolsParam = (initParams.get('tools') || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+    const initModeParam = initParams.get('mode');
+    if (initModeParam === 'bundle') {
+      const incHostEl = document.getElementById('chk-include-host');
+      if (incHostEl) incHostEl.checked = false;
+      const bNameEl = document.getElementById('bundle-name');
+      if (bNameEl && bNameEl.value === 'dvot_all_in_one_custom') bNameEl.value = 'dvot_bundle_custom';
+    }
+    function applyPreselectedTools(scrollToBuilder = false) {
+      if (!initToolsParam.length) return;
+      const validIds = new Set(TOOLS.map(t => t.id.toLowerCase()));
+      for (const id of initToolsParam) {
+        if (validIds.has(id)) selectedIds.add(TOOLS.find(t => t.id.toLowerCase() === id).id);
+      }
+      if (scrollToBuilder && selectedIds.size) {
+        document.getElementById('bundle-builder')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    applyPreselectedTools(true);
 
     renderCategories();
     renderTools();

@@ -1,0 +1,6 @@
+{
+  "provider": "umami",
+  "scriptUrl": "https://cloud.umami.is/script.js",
+  "websiteId": "",
+  "trackAllPages": true
+}

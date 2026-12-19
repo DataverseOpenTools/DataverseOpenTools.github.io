@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Check for Updates — Host &amp; Tool Versions | Dataverse Open Tools</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2316213e'/%3E%3Cstop offset='100%25' stop-color='%230078d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M36 8L14 36h15l-3 20 24-28H35z' fill='%2360b4ff' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta name="description" content="Compare your installed Dataverse Open Tools Host and tool versions against the latest 42 releases and download updated Web Resources or custom bundles." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0078d4" />
+  <link rel="canonical" href="https://dataverseopentools.github.io/updates/" />
+  <meta property="og:site_name" content="Dataverse Open Tools" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Check for Updates — Host &amp; Tool Versions | Dataverse Open Tools" />
+  <meta property="og:description" content="Compare your installed Dataverse Open Tools Host and tool versions against the latest 42 releases and download updated Web Resources or custom bundles." />
+  <meta property="og:url" content="https://dataverseopentools.github.io/updates/" />
+  <meta property="og:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Check for Updates — Host &amp; Tool Versions | Dataverse Open Tools" />
+  <meta name="twitter:description" content="Compare your installed Dataverse Open Tools Host and tool versions against the latest 42 releases and download updated Web Resources or custom bundles." />
+  <meta name="twitter:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --bg-elev: #ffffff;
+      --bg-muted: #eef2f8;
+      --text: #162032;
+      --text-sec: #526077;
+      --border: #dce3ee;
+      --brand: #0078d4;
+      --brand-hover: #005a9e;
+      --brand-soft: rgba(0, 120, 212, 0.1);
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --code-bg: #111827;
+      --code-fg: #e5edf8;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #0e141f;
+      --bg-elev: #151e2e;
+      --bg-muted: #1b273b;
+      --text: #eaf0f8;
+      --text-sec: #9fb0c7;
+      --border: #27364e;
+      --brand: #4aa3f3;
+      --brand-hover: #6cb8ff;
+      --brand-soft: rgba(74, 163, 243, 0.15);
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --code-bg: #0a0f18;
+      --code-fg: #dbe6f5;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em; padding: 1px 5px; border-radius: 5px;
+      background: var(--bg-muted); border: 1px solid var(--border);
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+
+    /* Navbar */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 62px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .brand-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: linear-gradient(135deg, #0078d4, #0f766e);
+      color: #fff; display: grid; place-items: center; font-size: 17px;
+      box-shadow: 0 4px 12px rgba(0, 120, 212, 0.25);
+    }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 13.5px; font-weight: 500; flex-shrink: 0; }
+    .nav-links a { color: var(--text-sec); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .nav-search-wrap { position: relative; flex: 1; min-width: 140px; max-width: 270px; }
+    .nav-search-input {
+      width: 100%; padding: 7px 28px 7px 30px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 13px; outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .nav-search-input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+    .nav-search-ico { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--text-sec); pointer-events: none; }
+    .nav-search-kbd {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      padding: 1px 5px; border-radius: 4px; font-size: 10.5px; font-family: ui-monospace, monospace;
+      color: var(--text-sec); background: var(--bg-elev); border: 1px solid var(--border); pointer-events: none;
+    }
+    .nav-search-dropdown {
+      position: absolute; top: calc(100% + 6px); left: 0; right: 0; min-width: 340px; max-width: 92vw;
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px;
+      box-shadow: var(--shadow-md); overflow: hidden; z-index: 80;
+    }
+    .nav-search-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 12px; border-bottom: 1px solid var(--border); font-size: 13px;
+    }
+    .nav-search-item:hover { background: var(--brand-soft); }
+    .nav-search-main { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .nav-search-title { font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-search-cat { font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); flex-shrink: 0; }
+    .nav-search-links { display: flex; gap: 6px; flex-shrink: 0; font-size: 11.5px; font-weight: 600; }
+    .nav-search-foot {
+      display: block; text-align: center; padding: 8px 12px; font-size: 12px; font-weight: 600;
+      background: var(--bg); color: var(--brand);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: 8px; font-size: 13.5px; font-weight: 600;
+      padding: 9px 15px; border: 1px solid var(--border);
+      background: var(--bg-elev); color: var(--text);
+      cursor: pointer; transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; border-color: var(--brand); transform: translateY(-1px); }
+    .btn-primary { background: var(--brand); color: #fff; border-color: var(--brand); box-shadow: 0 6px 18px rgba(0, 120, 212, 0.24); }
+    .btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 6px; }
+    .icon-btn { width: 36px; height: 36px; padding: 0; font-size: 16px; }
+
+    /* Breadcrumb */
+    .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--text-sec); margin: 22px 0 14px; }
+    .crumbs span.sep { opacity: 0.5; }
+
+    /* Header hero */
+    .guide-hero {
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px 26px; box-shadow: var(--shadow-sm);
+    }
+    .hero-top { display: flex; align-items: flex-start; gap: 16px; }
+    .tool-hero-ico {
+      width: 54px; height: 54px; border-radius: 13px;
+      background: var(--brand-soft); border: 1px solid var(--border);
+      display: grid; place-items: center; font-size: 28px; flex-shrink: 0;
+    }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--bg-muted); border: 1px solid var(--border); color: var(--text-sec);
+    }
+    .badge-brand { background: var(--brand-soft); border-color: transparent; color: var(--brand); }
+    .badge-safe { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+    .badge-write { background: var(--warn-soft); border-color: transparent; color: var(--warn); }
+    h1 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 10px; }
+    .lead { font-size: 15.5px; color: var(--text-sec); max-width: 820px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+    /* Jump bar */
+    .jump-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+    .jump-link {
+      font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+      background: var(--bg-elev); border: 1px solid var(--border); color: var(--text-sec);
+    }
+    .jump-link:hover { color: var(--text); border-color: var(--brand); text-decoration: none; }
+
+    /* Content cards */
+    .guide-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 28px; }
+    .card {
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow-sm);
+    }
+    .card h2 { font-size: 18px; font-weight: 750; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .step-list { list-style: none; display: flex; flex-direction: column; gap: 12px; counter-reset: step; }
+    .step-list li {
+      counter-increment: step; display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 14px; border-radius: 9px; background: var(--bg); border: 1px solid var(--border);
+    }
+    .step-list li::before {
+      content: counter(step); width: 26px; height: 26px; border-radius: 50%;
+      background: var(--brand); color: #fff; font-size: 12.5px; font-weight: 700;
+      display: grid; place-items: center; flex-shrink: 0; margin-top: 1px;
+    }
+    .bullet-list { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .bullet-list li { color: var(--text); }
+    .security-box {
+      padding: 14px 16px; border-radius: 9px;
+      background: var(--bg); border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .security-box.write { border-left-color: var(--warn); }
+
+    .related-grid, .guides-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .rel-card, .guide-card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 16px;
+      border-radius: 10px; background: var(--bg-elev); border: 1px solid var(--border); color: var(--text);
+    }
+    .rel-card { background: var(--bg); }
+    .rel-card:hover { border-color: var(--brand); text-decoration: none; }
+    .rel-title { font-weight: 700; font-size: 14.5px; display: flex; align-items: center; gap: 7px; }
+    .rel-desc { font-size: 12.5px; color: var(--text-sec); }
+
+    .pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 12px 0 36px; }
+    .callout {
+      padding: 14px 16px; border-radius: 9px; margin: 12px 0;
+      background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--brand);
+    }
+    .callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+    .callout.tip { border-left-color: var(--accent); background: var(--accent-soft); }
+    .callout strong { display: inline; }
+    .setup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0 4px; }
+    .setup-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .setup-card h3 { font-size: 15.5px; font-weight: 750; margin-bottom: 4px; }
+    .setup-card p { font-size: 13px; color: var(--text-sec); }
+    .code-block {
+      position: relative; background: var(--code-bg); color: var(--code-fg);
+      border-radius: 9px; padding: 12px 14px; margin: 10px 0; overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.55;
+    }
+    .code-block pre { margin: 0; white-space: pre; }
+    .code-block code { background: none; border: none; padding: 0; color: inherit; font-size: inherit; }
+    .copy-mini {
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 5px; padding: 3px 8px; font-size: 11px; cursor: pointer; font-family: inherit;
+    }
+    .copy-mini:hover { background: rgba(255,255,255,0.22); }
+    .doc-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+    .doc-table th, .doc-table td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+    .doc-table th { background: var(--bg-muted); font-weight: 700; }
+    .kbd-badge {
+      display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 11.5px;
+      font-family: ui-monospace, monospace; background: var(--bg-muted); border: 1px solid var(--border);
+    }
+    footer { padding: 28px 0; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-sec); }
+    .footer-inner { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .hero-top { flex-direction: column; }
+      .setup-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .brand-text, .nav-search-kbd { display: none; }
+      .nav-search-dropdown { left: -40px; min-width: 280px; }
+    }
+
+    .upd-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 18px 0; }
+    .upd-stat { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow-sm); }
+    .upd-stat-lbl { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-sec); }
+    .upd-stat-val { font-size: 24px; font-weight: 800; margin-top: 4px; color: var(--text); }
+    .upd-stat-val.warn { color: var(--warn); }
+    .upd-stat-val.ok { color: var(--accent); }
+    .upd-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+    .upd-pill-used { background: var(--brand-soft); color: var(--brand); border-color: transparent; }
+    .upd-ver-arrow { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+    .upd-empty { padding: 18px; text-align: center; color: var(--text-sec); font-size: 14px; border: 1px dashed var(--border); border-radius: 10px; }
+    details summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+  </style>
+</head>
+<body>
+  
+  <header class="nav" data-root="../">
+    <div class="container nav-inner">
+      <a href="../" class="brand">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-text">Dataverse Open Tools</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../#tools">Tools</a>
+        <a href="../guides/" class="">Guides</a>
+        <a href="../setup/" class="">Setup</a>
+        <a href="../updates/" class="active">Updates</a>
+        <a href="https://github.com/DataverseOpenTools/dvot/blob/main/DV-Open-Tools-Developer-Guide.md" target="_blank" rel="noopener">Dev Guide</a>
+      </nav>
+      <div class="nav-search-wrap">
+        <span class="nav-search-ico">🔍</span>
+        <input id="nav-tool-search" class="nav-search-input" type="search" placeholder="Search tools…" autocomplete="off" aria-label="Search Dataverse Open Tools" />
+        <kbd class="nav-search-kbd">/</kbd>
+        <div id="nav-search-results" class="nav-search-dropdown" role="listbox" hidden></div>
+      </div>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="btn icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">🌙</button>
+        <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn btn-primary">Open Host →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../">Home</a><span class="sep">/</span>
+      <strong>Check for Updates</strong>
+    </nav>
+
+    <section class="guide-hero">
+      <div class="hero-top">
+        <div class="tool-hero-ico">🔄</div>
+        <div style="flex:1;">
+          <div class="meta-row">
+            <span class="badge badge-brand" id="upd-mode-badge">Latest Release Directory</span>
+            <span class="badge badge-safe" id="upd-host-badge">Latest Host v2025.11.1</span>
+            <span class="badge badge-safe" title="Inside Dynamics 365, DV Open Tools never sends telemetry">Zero Background Telemetry in D365</span>
+          </div>
+          <h1 id="upd-heading">Dataverse Open Tools — Update Checker</h1>
+          <p class="lead" id="upd-lead">Comparing latest available tool versions. Launch this page from inside Host Workbench (<code>⚙️ Settings → Check for Updates</code>) to diff your exact deployed versions.</p>
+          <div class="upd-actions" id="upd-cta-row">
+            <a class="btn btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_all_in_one.html" data-core-href="dvot_all_in_one.html" download="dvot_all_in_one.html" data-umami-event="download-all-in-one">📦 Download Latest All-in-One</a>
+            <a class="btn" id="btn-rebuild-subset" href="../#bundle-builder" style="display:none;" data-umami-event="open-custom-bundle">🧩 Rebuild Your Custom Bundle →</a>
+            <a class="btn" id="btn-dl-host" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html" data-umami-event="download-host">⚡ Download Slim Host (dvot_host.html)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="upd-stats" id="upd-stats"></div>
+
+    <div id="upd-sections"></div>
+
+    <section class="card" style="margin-bottom:36px;">
+      <p style="font-size:13px;color:var(--text-sec);margin:0;">
+        <strong>Privacy Note:</strong> Tools running inside Dynamics 365 / local proxy never make telemetry or update calls. When you open this page from Host Settings, only your Host version, deploy mode, and installed/used tool IDs are shared — never your org URL, environment ID, or user details.
+      </p>
+    </section>
+  </main>
+
+  
+  <footer>
+    <div class="container footer-inner">
+      <div>⚡ <strong>Dataverse Open Tools</strong> · Zero-trust open workbench for Dataverse</div>
+      <div class="footer-links">
+        <a href="../setup/">Setup &amp; Usage Guide</a>
+        <a href="../guides/">All Tool Guides</a>
+        <a href="../updates/">Check for Updates</a>
+        <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html">Host Workbench</a>
+        <a href="https://github.com/DataverseOpenTools/dvot/blob/main/tools/dvot_template.html" target="_blank" rel="noopener">Tool Template</a>
+        <a href="https://github.com/DataverseOpenTools/dvot/blob/main/dev-server/README.md" target="_blank" rel="noopener">Local Proxy Servers</a>
+        <a href="https://github.com/DataverseOpenTools/dvot/blob/main/DV-Open-Tools-Developer-Guide.md" target="_blank" rel="noopener">Developer Guide</a>
+        <a href="https://github.com/DataverseOpenTools/dvot" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </div>
+  </footer>
+  
+  <script src="../data/search-index.js"></script>
+  <script>
+    const CORE_BASE = (() => {
+      const qp = new URLSearchParams(location.search).get('core');
+      if (qp) return qp.replace(/\/+$/, '');
+      if (location.hostname.endsWith('.github.io')) return '/dvot';
+      if (location.port === '8787') return '';
+      return 'https://dataverseopentools.github.io/dvot';
+    })();
+    function coreUrl(rel) {
+      const clean = String(rel || '').replace(/^\/+/, '');
+      return CORE_BASE ? CORE_BASE + '/' + clean : clean;
+    }
+    document.querySelectorAll('[data-core-href]').forEach(el => {
+      el.setAttribute('href', coreUrl(el.dataset.coreHref));
+    });
+
+    const themeBtn = document.getElementById('theme-toggle');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeBtn) themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+      try { localStorage.setItem('dvopentools::homeTheme', theme); } catch {}
+    }
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+    }
+    try {
+      const saved = localStorage.getItem('dvopentools::homeTheme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        applyTheme('dark');
+      }
+    } catch {}
+
+    (function () {
+      const navSearchEl = document.getElementById('nav-tool-search');
+      const navDropEl = document.getElementById('nav-search-results');
+      const rootPrefix = document.querySelector('header.nav')?.dataset.root ?? '../';
+      const items = Array.isArray(window.__DVOT_TOOLS) ? window.__DVOT_TOOLS : [];
+      const hEsc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      if (!navSearchEl || !navDropEl) return;
+
+      function renderDrop() {
+        const raw = navSearchEl.value.trim();
+        const q = raw.toLowerCase();
+        if (!q) { navDropEl.hidden = true; navDropEl.innerHTML = ''; return; }
+        const matches = items.filter(t => (t.name + ' ' + t.category + ' ' + t.description + ' ' + t.id).toLowerCase().includes(q));
+        if (!matches.length) {
+          navDropEl.innerHTML = '<div class="nav-search-item"><span style="color:var(--text-sec);">No matching tools for "' + hEsc(raw) + '"</span></div>';
+          navDropEl.hidden = false;
+          return;
+        }
+        const rows = matches.slice(0, 8).map(t =>
+          '<div class="nav-search-item" role="option">' +
+            '<div class="nav-search-main">' +
+              '<span>' + hEsc(t.icon || '🔧') + '</span>' +
+              '<span class="nav-search-title" title="' + hEsc(t.name) + '">' + hEsc(t.name) + '</span>' +
+              '<span class="nav-search-cat">' + hEsc(t.category) + '</span>' +
+            '</div>' +
+            '<div class="nav-search-links">' +
+              '<a href="' + hEsc(rootPrefix) + 'tools/' + encodeURIComponent(t.id) + '/">Guide</a>' +
+              '<a href="' + hEsc(coreUrl('dvot_host.html?tool=' + encodeURIComponent(t.id))) + '">Open →</a>' +
+            '</div>' +
+          '</div>'
+        ).join('');
+        const foot = '<a href="' + hEsc(rootPrefix) + '?q=' + encodeURIComponent(raw) + '#tools" class="nav-search-foot">Show ' + matches.length + ' match' + (matches.length === 1 ? '' : 'es') + ' in Catalog →</a>';
+        navDropEl.innerHTML = rows + foot;
+        navDropEl.hidden = false;
+      }
+
+      navSearchEl.addEventListener('input', renderDrop);
+      navSearchEl.addEventListener('focus', () => { if (navSearchEl.value.trim()) renderDrop(); });
+      navSearchEl.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { navDropEl.hidden = true; navSearchEl.blur(); }
+        else if (e.key === 'Enter' && navSearchEl.value.trim()) {
+          e.preventDefault();
+          location.href = rootPrefix + '?q=' + encodeURIComponent(navSearchEl.value.trim()) + '#tools';
+        }
+      });
+      document.addEventListener('click', e => {
+        if (!e.target.closest?.('.nav-search-wrap')) navDropEl.hidden = true;
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          const tag = (document.activeElement?.tagName || '').toLowerCase();
+          if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
+            e.preventDefault();
+            navSearchEl.focus();
+          }
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      let LATEST_TOOLS = [{"id":"app-sitemap","wrName":"dvot_appsitemap.html","name":"App & Sitemap Auditor","icon":"🗺️","category":"Configuration","version":"1.0.0","sizeBytes":10320,"description":"Inspect Model-Driven Apps (appmodules), assigned Security Roles, app components, and parsed SiteMap XML navigation trees (Area → Group → SubArea & privileges)."},{"id":"env-vars","wrName":"dvot_envvars.html","name":"Environment Variables","icon":"⚙️","category":"Configuration","version":"1.1.0","sizeBytes":12195,"description":"Inspect Default vs Current Environment Variable values, validate JSON configs, spot missing values, and safely update overrides."},{"id":"personal-views","wrName":"dvot_personalviews.html","name":"Personal Views","icon":"🔭","category":"Configuration","version":"1.0.0","sizeBytes":103810,"description":"Discover, run FetchXML + LayoutXML, edit XML, manage sharing (GrantAccess/RevokeAccess), reassign, clone to users, or promote personal views, charts, and dashboards to System Views across all enabled users."},{"id":"user-settings","wrName":"dvot_usersettings.html","name":"User Settings & Views","icon":"👤","category":"Configuration","version":"1.0.0","sizeBytes":21382,"description":"Inspect and bulk-update User Settings (paging limit, timezone, UI language) and manage or reassign user-owned Personal Views and Personal Dashboards."},{"id":"bulk-ops","wrName":"dvot_bulkops.html","name":"Bulk Operations","icon":"♻️","category":"Data","version":"1.0.0","sizeBytes":11333,"description":"Preview records with FetchXML and execute throttled bulk PATCH, state activation/deactivation, or DELETE operations safely under Host Security Gateway."},{"id":"data-importer","wrName":"dvot_dataimporter.html","name":"CSV / JSON Data Importer","icon":"📤","category":"Data","version":"1.0.0","sizeBytes":15734,"description":"Load a CSV or JSON file, map columns to Dataverse attributes (with Lookup @odata.bind wrapping, boolean/number parsing, and Alternate Key upserts), dry-run validate, and execute throttled creates or updates."},{"id":"dup-rules","wrName":"dvot_duprules.html","name":"Duplicate Rules Auditor","icon":"👯","category":"Data","version":"1.0.0","sizeBytes":14289,"description":"Inspect all Dataverse Duplicate Detection Rules, match conditions, operator parameters, case-sensitivity, and test records via RetrieveDuplicates."},{"id":"record-inspector","wrName":"dvot_recordinspector.html","name":"Record Inspector","icon":"🔎","category":"Data","version":"1.0.0","sizeBytes":13710,"description":"Inspect all fields (including hidden attributes) on any Dataverse record by pasting a URL or GUID, edit updatable values, or jump to Access Diagnostics."},{"id":"row-counter","wrName":"dvot_rowcounter.html","name":"Row Counter","icon":"📊","category":"Data","version":"1.0.0","sizeBytes":39406,"description":"Count records across Dataverse tables (Total, Active, Inactive, Custom Filter) with HTTP headers inspection & CSV export."},{"id":"storage-analyzer","wrName":"dvot_storage.html","name":"Storage Analyzer","icon":"💾","category":"Data","version":"1.0.0","sizeBytes":6393,"description":"Identify Dataverse log and file storage bloat across AsyncOperations, Plugin Traces, Audits, Notes/Attachments, and Bulk Delete jobs."},{"id":"audit-history","wrName":"dvot_audithistory.html","name":"Audit History Explorer","icon":"🕵️","category":"Diagnostics","version":"1.0.0","sizeBytes":15335,"description":"Search Dataverse audit logs, run RetrieveRecordChangeHistory on any record, inspect old-vs-new field value diffs via RetrieveAuditDetails, and check which tables have IsAuditEnabled turned on."},{"id":"env-timeline","wrName":"dvot_envtimeline.html","name":"Environment Timeline","icon":"🕒","category":"Diagnostics","version":"1.0.0","sizeBytes":184826,"description":"Unified chronological event timeline across Dataverse & Power Automate: Audits, Plugin Traces, Flow Runs (+ opt-in live Running flows via api.powerplatform.com), System Jobs, Solution Operations, and Sync Logs."},{"id":"plugin-traces","wrName":"dvot_plugintraces.html","name":"Plugin Trace Logs","icon":"📜","category":"Diagnostics","version":"1.1.0","sizeBytes":13886,"description":"Stream and filter Dataverse plugintracelog entries, trace full correlation cascades by depth, inspect stack traces, and spot slow plugins."},{"id":"process-chain","wrName":"dvot_processchain.html","name":"Process Cascade Tracer","icon":"🕸️","category":"Diagnostics","version":"1.1.0","sizeBytes":60777,"description":"Trace multi-hop automation chains across Cloud Flows, Plugins, Webhooks, Classic Workflows, and Business Rules with an interactive Flowchart, Cascade Tree, Edge Table, and loop detection."},{"id":"table-map","wrName":"dvot_tablemap.html","name":"Table Automation Map","icon":"⚡","category":"Diagnostics","version":"1.0.0","sizeBytes":10200,"description":"Unified view of every Plugin Step, Business Rule, Classic Workflow, Business Process Flow, Cloud Flow trigger, and Bound Custom API on any Dataverse table."},{"id":"team-changes","wrName":"dvot_teamchanges.html","name":"Team Change Radar","icon":"📡","category":"Diagnostics","version":"1.0.0","sizeBytes":53946,"description":"Track who modified which Dataverse components in a shared Dev environment, flag multi-solution collisions and Default-Solution orphans, inspect Dev x Component matrices, and drill into layer stacks & audit trails."},{"id":"ribbon-inspector","wrName":"dvot_ribbon.html","name":"Command Bar & Ribbon","icon":"🎀","category":"Extensibility","version":"1.0.0","sizeBytes":17647,"description":"Inspect Modern Command Bar buttons (appactions Power Fx & JavaScript) and Classic RibbonDiffXml diffs (ribbondiffs) per table."},{"id":"custom-api","wrName":"dvot_customapi.html","name":"Custom API & Action Runner","icon":"🧰","category":"Extensibility","version":"1.0.0","sizeBytes":14456,"description":"Browse Custom APIs (with Request Parameters, Response Properties & linked Plugin Types) and Classic Actions, auto-build inputs, execute GET/POST requests, and copy snippets."},{"id":"plugin-manager","wrName":"dvot_plugins.html","name":"Plugin Step Manager","icon":"🧩","category":"Extensibility","version":"1.0.0","sizeBytes":10148,"description":"Browse registered Plugin Assemblies, Types, SDK Message Processing Steps, and Pre/Post Images, with 1-click step Enable/Disable."},{"id":"wr-manager","wrName":"dvot_wrmanager.html","name":"Web Resource Manager","icon":"🗂️","category":"Extensibility","version":"1.0.0","sizeBytes":50748,"description":"Browse Dataverse Web Resources in a virtual folder tree, edit code inline or upload local files, preview images/SVGs, compare diffs, add to solutions, publish via PublishXml, and delete."},{"id":"wr-code-search","wrName":"dvot_wrsearch.html","name":"Web Resource Search","icon":"💻","category":"Extensibility","version":"1.0.0","sizeBytes":18314,"description":"Decode and full-text / regex search across all JavaScript, HTML, CSS, XML, and ResX Web Resources to spot legacy Xrm.Page calls, hardcoded URLs/GUIDs, or field usage."},{"id":"webhook-inspector","wrName":"dvot_webhooks.html","name":"Webhook Inspector","icon":"🪝","category":"Extensibility","version":"1.1.0","sizeBytes":11600,"description":"Inspect Dataverse Service Endpoints and Webhooks, linked SDK Message Processing Steps, recent Async delivery failures, and build sample RemoteExecutionContext payloads."},{"id":"conn-refs","wrName":"dvot_connrefs.html","name":"Connection Audit","icon":"🔗","category":"Flow","version":"1.0.0","sizeBytes":8094,"description":"Audit Connection References, map which Cloud Flows depend on each connection, and flag disconnected references or turned-off flows."},{"id":"flow-calendar","wrName":"dvot_flowcalendar.html","name":"Flow Calendar","icon":"📅","category":"Flow","version":"1.0.0","sizeBytes":60692,"description":"Visualise Power Automate cloud flow run history across a 7-day hourly timeline with response headers inspection."},{"id":"flow-codeview","wrName":"dvot_flowcodeview.html","name":"Flow CodeView Reader","icon":"🧬","category":"Flow","version":"1.0.0","sizeBytes":83616,"description":"Decode Cloud Flow clientdata or Peek-Code JSON into a readable action tree by resolving OptionSet integer codes to labels and GUIDs to actual Dataverse record names."},{"id":"flow-state-diff","wrName":"dvot_flowstatediff.html","name":"Flow State Diff","icon":"⚖️","category":"Flow","version":"1.0.0","sizeBytes":53507,"description":"Snapshot Cloud Flow states before deployment and run a 3-pass semantic diff (Turned Off, Turned On, Renamed, Replaced Same-Name, Added, Removed) against live Dataverse or timestamped JSON backups."},{"id":"flow-schedules","wrName":"dvot_flowschedules.html","name":"Scheduled Flows","icon":"⏰","category":"Flow","version":"1.1.0","sizeBytes":51393,"description":"List all Scheduled Power Automate Cloud Flows by Solution with decoded recurrence timing, time zone, state, and a chronological Timeline view of upcoming runs."},{"id":"erd-visualizer","wrName":"dvot_erd.html","name":"ERD Visualizer","icon":"📐","category":"Metadata","version":"1.0.0","sizeBytes":11026,"description":"Select Dataverse tables to render an interactive pure-SVG Entity-Relationship diagram (1:N, N:1, N:N), export SVG, or copy Mermaid erDiagram."},{"id":"form-view","wrName":"dvot_formview.html","name":"Form & View XML","icon":"📋","category":"Metadata","version":"1.0.0","sizeBytes":11191,"description":"Audit FormXML JavaScript libraries, OnLoad/OnSave/OnChange handlers, tabs & fields, plus SavedQuery view layouts and FetchXML."},{"id":"label-explorer","wrName":"dvot_labels.html","name":"Label Explorer","icon":"🌍","category":"Metadata","version":"1.0.0","sizeBytes":6767,"description":"Inspect localized Display Labels across all provisioned Dataverse languages (RetrieveProvisionedLanguages) for Tables and Columns, and export translation CSVs."},{"id":"schema-browser","wrName":"dvot_schemabrowser.html","name":"Schema Browser","icon":"📖","category":"Metadata","version":"1.1.0","sizeBytes":21232,"description":"Explore Dataverse EntityDefinitions, columns, OptionSet integer mappings, relationships, keys, and Global Option Sets."},{"id":"advanced-find","wrName":"dvot_advancedfind.html","name":"Advanced Find","icon":"🔎","category":"Query","version":"3.1.0","sizeBytes":138890,"description":"Modern OOTB-style Advanced Find for Dataverse: unified filter & related-table tree, Group AND/OR checkboxes, Does-Not-Have-Related shortcut, Edit Columns reordering, System/Personal View Save/Save As/Delete, full-width Results grid with total count, Recent history, CSV Labels/Raw IDs, and toggleable FetchXML Advanced mode."},{"id":"fetchxml-playground","wrName":"dvot_fetchxml.html","name":"FetchXML Runner","icon":"🔍","category":"Query","version":"1.2.0","sizeBytes":20257,"description":"Execute FetchXML queries (with paging-cookie pagination, aggregates, $batch fallback, XML formatting, JS/Xrm snippets, and CSV/JSON export)."},{"id":"webapi-playground","wrName":"dvot_webapi.html","name":"OData Web API","icon":"🌐","category":"Query","version":"1.0.0","sizeBytes":18664,"description":"Execute GET, POST, PATCH, PUT, and DELETE Dataverse OData Web API requests with custom headers, JSON body editor, @odata.nextLink paging, JS/C# code snippets, and CSV/JSON export."},{"id":"powerplatform-api","wrName":"dvot_powerplatformapi.html","name":"Power Platform API","icon":"☁️","category":"Query","version":"1.0.0","sizeBytes":47606,"description":"Test modern Microsoft Power Platform REST API endpoints (api.powerplatform.com) using a pasted Bearer token (e.g. pac auth token): cloudFlows, flowRuns, flowActions, Environments, Connections, Governance, AppManagement, and Licensing."},{"id":"sql-playground","wrName":"dvot_sql.html","name":"SQL Query","icon":"🗄️","category":"Query","version":"1.0.0","sizeBytes":27708,"description":"Execute read-only T-SQL SELECT queries via Dataverse Web API (?sql=), auto-resolve FROM tables, expand SELECT * from metadata, follow @odata.nextLink paging, generate snippets, and export CSV/JSON."},{"id":"access-checker","wrName":"dvot_accesschecker.html","name":"Access Diagnostics","icon":"🛡️","category":"Security","version":"1.1.0","sizeBytes":15402,"description":"Diagnose effective record permissions via RetrievePrincipalAccess and inspect Security Roles, Team memberships, and record ownership."},{"id":"bu-queues","wrName":"dvot_buqueues.html","name":"BU & Queue Explorer","icon":"🏢","category":"Security","version":"1.0.0","sizeBytes":16503,"description":"Visualize Business Unit hierarchy trees, default teams & divisions, plus inspect Public/Private Queues, email routing, and queue members."},{"id":"field-security","wrName":"dvot_fieldsecurity.html","name":"Column Security Profiles","icon":"🔐","category":"Security","version":"1.0.0","sizeBytes":12989,"description":"Compare Field Level Security permissions (Read / Create / Update) across Column Security Profiles, discover secured columns (IsSecured eq true), edit permissions, and inspect assigned users & teams."},{"id":"role-matrix","wrName":"dvot_rolematrix.html","name":"Role Matrix","icon":"🎭","category":"Security","version":"1.0.0","sizeBytes":8470,"description":"Compare Dataverse Security Role table privileges side-by-side (Create, Read, Write, Delete, Append, Assign, Share) and export security audit CSVs."},{"id":"solution-inspector","wrName":"dvot_solutioninspector.html","name":"Solution Inspector & History","icon":"📦","category":"Solutions","version":"1.0.0","sizeBytes":13606,"description":"Browse Dataverse Solutions, inspect Solution Components, run RetrieveMissingDependencies, audit Solution History / ImportJobs, and trigger ExportSolution ZIP downloads."},{"id":"solution-layers","wrName":"dvot_solutionlayers.html","name":"Solution Layers","icon":"📦","category":"Solutions","version":"1.1.0","sizeBytes":14973,"description":"Inspect managed vs Active unmanaged solution component layers (msdyn_componentlayer) and diagnose delete blockers via RetrieveDependenciesForDelete."}];
+      let LATEST_META = {"hostVersion":"2025.11.1","hostSizeBytes":183904};
+      const UMAMI_ENABLED = false;
+      const MODE_LABELS = { aio: 'All-in-One Bundle', bundle: 'Slim Host + Bundle', wr: 'Individual Web Resources', hosted: 'Hosted / Local Workbench' };
+
+      function hEsc(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function fmtBytes(b) {
+        const n = Number(b) || 0;
+        if (n < 1024) return n + ' B';
+        if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+        return (n / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+      function semverGt(a, b) {
+        const pa = String(a || '0.0.0').split('.').map(Number);
+        const pb = String(b || '0.0.0').split('.').map(Number);
+        for (let i = 0; i < 3; i++) {
+          if ((pa[i] || 0) > (pb[i] || 0)) return true;
+          if ((pa[i] || 0) < (pb[i] || 0)) return false;
+        }
+        return false;
+      }
+      function coreHref(rel) {
+        const qp = new URLSearchParams(location.search).get('core');
+        const base = qp ? qp.replace(/\/+$/, '') : (location.hostname.endsWith('.github.io') ? '/dvot' : (location.port === '8787' ? '' : 'https://dataverseopentools.github.io/dvot'));
+        return base ? base + '/' + rel : '../' + rel;
+      }
+
+      function parseClientPayload() {
+        const raw = (location.hash && location.hash.length > 1)
+          ? location.hash.slice(1)
+          : (location.search && location.search.length > 1 ? location.search.slice(1) : '');
+        const p = new URLSearchParams(raw);
+        const hostVersion = p.get('h') || '';
+        const mode = p.get('m') || '';
+        const tRaw = p.get('t') || '';
+        const uRaw = p.get('u') || '';
+        const installed = [];
+        for (const token of tRaw.split(',').map(x => x.trim()).filter(Boolean)) {
+          const at = token.lastIndexOf('@');
+          if (at > 0) installed.push({ id: token.slice(0, at).toLowerCase(), version: token.slice(at + 1) });
+          else installed.push({ id: token.toLowerCase(), version: '0.0.0' });
+        }
+        const usedSet = new Set(uRaw.split(',').map(x => x.trim().toLowerCase()).filter(Boolean));
+        return { hasPayload: Boolean(hostVersion || installed.length), hostVersion, mode, installed, usedSet };
+      }
+
+      function trackUmamiReport(payload, report) {
+        if (!UMAMI_ENABLED || !payload.hasPayload) return;
+        const dedupKey = 'dvot_upd_tracked::' + (location.hash || location.search);
+        try { if (sessionStorage.getItem(dedupKey)) return; } catch {}
+
+        let tries = 0;
+        const timer = setInterval(() => {
+          tries++;
+          if (typeof window.umami?.track === 'function') {
+            clearInterval(timer);
+            try { sessionStorage.setItem(dedupKey, '1'); } catch {}
+            try {
+              window.umami.track('updates-check', {
+                hostVersion: String(payload.hostVersion || 'unknown').slice(0, 40),
+                latestHost: String(LATEST_META.hostVersion || 'unknown').slice(0, 40),
+                hostOutdated: Boolean(report.hostOutdated),
+                deployMode: String(payload.mode || 'unknown').slice(0, 40),
+                installedCount: report.installedCount,
+                outdatedCount: report.outdated.length,
+                missingCount: report.missing.length,
+                usedCount: payload.usedSet.size
+              });
+              for (const item of report.installedAll) {
+                window.umami.track('tool-inventory', {
+                  tool: String(item.id).slice(0, 60),
+                  version: String(item.installedVer).slice(0, 30),
+                  status: item.status,
+                  mode: String(payload.mode || 'unknown').slice(0, 30)
+                });
+              }
+              for (const uid of payload.usedSet) {
+                const match = report.installedAll.find(x => x.id === uid);
+                window.umami.track('tool-used', {
+                  tool: String(uid).slice(0, 60),
+                  version: String(match?.installedVer || 'unknown').slice(0, 30),
+                  mode: String(payload.mode || 'unknown').slice(0, 30)
+                });
+              }
+            } catch {}
+          } else if (tries > 40) {
+            clearInterval(timer);
+          }
+        }, 120);
+      }
+
+      function computeReport(payload) {
+        const latestById = new Map(LATEST_TOOLS.map(t => [t.id.toLowerCase(), t]));
+        const installedById = new Map(payload.installed.map(x => [x.id, x]));
+        const outdated = [];
+        const current = [];
+        const custom = [];
+        const installedAll = [];
+
+        for (const inst of payload.installed) {
+          const lt = latestById.get(inst.id);
+          const used = payload.usedSet.has(inst.id);
+          if (!lt) {
+            custom.push({ id: inst.id, installedVer: inst.version, used });
+            installedAll.push({ id: inst.id, installedVer: inst.version, status: 'custom' });
+            continue;
+          }
+          const isOld = inst.version === '0.0.0' || semverGt(lt.version, inst.version);
+          const row = { ...lt, installedVer: inst.version, used };
+          if (isOld) {
+            outdated.push(row);
+            installedAll.push({ id: lt.id, installedVer: inst.version, status: 'outdated' });
+          } else {
+            current.push(row);
+            installedAll.push({ id: lt.id, installedVer: inst.version, status: 'current' });
+          }
+        }
+
+        const missing = payload.hasPayload
+          ? LATEST_TOOLS.filter(t => !installedById.has(t.id.toLowerCase()))
+          : [];
+        const hostOutdated = Boolean(payload.hostVersion && LATEST_META.hostVersion && semverGt(LATEST_META.hostVersion, payload.hostVersion));
+        return {
+          hostOutdated,
+          installedCount: payload.installed.length,
+          outdated,
+          current,
+          missing,
+          custom,
+          installedAll
+        };
+      }
+
+      function renderToolRows(rows, kind) {
+        return rows.map(t => {
+          const usedTag = t.used ? ' <span class="badge upd-pill-used">Used this session</span>' : '';
+          const verCol = kind === 'outdated'
+            ? '<td class="upd-ver-arrow">v' + hEsc(t.installedVer) + ' &rarr; <strong>v' + hEsc(t.version) + '</strong></td>'
+            : (kind === 'current'
+              ? '<td class="upd-ver-arrow">v' + hEsc(t.installedVer) + '</td>'
+              : '<td class="upd-ver-arrow"><strong>v' + hEsc(t.version) + '</strong></td>');
+          const fileUrl = coreHref('tools/' + t.wrName);
+          return '<tr>' +
+            '<td><strong>' + hEsc(t.icon) + ' ' + hEsc(t.name) + '</strong>' + usedTag + '<div style="font-size:12px;color:var(--text-sec);margin-top:2px;">' + hEsc(t.description) + '</div></td>' +
+            '<td><span class="badge">' + hEsc(t.category) + '</span></td>' +
+            verCol +
+            '<td>' + hEsc(fmtBytes(t.sizeBytes)) + '</td>' +
+            '<td style="white-space:nowrap;">' +
+              '<a class="btn btn-sm" href="../tools/' + encodeURIComponent(t.id) + '/">📖 Guide</a> ' +
+              '<a class="btn btn-sm btn-primary" href="' + hEsc(fileUrl) + '" download="' + hEsc(t.wrName) + '" data-umami-event="download-tool" data-umami-event-tool="' + hEsc(t.id) + '">⬇ Save</a>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function renderTableCard(title, sub, rows, kind, collapsible = false) {
+        if (!rows.length) return '';
+        const tbl = '<table class="doc-table"><thead><tr><th>Tool</th><th>Category</th><th>Version</th><th>Size</th><th>Actions</th></tr></thead><tbody>' +
+          renderToolRows(rows, kind) +
+          '</tbody></table>';
+        if (collapsible) {
+          return '<section class="card"><details><summary>' + hEsc(title) + ' (' + rows.length + ')</summary><p style="color:var(--text-sec);margin:8px 0 12px;">' + sub + '</p>' + tbl + '</details></section>';
+        }
+        return '<section class="card"><h2>' + hEsc(title) + ' (' + rows.length + ')</h2><p style="color:var(--text-sec);margin-bottom:10px;">' + sub + '</p>' + tbl + '</section>';
+      }
+
+      function renderPage(triggerUmami) {
+        const payload = parseClientPayload();
+        const report = computeReport(payload);
+        const modeLabel = MODE_LABELS[payload.mode] || 'Latest Release Directory';
+        document.getElementById('upd-mode-badge').textContent = payload.hasPayload ? ('Deployment: ' + modeLabel) : 'Latest Release Directory';
+
+        const hostBadge = document.getElementById('upd-host-badge');
+        if (payload.hostVersion) {
+          hostBadge.textContent = report.hostOutdated
+            ? ('Host Update Available: v' + payload.hostVersion + ' → v' + LATEST_META.hostVersion)
+            : ('Host Up to Date (v' + payload.hostVersion + ')');
+          hostBadge.className = 'badge ' + (report.hostOutdated ? 'badge-write' : 'badge-safe');
+        } else {
+          hostBadge.textContent = 'Latest Host v' + (LATEST_META.hostVersion || '2025.11.1');
+        }
+
+        const subsetBtn = document.getElementById('btn-rebuild-subset');
+        if (payload.hasPayload && payload.installed.length && payload.installed.length < LATEST_TOOLS.length) {
+          const ids = payload.installed.map(x => x.id).join(',');
+          const modeQs = payload.mode === 'bundle' ? '&mode=bundle' : '';
+          subsetBtn.href = '../?tools=' + encodeURIComponent(ids) + modeQs + '#bundle-builder';
+          subsetBtn.textContent = '🧩 Rebuild Your ' + payload.installed.length + '-Tool Bundle →';
+          subsetBtn.style.display = 'inline-flex';
+        } else {
+          subsetBtn.style.display = 'none';
+        }
+
+        const lead = document.getElementById('upd-lead');
+        const heading = document.getElementById('upd-heading');
+        if (!payload.hasPayload) {
+          heading.textContent = 'Latest Releases & Update Checker';
+          lead.innerHTML = 'Browse current versions across all <strong>' + LATEST_TOOLS.length + '</strong> tools. To diff your exact installed tools automatically, click <strong>⚙️ Settings → Check for Updates</strong> inside Host Workbench.';
+        } else if (report.outdated.length === 0 && !report.hostOutdated) {
+          heading.textContent = 'You are up to date!';
+          lead.innerHTML = 'All <strong>' + report.installedCount + '</strong> installed tools and Host <code>v' + hEsc(payload.hostVersion) + '</code> match the latest release.' +
+            (report.missing.length ? ' Plus <strong>' + report.missing.length + '</strong> additional tool(s) are available if you want them.' : '');
+        } else {
+          heading.textContent = (report.outdated.length + (report.hostOutdated ? 1 : 0)) + ' Update(s) Available';
+          lead.innerHTML = 'Checked <strong>' + report.installedCount + '</strong> installed tools under <strong>' + hEsc(modeLabel) + '</strong>. Download individual updated Web Resources below or upgrade in one step.';
+        }
+
+        const statsHtml = payload.hasPayload
+          ? '<div class="upd-stat"><div class="upd-stat-lbl">Installed Tools</div><div class="upd-stat-val">' + report.installedCount + ' / ' + LATEST_TOOLS.length + '</div></div>' +
+            '<div class="upd-stat"><div class="upd-stat-lbl">Updates Available</div><div class="upd-stat-val ' + (report.outdated.length ? 'warn' : 'ok') + '">' + report.outdated.length + '</div></div>' +
+            '<div class="upd-stat"><div class="upd-stat-lbl">Up to Date</div><div class="upd-stat-val ok">' + report.current.length + '</div></div>' +
+            '<div class="upd-stat"><div class="upd-stat-lbl">Not Installed Yet</div><div class="upd-stat-val">' + report.missing.length + '</div></div>'
+          : '<div class="upd-stat"><div class="upd-stat-lbl">Latest Host</div><div class="upd-stat-val">v' + hEsc(LATEST_META.hostVersion) + '</div></div>' +
+            '<div class="upd-stat"><div class="upd-stat-lbl">Built-in Tools</div><div class="upd-stat-val">' + LATEST_TOOLS.length + '</div></div>';
+        document.getElementById('upd-stats').innerHTML = statsHtml;
+
+        let sections = '';
+        if (payload.hasPayload) {
+          sections += renderTableCard('⬆ Updates Available', 'These installed tools have a newer version available.', report.outdated, 'outdated', false);
+          sections += renderTableCard('✨ New Tools Not in Your Deployment', 'These built-in tools are not currently in your bundle or Web Resource prefix.', report.missing, 'missing', true);
+          sections += renderTableCard('✔ Up to Date', 'Your deployed version already matches the latest release.', report.current, 'current', report.outdated.length > 0);
+          if (report.custom.length) {
+            sections += '<section class="card"><h2>🧩 Custom / Local Tools (' + report.custom.length + ')</h2><p style="color:var(--text-sec);margin-bottom:8px;">Tools in your deployment not listed in the standard catalog:</p><p><code>' +
+              report.custom.map(c => hEsc(c.id + ' v' + c.installedVer)).join('</code>, <code>') + '</code></p></section>';
+          }
+        } else {
+          sections += renderTableCard('📦 All Built-in Tools & Current Versions', 'Download individual HTML Web Resources or pack a custom bundle on the home page.', LATEST_TOOLS, 'latest', false);
+        }
+        document.getElementById('upd-sections').innerHTML = sections || '<div class="upd-empty">No tools found to compare.</div>';
+
+        if (triggerUmami) trackUmamiReport(payload, report);
+      }
+
+      renderPage(false);
+      if (location.protocol !== 'file:') {
+        Promise.all([
+          fetch(coreHref('tools/manifest.json'), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+          fetch(coreHref('tools/site-meta.json'), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null)
+        ]).then(([list, meta]) => {
+          if (Array.isArray(list) && list.length) {
+            LATEST_TOOLS = list.map(m => ({
+              id: m.id, wrName: m.wrName, name: m.name, icon: m.icon || '🔧',
+              category: m.category || 'General', version: m.version || '1.0.0',
+              sizeBytes: m.sizeBytes || 0, description: m.description || ''
+            }));
+          }
+          if (meta && meta.hostVersion) LATEST_META = meta;
+          renderPage(true);
+        });
+      } else {
+        renderPage(true);
+      }
+      window.addEventListener('hashchange', () => renderPage(true));
+    })();
+  </script>
+</body>
+</html>

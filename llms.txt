@@ -5,6 +5,7 @@
 - Public Site & Bundle Builder: https://dataverseopentools.github.io/
 - Setup & Usage Guide: https://dataverseopentools.github.io/setup/
 - All Tool Guides: https://dataverseopentools.github.io/guides/
+- Update Checker: https://dataverseopentools.github.io/updates/
 - Hosted Workbench: https://dataverseopentools.github.io/dvot/dvot_host.html
 - Core Source Repository: https://github.com/DataverseOpenTools/dvot
 

@@ -11,6 +11,7 @@ const __dirname = path.dirname(__filename);
 const SITE_ROOT = path.resolve(__dirname, '..');
 const GUIDES_PATH = path.join(SITE_ROOT, 'data', 'tool-guides.json');
 const CATALOG_PATH = path.join(SITE_ROOT, 'data', 'catalog.json');
+const ANALYTICS_PATH = path.join(SITE_ROOT, 'data', 'analytics.json');
 const INDEX_HTML_PATH = path.join(SITE_ROOT, 'index.html');
 const CORE_MANIFEST_PATH = path.resolve(SITE_ROOT, '..', 'dvot', 'tools', 'manifest.json');
 const CORE_SITE_META_PATH = path.resolve(SITE_ROOT, '..', 'dvot', 'tools', 'site-meta.json');
@@ -137,7 +138,28 @@ function loadCatalog() {
   }));
 }
 
-function renderSeoMeta({ title, description, canonical, ogType = 'website' }) {
+function loadAnalyticsConfig() {
+  if (!fs.existsSync(ANALYTICS_PATH)) {
+    return { provider: 'umami', scriptUrl: 'https://cloud.umami.is/script.js', websiteId: '', trackAllPages: true };
+  }
+  try {
+    return JSON.parse(fs.readFileSync(ANALYTICS_PATH, 'utf8'));
+  } catch {
+    return { provider: 'umami', scriptUrl: 'https://cloud.umami.is/script.js', websiteId: '', trackAllPages: true };
+  }
+}
+
+function renderAnalyticsTag(forceUpdates = false) {
+  const cfg = loadAnalyticsConfig();
+  const id = String(cfg?.websiteId || '').trim();
+  const src = String(cfg?.scriptUrl || 'https://cloud.umami.is/script.js').trim();
+  if (!id || !src) return '';
+  if (!forceUpdates && cfg.trackAllPages === false) return '';
+  return `<script defer src="${esc(src)}" data-website-id="${esc(id)}"></script>`;
+}
+
+function renderSeoMeta({ title, description, canonical, ogType = 'website', forceAnalytics = false }) {
+  const umamiTag = renderAnalyticsTag(forceAnalytics);
   return `  <title>${esc(title)}</title>
   ${FAVICON_TAG}
   <meta name="description" content="${esc(description)}" />
@@ -155,7 +177,7 @@ function renderSeoMeta({ title, description, canonical, ogType = 'website' }) {
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(description)}" />
-  <meta name="twitter:image" content="${OG_IMAGE_URL}" />`;
+  <meta name="twitter:image" content="${OG_IMAGE_URL}" />${umamiTag ? `\n  ${umamiTag}` : ''}`;
 }
 
 const SHARED_CSS = `
@@ -511,6 +533,7 @@ function renderNav(prefixToRoot, activeKey) {
         <a href="${prefixToRoot}#tools">Tools</a>
         <a href="${prefixToRoot}guides/" class="${activeKey === 'guides' ? 'active' : ''}">Guides</a>
         <a href="${prefixToRoot}setup/" class="${activeKey === 'setup' ? 'active' : ''}">Setup</a>
+        <a href="${prefixToRoot}updates/" class="${activeKey === 'updates' ? 'active' : ''}">Updates</a>
         <a href="${GITHUB_DVOT_BLOB}/DV-Open-Tools-Developer-Guide.md" target="_blank" rel="noopener">Dev Guide</a>
       </nav>
       <div class="nav-search-wrap">
@@ -535,6 +558,7 @@ function renderFooter(prefixToRoot) {
       <div class="footer-links">
         <a href="${prefixToRoot}setup/">Setup &amp; Usage Guide</a>
         <a href="${prefixToRoot}guides/">All Tool Guides</a>
+        <a href="${prefixToRoot}updates/">Check for Updates</a>
         <a href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html">Host Workbench</a>
         <a href="${GITHUB_DVOT_BLOB}/tools/dvot_template.html" target="_blank" rel="noopener">Tool Template</a>
         <a href="${GITHUB_DVOT_BLOB}/dev-server/README.md" target="_blank" rel="noopener">Local Proxy Servers</a>
@@ -1366,12 +1390,362 @@ node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com</code></pre
   return html;
 }
 
+function buildUpdatesPage(orderedTools) {
+  const canonicalUrl = `${SITE_ORIGIN}/updates/`;
+  const seoTitle = 'Check for Updates — Host & Tool Versions | Dataverse Open Tools';
+  const seoDesc = `Compare your installed Dataverse Open Tools Host and tool versions against the latest ${orderedTools.length} releases and download updated Web Resources or custom bundles.`;
+  const siteMeta = fs.existsSync(CORE_SITE_META_PATH)
+    ? JSON.parse(fs.readFileSync(CORE_SITE_META_PATH, 'utf8'))
+    : { hostVersion: '2025.11.1', hostSizeBytes: 0, toolCount: orderedTools.length };
+  const analyticsCfg = loadAnalyticsConfig();
+  const umamiEnabled = Boolean(String(analyticsCfg?.websiteId || '').trim());
+
+  const initialTools = orderedTools.map(t => ({
+    id: t.id,
+    wrName: t.wrName,
+    name: t.name,
+    icon: t.icon || '🔧',
+    category: t.category || 'General',
+    version: t.version || '1.0.0',
+    sizeBytes: t.sizeBytes || 0,
+    description: t.description || ''
+  }));
+
+  const html = `<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl, ogType: 'website', forceAnalytics: true })}
+  <style>${SHARED_CSS}
+    .upd-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 18px 0; }
+    .upd-stat { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow-sm); }
+    .upd-stat-lbl { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-sec); }
+    .upd-stat-val { font-size: 24px; font-weight: 800; margin-top: 4px; color: var(--text); }
+    .upd-stat-val.warn { color: var(--warn); }
+    .upd-stat-val.ok { color: var(--accent); }
+    .upd-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+    .upd-pill-used { background: var(--brand-soft); color: var(--brand); border-color: transparent; }
+    .upd-ver-arrow { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+    .upd-empty { padding: 18px; text-align: center; color: var(--text-sec); font-size: 14px; border: 1px dashed var(--border); border-radius: 10px; }
+    details summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+  </style>
+</head>
+<body>
+  ${renderNav('../', 'updates')}
+
+  <main class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../">Home</a><span class="sep">/</span>
+      <strong>Check for Updates</strong>
+    </nav>
+
+    <section class="guide-hero">
+      <div class="hero-top">
+        <div class="tool-hero-ico">🔄</div>
+        <div style="flex:1;">
+          <div class="meta-row">
+            <span class="badge badge-brand" id="upd-mode-badge">Latest Release Directory</span>
+            <span class="badge badge-safe" id="upd-host-badge">Latest Host v${esc(siteMeta.hostVersion || '2025.11.1')}</span>
+            <span class="badge badge-safe" title="Inside Dynamics 365, DV Open Tools never sends telemetry">Zero Background Telemetry in D365</span>
+          </div>
+          <h1 id="upd-heading">Dataverse Open Tools — Update Checker</h1>
+          <p class="lead" id="upd-lead">Comparing latest available tool versions. Launch this page from inside Host Workbench (<code>⚙️ Settings → Check for Updates</code>) to diff your exact deployed versions.</p>
+          <div class="upd-actions" id="upd-cta-row">
+            <a class="btn btn-primary" href="${CORE_ORIGIN}/dvot_all_in_one.html" data-core-href="dvot_all_in_one.html" download="dvot_all_in_one.html" data-umami-event="download-all-in-one">📦 Download Latest All-in-One</a>
+            <a class="btn" id="btn-rebuild-subset" href="../#bundle-builder" style="display:none;" data-umami-event="open-custom-bundle">🧩 Rebuild Your Custom Bundle →</a>
+            <a class="btn" id="btn-dl-host" href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html" data-umami-event="download-host">⚡ Download Slim Host (dvot_host.html)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="upd-stats" id="upd-stats"></div>
+
+    <div id="upd-sections"></div>
+
+    <section class="card" style="margin-bottom:36px;">
+      <p style="font-size:13px;color:var(--text-sec);margin:0;">
+        <strong>Privacy Note:</strong> Tools running inside Dynamics 365 / local proxy never make telemetry or update calls. When you open this page from Host Settings, only your Host version, deploy mode, and installed/used tool IDs are shared — never your org URL, environment ID, or user details.
+      </p>
+    </section>
+  </main>
+
+  ${renderFooter('../')}
+  ${renderThemeAndCoreScript('../')}
+  <script>
+    (function () {
+      let LATEST_TOOLS = ${JSON.stringify(initialTools).replace(/</g, '\\u003c')};
+      let LATEST_META = ${JSON.stringify({ hostVersion: siteMeta.hostVersion || '2025.11.1', hostSizeBytes: siteMeta.hostSizeBytes || 0 }).replace(/</g, '\\u003c')};
+      const UMAMI_ENABLED = ${umamiEnabled ? 'true' : 'false'};
+      const MODE_LABELS = { aio: 'All-in-One Bundle', bundle: 'Slim Host + Bundle', wr: 'Individual Web Resources', hosted: 'Hosted / Local Workbench' };
+
+      function hEsc(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function fmtBytes(b) {
+        const n = Number(b) || 0;
+        if (n < 1024) return n + ' B';
+        if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+        return (n / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+      function semverGt(a, b) {
+        const pa = String(a || '0.0.0').split('.').map(Number);
+        const pb = String(b || '0.0.0').split('.').map(Number);
+        for (let i = 0; i < 3; i++) {
+          if ((pa[i] || 0) > (pb[i] || 0)) return true;
+          if ((pa[i] || 0) < (pb[i] || 0)) return false;
+        }
+        return false;
+      }
+      function coreHref(rel) {
+        const qp = new URLSearchParams(location.search).get('core');
+        const base = qp ? qp.replace(/\\/+$/, '') : (location.hostname.endsWith('.github.io') ? '/dvot' : (location.port === '8787' ? '' : 'https://dataverseopentools.github.io/dvot'));
+        return base ? base + '/' + rel : '../' + rel;
+      }
+
+      function parseClientPayload() {
+        const raw = (location.hash && location.hash.length > 1)
+          ? location.hash.slice(1)
+          : (location.search && location.search.length > 1 ? location.search.slice(1) : '');
+        const p = new URLSearchParams(raw);
+        const hostVersion = p.get('h') || '';
+        const mode = p.get('m') || '';
+        const tRaw = p.get('t') || '';
+        const uRaw = p.get('u') || '';
+        const installed = [];
+        for (const token of tRaw.split(',').map(x => x.trim()).filter(Boolean)) {
+          const at = token.lastIndexOf('@');
+          if (at > 0) installed.push({ id: token.slice(0, at).toLowerCase(), version: token.slice(at + 1) });
+          else installed.push({ id: token.toLowerCase(), version: '0.0.0' });
+        }
+        const usedSet = new Set(uRaw.split(',').map(x => x.trim().toLowerCase()).filter(Boolean));
+        return { hasPayload: Boolean(hostVersion || installed.length), hostVersion, mode, installed, usedSet };
+      }
+
+      function trackUmamiReport(payload, report) {
+        if (!UMAMI_ENABLED || !payload.hasPayload) return;
+        const dedupKey = 'dvot_upd_tracked::' + (location.hash || location.search);
+        try { if (sessionStorage.getItem(dedupKey)) return; } catch {}
+
+        let tries = 0;
+        const timer = setInterval(() => {
+          tries++;
+          if (typeof window.umami?.track === 'function') {
+            clearInterval(timer);
+            try { sessionStorage.setItem(dedupKey, '1'); } catch {}
+            try {
+              window.umami.track('updates-check', {
+                hostVersion: String(payload.hostVersion || 'unknown').slice(0, 40),
+                latestHost: String(LATEST_META.hostVersion || 'unknown').slice(0, 40),
+                hostOutdated: Boolean(report.hostOutdated),
+                deployMode: String(payload.mode || 'unknown').slice(0, 40),
+                installedCount: report.installedCount,
+                outdatedCount: report.outdated.length,
+                missingCount: report.missing.length,
+                usedCount: payload.usedSet.size
+              });
+              for (const item of report.installedAll) {
+                window.umami.track('tool-inventory', {
+                  tool: String(item.id).slice(0, 60),
+                  version: String(item.installedVer).slice(0, 30),
+                  status: item.status,
+                  mode: String(payload.mode || 'unknown').slice(0, 30)
+                });
+              }
+              for (const uid of payload.usedSet) {
+                const match = report.installedAll.find(x => x.id === uid);
+                window.umami.track('tool-used', {
+                  tool: String(uid).slice(0, 60),
+                  version: String(match?.installedVer || 'unknown').slice(0, 30),
+                  mode: String(payload.mode || 'unknown').slice(0, 30)
+                });
+              }
+            } catch {}
+          } else if (tries > 40) {
+            clearInterval(timer);
+          }
+        }, 120);
+      }
+
+      function computeReport(payload) {
+        const latestById = new Map(LATEST_TOOLS.map(t => [t.id.toLowerCase(), t]));
+        const installedById = new Map(payload.installed.map(x => [x.id, x]));
+        const outdated = [];
+        const current = [];
+        const custom = [];
+        const installedAll = [];
+
+        for (const inst of payload.installed) {
+          const lt = latestById.get(inst.id);
+          const used = payload.usedSet.has(inst.id);
+          if (!lt) {
+            custom.push({ id: inst.id, installedVer: inst.version, used });
+            installedAll.push({ id: inst.id, installedVer: inst.version, status: 'custom' });
+            continue;
+          }
+          const isOld = inst.version === '0.0.0' || semverGt(lt.version, inst.version);
+          const row = { ...lt, installedVer: inst.version, used };
+          if (isOld) {
+            outdated.push(row);
+            installedAll.push({ id: lt.id, installedVer: inst.version, status: 'outdated' });
+          } else {
+            current.push(row);
+            installedAll.push({ id: lt.id, installedVer: inst.version, status: 'current' });
+          }
+        }
+
+        const missing = payload.hasPayload
+          ? LATEST_TOOLS.filter(t => !installedById.has(t.id.toLowerCase()))
+          : [];
+        const hostOutdated = Boolean(payload.hostVersion && LATEST_META.hostVersion && semverGt(LATEST_META.hostVersion, payload.hostVersion));
+        return {
+          hostOutdated,
+          installedCount: payload.installed.length,
+          outdated,
+          current,
+          missing,
+          custom,
+          installedAll
+        };
+      }
+
+      function renderToolRows(rows, kind) {
+        return rows.map(t => {
+          const usedTag = t.used ? ' <span class="badge upd-pill-used">Used this session</span>' : '';
+          const verCol = kind === 'outdated'
+            ? '<td class="upd-ver-arrow">v' + hEsc(t.installedVer) + ' &rarr; <strong>v' + hEsc(t.version) + '</strong></td>'
+            : (kind === 'current'
+              ? '<td class="upd-ver-arrow">v' + hEsc(t.installedVer) + '</td>'
+              : '<td class="upd-ver-arrow"><strong>v' + hEsc(t.version) + '</strong></td>');
+          const fileUrl = coreHref('tools/' + t.wrName);
+          return '<tr>' +
+            '<td><strong>' + hEsc(t.icon) + ' ' + hEsc(t.name) + '</strong>' + usedTag + '<div style="font-size:12px;color:var(--text-sec);margin-top:2px;">' + hEsc(t.description) + '</div></td>' +
+            '<td><span class="badge">' + hEsc(t.category) + '</span></td>' +
+            verCol +
+            '<td>' + hEsc(fmtBytes(t.sizeBytes)) + '</td>' +
+            '<td style="white-space:nowrap;">' +
+              '<a class="btn btn-sm" href="../tools/' + encodeURIComponent(t.id) + '/">📖 Guide</a> ' +
+              '<a class="btn btn-sm btn-primary" href="' + hEsc(fileUrl) + '" download="' + hEsc(t.wrName) + '" data-umami-event="download-tool" data-umami-event-tool="' + hEsc(t.id) + '">⬇ Save</a>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function renderTableCard(title, sub, rows, kind, collapsible = false) {
+        if (!rows.length) return '';
+        const tbl = '<table class="doc-table"><thead><tr><th>Tool</th><th>Category</th><th>Version</th><th>Size</th><th>Actions</th></tr></thead><tbody>' +
+          renderToolRows(rows, kind) +
+          '</tbody></table>';
+        if (collapsible) {
+          return '<section class="card"><details><summary>' + hEsc(title) + ' (' + rows.length + ')</summary><p style="color:var(--text-sec);margin:8px 0 12px;">' + sub + '</p>' + tbl + '</details></section>';
+        }
+        return '<section class="card"><h2>' + hEsc(title) + ' (' + rows.length + ')</h2><p style="color:var(--text-sec);margin-bottom:10px;">' + sub + '</p>' + tbl + '</section>';
+      }
+
+      function renderPage(triggerUmami) {
+        const payload = parseClientPayload();
+        const report = computeReport(payload);
+        const modeLabel = MODE_LABELS[payload.mode] || 'Latest Release Directory';
+        document.getElementById('upd-mode-badge').textContent = payload.hasPayload ? ('Deployment: ' + modeLabel) : 'Latest Release Directory';
+
+        const hostBadge = document.getElementById('upd-host-badge');
+        if (payload.hostVersion) {
+          hostBadge.textContent = report.hostOutdated
+            ? ('Host Update Available: v' + payload.hostVersion + ' → v' + LATEST_META.hostVersion)
+            : ('Host Up to Date (v' + payload.hostVersion + ')');
+          hostBadge.className = 'badge ' + (report.hostOutdated ? 'badge-write' : 'badge-safe');
+        } else {
+          hostBadge.textContent = 'Latest Host v' + (LATEST_META.hostVersion || '2025.11.1');
+        }
+
+        const subsetBtn = document.getElementById('btn-rebuild-subset');
+        if (payload.hasPayload && payload.installed.length && payload.installed.length < LATEST_TOOLS.length) {
+          const ids = payload.installed.map(x => x.id).join(',');
+          const modeQs = payload.mode === 'bundle' ? '&mode=bundle' : '';
+          subsetBtn.href = '../?tools=' + encodeURIComponent(ids) + modeQs + '#bundle-builder';
+          subsetBtn.textContent = '🧩 Rebuild Your ' + payload.installed.length + '-Tool Bundle →';
+          subsetBtn.style.display = 'inline-flex';
+        } else {
+          subsetBtn.style.display = 'none';
+        }
+
+        const lead = document.getElementById('upd-lead');
+        const heading = document.getElementById('upd-heading');
+        if (!payload.hasPayload) {
+          heading.textContent = 'Latest Releases & Update Checker';
+          lead.innerHTML = 'Browse current versions across all <strong>' + LATEST_TOOLS.length + '</strong> tools. To diff your exact installed tools automatically, click <strong>⚙️ Settings → Check for Updates</strong> inside Host Workbench.';
+        } else if (report.outdated.length === 0 && !report.hostOutdated) {
+          heading.textContent = 'You are up to date!';
+          lead.innerHTML = 'All <strong>' + report.installedCount + '</strong> installed tools and Host <code>v' + hEsc(payload.hostVersion) + '</code> match the latest release.' +
+            (report.missing.length ? ' Plus <strong>' + report.missing.length + '</strong> additional tool(s) are available if you want them.' : '');
+        } else {
+          heading.textContent = (report.outdated.length + (report.hostOutdated ? 1 : 0)) + ' Update(s) Available';
+          lead.innerHTML = 'Checked <strong>' + report.installedCount + '</strong> installed tools under <strong>' + hEsc(modeLabel) + '</strong>. Download individual updated Web Resources below or upgrade in one step.';
+        }
+
+        const statsHtml = payload.hasPayload
+          ? '<div class="upd-stat"><div class="upd-stat-lbl">Installed Tools</div><div class="upd-stat-val">' + report.installedCount + ' / ' + LATEST_TOOLS.length + '</div></div>' +
+            '<div class="upd-stat"><div class="upd-stat-lbl">Updates Available</div><div class="upd-stat-val ' + (report.outdated.length ? 'warn' : 'ok') + '">' + report.outdated.length + '</div></div>' +
+            '<div class="upd-stat"><div class="upd-stat-lbl">Up to Date</div><div class="upd-stat-val ok">' + report.current.length + '</div></div>' +
+            '<div class="upd-stat"><div class="upd-stat-lbl">Not Installed Yet</div><div class="upd-stat-val">' + report.missing.length + '</div></div>'
+          : '<div class="upd-stat"><div class="upd-stat-lbl">Latest Host</div><div class="upd-stat-val">v' + hEsc(LATEST_META.hostVersion) + '</div></div>' +
+            '<div class="upd-stat"><div class="upd-stat-lbl">Built-in Tools</div><div class="upd-stat-val">' + LATEST_TOOLS.length + '</div></div>';
+        document.getElementById('upd-stats').innerHTML = statsHtml;
+
+        let sections = '';
+        if (payload.hasPayload) {
+          sections += renderTableCard('⬆ Updates Available', 'These installed tools have a newer version available.', report.outdated, 'outdated', false);
+          sections += renderTableCard('✨ New Tools Not in Your Deployment', 'These built-in tools are not currently in your bundle or Web Resource prefix.', report.missing, 'missing', true);
+          sections += renderTableCard('✔ Up to Date', 'Your deployed version already matches the latest release.', report.current, 'current', report.outdated.length > 0);
+          if (report.custom.length) {
+            sections += '<section class="card"><h2>🧩 Custom / Local Tools (' + report.custom.length + ')</h2><p style="color:var(--text-sec);margin-bottom:8px;">Tools in your deployment not listed in the standard catalog:</p><p><code>' +
+              report.custom.map(c => hEsc(c.id + ' v' + c.installedVer)).join('</code>, <code>') + '</code></p></section>';
+          }
+        } else {
+          sections += renderTableCard('📦 All Built-in Tools & Current Versions', 'Download individual HTML Web Resources or pack a custom bundle on the home page.', LATEST_TOOLS, 'latest', false);
+        }
+        document.getElementById('upd-sections').innerHTML = sections || '<div class="upd-empty">No tools found to compare.</div>';
+
+        if (triggerUmami) trackUmamiReport(payload, report);
+      }
+
+      renderPage(false);
+      if (location.protocol !== 'file:') {
+        Promise.all([
+          fetch(coreHref('tools/manifest.json'), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+          fetch(coreHref('tools/site-meta.json'), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null)
+        ]).then(([list, meta]) => {
+          if (Array.isArray(list) && list.length) {
+            LATEST_TOOLS = list.map(m => ({
+              id: m.id, wrName: m.wrName, name: m.name, icon: m.icon || '🔧',
+              category: m.category || 'General', version: m.version || '1.0.0',
+              sizeBytes: m.sizeBytes || 0, description: m.description || ''
+            }));
+          }
+          if (meta && meta.hostVersion) LATEST_META = meta;
+          renderPage(true);
+        });
+      } else {
+        renderPage(true);
+      }
+      window.addEventListener('hashchange', () => renderPage(true));
+    })();
+  </script>
+</body>
+</html>
+`;
+  validateInlineScripts(html, 'updates/index.html');
+  return html;
+}
+
 function buildSitemap(orderedTools, categories) {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
     { loc: `${SITE_ORIGIN}/`, priority: '1.0', changefreq: 'weekly' },
     { loc: `${SITE_ORIGIN}/setup/`, priority: '0.95', changefreq: 'weekly' },
     { loc: `${SITE_ORIGIN}/guides/`, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${SITE_ORIGIN}/updates/`, priority: '0.75', changefreq: 'weekly' },
     ...categories.map(c => ({ loc: `${SITE_ORIGIN}/categories/${categorySlug(c)}/`, priority: '0.85', changefreq: 'weekly' })),
     ...orderedTools.map(t => ({ loc: `${SITE_ORIGIN}/tools/${t.id}/`, priority: '0.8', changefreq: 'monthly' }))
   ];
@@ -1388,6 +1762,7 @@ function buildLlmsTxt(orderedTools, categories) {
     `- Public Site & Bundle Builder: ${SITE_ORIGIN}/`,
     `- Setup & Usage Guide: ${SITE_ORIGIN}/setup/`,
     `- All Tool Guides: ${SITE_ORIGIN}/guides/`,
+    `- Update Checker: ${SITE_ORIGIN}/updates/`,
     `- Hosted Workbench: ${CORE_ORIGIN}/dvot_host.html`,
     `- Core Source Repository: https://github.com/DataverseOpenTools/dvot`,
     '',
@@ -1443,6 +1818,11 @@ function syncHomeHtml(orderedTools, guides, categories) {
         </article>`;
   }).join('');
 
+  const analyticsTag = renderAnalyticsTag(false);
+  html = html.replace(
+    /<!-- SSR_ANALYTICS_START -->[\s\S]*?<!-- SSR_ANALYTICS_END -->/,
+    `<!-- SSR_ANALYTICS_START -->${analyticsTag}<!-- SSR_ANALYTICS_END -->`
+  );
   html = html.replace(
     /<!-- SSR_CATS_START -->[\s\S]*?<!-- SSR_CATS_END -->/,
     `<!-- SSR_CATS_START -->${ssrCats}<!-- SSR_CATS_END -->`
@@ -1553,12 +1933,16 @@ function main() {
   fs.mkdirSync(guidesDir, { recursive: true });
   fs.writeFileSync(path.join(guidesDir, 'index.html'), buildGuidesIndex(orderedTools, guides), 'utf8');
 
+  const updatesDir = path.join(SITE_ROOT, 'updates');
+  fs.mkdirSync(updatesDir, { recursive: true });
+  fs.writeFileSync(path.join(updatesDir, 'index.html'), buildUpdatesPage(orderedTools), 'utf8');
+
   fs.writeFileSync(path.join(SITE_ROOT, 'sitemap.xml'), buildSitemap(orderedTools, categories), 'utf8');
   fs.writeFileSync(path.join(SITE_ROOT, 'llms.txt'), buildLlmsTxt(orderedTools, categories), 'utf8');
 
   syncHomeHtml(orderedTools, guides, categories);
 
-  console.log(`PASS: Built setup/index.html, ${orderedTools.length} tool guides, ${categories.length} category hubs, guides/index.html, llms.txt, and sitemap.xml (${orderedTools.length + categories.length + 3} URLs).`);
+  console.log(`PASS: Built setup/index.html, updates/index.html, ${orderedTools.length} tool guides, ${categories.length} category hubs, guides/index.html, llms.txt, and sitemap.xml (${orderedTools.length + categories.length + 4} URLs).`);
 }
 
 main();
