@@ -95,7 +95,7 @@
     "icon": "📊",
     "category": "Data",
     "version": "1.0.0",
-    "sizeBytes": 39406,
+    "sizeBytes": 30237,
     "description": "Count records across Dataverse tables (Total, Active, Inactive, Custom Filter) with HTTP headers inspection & CSV export."
   },
   {
@@ -127,8 +127,8 @@
     "name": "Environment Timeline",
     "icon": "🕒",
     "category": "Diagnostics",
-    "version": "1.0.0",
-    "sizeBytes": 172365,
+    "version": "1.0.1",
+    "sizeBytes": 171486,
     "description": "Unified chronological event timeline across Dataverse & Power Automate: Audits, Plugin Traces, Flow Runs (+ opt-in live Running flows via api.powerplatform.com), System Jobs, Solution Operations, and Sync Logs."
   },
   {
@@ -260,7 +260,7 @@
     "icon": "📅",
     "category": "Flow",
     "version": "1.0.0",
-    "sizeBytes": 60692,
+    "sizeBytes": 51025,
     "description": "Visualise Power Automate cloud flow run history across a 7-day hourly timeline with response headers inspection."
   },
   {
@@ -271,7 +271,7 @@
     "icon": "🧬",
     "category": "Flow",
     "version": "1.0.0",
-    "sizeBytes": 83616,
+    "sizeBytes": 82980,
     "description": "Decode Cloud Flow clientdata or Peek-Code JSON into a readable action tree by resolving OptionSet integer codes to labels and GUIDs to actual Dataverse record names."
   },
   {
