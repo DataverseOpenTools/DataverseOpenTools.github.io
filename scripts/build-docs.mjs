@@ -1223,7 +1223,7 @@ az account get-access-token --resource https://yourorg.crm.dynamics.com --query 
             <strong>Step 2 — Connect in the Hosted Workbench:</strong>
             <div style="margin-top:6px;margin-bottom:6px;"><a class="btn btn-sm btn-primary" href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html">Launch Hosted Workbench →</a></div>
             <ul class="bullet-list" style="font-size:13px;">
-              <li>Stay on the <strong>🌐 Direct Token (Online HTTPS)</strong> tab, enter your <strong>Dataverse Environment URL</strong> (saved locally without secrets), and paste the Bearer token.</li>
+              <li>Stay on the <strong>🌐 Direct Token (Online HTTPS)</strong> tab and paste your org-scoped Bearer token — the <strong>Dataverse Environment URL</strong> auto-fills directly from the token's <code>aud</code> claim.</li>
               <li>The host validates JWT format, expiration, and <code>aud</code> audience locally before connecting — your token lives strictly in tab RAM and is never saved to <code>localStorage</code>, <code>sessionStorage</code>, or URLs.</li>
               <li>Click <strong>Test &amp; Connect</strong> — the header pill turns green (<code>🟢 Direct: yourorg.crm.dynamics.com</code>).</li>
             </ul>

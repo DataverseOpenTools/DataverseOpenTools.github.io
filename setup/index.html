@@ -399,7 +399,7 @@
             <strong>Download All-in-One (Recommended) or Slim Host + Bundle:</strong>
             <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;">
               <a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_all_in_one.html" data-core-href="dvot_all_in_one.html" download="dvot_all_in_one.html">📦 Download All-in-One (~585 KB)</a>
-              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html">⬇️ Download Slim Host (228.5 KB)</a>
+              <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html">⬇️ Download Slim Host (230.7 KB)</a>
               <a class="btn btn-sm" href="../#tools">🧰 Customize Subset in Bundle Builder →</a>
             </div>
             <p style="margin-top:6px;font-size:13px;color:var(--text-sec);"><strong>Why All-in-One is easiest:</strong> All 42 tools are gzip-compressed right inside <code>dvot_all_in_one.html</code> (~11% of Dataverse's 5 MB limit). It requires only 1 upload, works under any publisher prefix without Settings edits, and skips scanning <code>dvot_*</code> Web Resources at startup.</p>
@@ -446,7 +446,7 @@ az account get-access-token --resource https://yourorg.crm.dynamics.com --query 
             <strong>Step 2 — Connect in the Hosted Workbench:</strong>
             <div style="margin-top:6px;margin-bottom:6px;"><a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html">Launch Hosted Workbench →</a></div>
             <ul class="bullet-list" style="font-size:13px;">
-              <li>Stay on the <strong>🌐 Direct Token (Online HTTPS)</strong> tab, enter your <strong>Dataverse Environment URL</strong> (saved locally without secrets), and paste the Bearer token.</li>
+              <li>Stay on the <strong>🌐 Direct Token (Online HTTPS)</strong> tab and paste your org-scoped Bearer token — the <strong>Dataverse Environment URL</strong> auto-fills directly from the token's <code>aud</code> claim.</li>
               <li>The host validates JWT format, expiration, and <code>aud</code> audience locally before connecting — your token lives strictly in tab RAM and is never saved to <code>localStorage</code>, <code>sessionStorage</code>, or URLs.</li>
               <li>Click <strong>Test &amp; Connect</strong> — the header pill turns green (<code>🟢 Direct: yourorg.crm.dynamics.com</code>).</li>
             </ul>
