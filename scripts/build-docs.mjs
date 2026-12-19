@@ -172,6 +172,7 @@ function renderSeoMeta({ title, description, canonical, ogType = 'website', forc
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${esc(canonical)}" />
   <meta property="og:image" content="${OG_IMAGE_URL}" />
+  <meta property="og:image:alt" content="Dataverse Open Tools - 42 zero-trust single-file HTML tools for Microsoft Dataverse" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -1017,7 +1018,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
 function buildSetupPage(orderedTools) {
   const canonicalUrl = `${SITE_ORIGIN}/setup/`;
   const seoTitle = 'Setup & Usage Guide - How to Install, Connect & Use Dataverse Open Tools';
-  const seoDesc = `Step-by-step setup and usage guide for Dataverse Open Tools: deploy ${orderedTools.length} single-file tools inside Dynamics 365 as Web Resources, or run from GitHub Pages / localhost with PowerShell, .NET, or Node.js.`;
+  const seoDesc = `Setup guide for Dataverse Open Tools: upload 1 ~369 KB HTML Web Resource with all ${orderedTools.length} tools in Dynamics 365, or run online using an in-memory Bearer token (plus optional Pro-Code local proxy).`;
 
   let hostSizeLabel = '163 KB';
   if (fs.existsSync(CORE_SITE_META_PATH)) {
@@ -1041,8 +1042,8 @@ function buildSetupPage(orderedTools) {
         name: 'How to set up Dataverse Open Tools',
         description: seoDesc,
         step: [
-          { '@type': 'HowToStep', position: 1, name: 'Choose a mode', text: 'Run inside Dynamics 365 as Web Resources (no local CLI required), or run from GitHub Pages / local clone using the dev-server auth proxy.' },
-          { '@type': 'HowToStep', position: 2, name: 'Connect to Dataverse', text: 'Upload dvot_all_in_one.html in Power Apps and publish, or sign in with az login, start dev-server, and connect http://127.0.0.1:8787.' },
+          { '@type': 'HowToStep', position: 1, name: 'Choose how to run', text: 'Upload the 1-file ~369 KB Web Resource inside Dynamics 365 (zero tokens or CLI), or open the Online Workbench in your browser with a Bearer token.' },
+          { '@type': 'HowToStep', position: 2, name: 'Connect to Dataverse', text: 'Inside Dynamics 365, open the published Web Resource URL. Online, paste an org-scoped Bearer token from Azure Cloud Shell or Azure CLI to auto-fill your org URL (or connect a Pro-Code local proxy).' },
           { '@type': 'HowToStep', position: 3, name: 'Run tools safely', text: 'Use the sidebar or Ctrl+K Command Palette to open tools under Safe Mode or Zero Trust Security Gateway protection.' }
         ]
       },
@@ -1462,7 +1463,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
           <p class="lead" id="upd-lead">Comparing latest available tool versions. Launch this page from inside Host Workbench (<code>⚙️ Settings → Check for Updates</code>) to diff your exact deployed versions.</p>
           <div class="upd-actions" id="upd-cta-row">
             <a class="btn btn-primary" href="${CORE_ORIGIN}/dvot_all_in_one.html" data-core-href="dvot_all_in_one.html" download="dvot_all_in_one.html" data-umami-event="download-all-in-one">📦 Download Latest All-in-One</a>
-            <a class="btn" id="btn-rebuild-subset" href="../#bundle-builder" style="display:none;" data-umami-event="open-custom-bundle">🧩 Rebuild Your Custom Bundle →</a>
+            <a class="btn" id="btn-rebuild-subset" href="../tools/#custom-bundle-details" style="display:none;" data-umami-event="open-custom-bundle">🧩 Rebuild Your Custom Bundle →</a>
             <a class="btn" id="btn-dl-host" href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html" data-umami-event="download-host">⚡ Download Slim Host (dvot_host.html)</a>
           </div>
         </div>
@@ -1935,8 +1936,8 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
           <p class="lead" style="margin:0;">Every tool below is already included inside the 1-file D365 Web Resource and the Online Workbench - filter, read guides, or open directly.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="btn-dl-all-in-one" class="btn btn-primary"><span>📦 Download D365 Web Resource (<span id="all-in-one-size-lbl">~369 KB</span>)</span></button>
-          <a href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" class="btn">🌐 Run Online Without Upload →</a>
+          <button type="button" id="btn-dl-all-in-one" class="btn btn-primary" data-umami-event="download-all-in-one"><span>📦 Download D365 Web Resource (<span id="all-in-one-size-lbl" data-locked="1">~369 KB</span>)</span></button>
+          <a href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" class="btn" data-umami-event="launch-online">🌐 Run Online Without Upload →</a>
         </div>
       </div>
       <div id="catalog-aio-status" class="bundle-status" style="display:none;margin-top:10px;"></div>

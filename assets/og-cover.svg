@@ -30,21 +30,21 @@
 
   <!-- Main Headline -->
   <text x="76" y="242" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="60" font-weight="800" letter-spacing="-1">Dataverse Open Tools</text>
-  <text x="76" y="304" fill="#d8e6f8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="32" font-weight="600">Zero-Trust Tools for Microsoft Dataverse</text>
-  <text x="76" y="352" fill="#9fb0c7" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="24" font-weight="400">Run in Dynamics 365 as Web Resources or locally via PowerShell, .NET &amp; Node.js proxy</text>
+  <text x="76" y="304" fill="#d8e6f8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="32" font-weight="600">42 Zero-Trust Browser Tools for Microsoft Dataverse</text>
+  <text x="76" y="352" fill="#9fb0c7" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="24" font-weight="400">Upload 1 ~369 KB Web Resource in Dynamics 365 or run online with a Bearer token</text>
 
   <!-- Feature Pills Row 1 -->
-  <rect x="76" y="405" width="252" height="52" rx="12" fill="#1e2d48" stroke="#35507d" stroke-width="1.5"/>
-  <text x="202" y="437" text-anchor="middle" fill="#eaf0f8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="18" font-weight="600">FetchXML · SQL · Web API</text>
+  <rect x="76" y="405" width="300" height="52" rx="12" fill="#1e2d48" stroke="#35507d" stroke-width="1.5"/>
+  <text x="226" y="437" text-anchor="middle" fill="#eaf0f8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="18" font-weight="600">Advanced Find · FetchXML · SQL</text>
 
-  <rect x="344" y="405" width="234" height="52" rx="12" fill="#1e2d48" stroke="#35507d" stroke-width="1.5"/>
-  <text x="461" y="437" text-anchor="middle" fill="#eaf0f8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="18" font-weight="600">Schema &amp; ERD Visuals</text>
+  <rect x="392" y="405" width="236" height="52" rx="12" fill="#1e2d48" stroke="#35507d" stroke-width="1.5"/>
+  <text x="510" y="437" text-anchor="middle" fill="#eaf0f8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="18" font-weight="600">Flow Diffs &amp; Calendar</text>
 
-  <rect x="594" y="405" width="260" height="52" rx="12" fill="#1e2d48" stroke="#35507d" stroke-width="1.5"/>
-  <text x="724" y="437" text-anchor="middle" fill="#eaf0f8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="18" font-weight="600">Flow &amp; Plugin Diagnostics</text>
+  <rect x="644" y="405" width="232" height="52" rx="12" fill="#1e2d48" stroke="#35507d" stroke-width="1.5"/>
+  <text x="760" y="437" text-anchor="middle" fill="#eaf0f8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="18" font-weight="600">Schema &amp; ERD Visuals</text>
 
-  <rect x="870" y="405" width="254" height="52" rx="12" fill="#1e2d48" stroke="#35507d" stroke-width="1.5"/>
-  <text x="997" y="437" text-anchor="middle" fill="#eaf0f8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="18" font-weight="600">Security &amp; Solution Audit</text>
+  <rect x="892" y="405" width="232" height="52" rx="12" fill="#1e2d48" stroke="#35507d" stroke-width="1.5"/>
+  <text x="1008" y="437" text-anchor="middle" fill="#eaf0f8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="18" font-weight="600">Security &amp; Audit Trace</text>
 
   <!-- Bottom Bar -->
   <line x1="76" y1="510" x2="1124" y2="510" stroke="#2a3d5e" stroke-width="1.5"/>

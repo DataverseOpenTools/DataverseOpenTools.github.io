@@ -3,26 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dataverse Open Tools - Zero-Trust Dataverse Tools</title>
+  <title>Dataverse Open Tools - 42 Browser Tools for Dataverse &amp; Power Platform</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2316213e'/%3E%3Cstop offset='100%25' stop-color='%230078d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M36 8L14 36h15l-3 20 24-28H35z' fill='%2360b4ff' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <meta name="description" content="Free, zero-trust, single-file HTML Dataverse &amp; Power Platform tools: Classic Advanced Find, FetchXML Runner, SQL Query, Flow Diagnostics, Security Role Matrix &amp; more." />
+  <meta name="description" content="42 free, zero-trust browser tools for Microsoft Dataverse &amp; Power Platform. Upload 1 ~369 KB D365 Web Resource or run online with a Bearer token: Advanced Find, FetchXML, SQL, Flow Diffs &amp; Role Matrix." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0078d4" />
   <link rel="canonical" href="https://dataverseopentools.github.io/" />
   <meta property="og:site_name" content="Dataverse Open Tools" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Dataverse Open Tools - Zero-Trust Dataverse Workbench" />
-  <meta property="og:description" content="Zero-trust single-file HTML workbench for Microsoft Dataverse. Upload 1 All-in-One Web Resource in Dynamics 365 or run online with a Bearer token." />
+  <meta property="og:title" content="Dataverse Open Tools - 42 Browser Tools for Dataverse &amp; Power Platform" />
+  <meta property="og:description" content="42 free zero-trust HTML tools for Microsoft Dataverse. Upload 1 ~369 KB Web Resource in Dynamics 365 or connect online with a Bearer token." />
   <meta property="og:url" content="https://dataverseopentools.github.io/" />
   <meta property="og:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
+  <meta property="og:image:alt" content="Dataverse Open Tools - 42 zero-trust single-file HTML tools for Microsoft Dataverse" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dataverse Open Tools - Zero-Trust Dataverse Workbench" />
-  <meta name="twitter:description" content="Zero-trust HTML workbench for Microsoft Dataverse: Classic Advanced Find, FetchXML, SQL Query, Flow Diagnostics, Security &amp; Solutions." />
+  <meta name="twitter:title" content="Dataverse Open Tools - 42 Browser Tools for Dataverse &amp; Power Platform" />
+  <meta name="twitter:description" content="Upload 1 ~369 KB D365 Web Resource or run online with a Bearer token: Classic Advanced Find, FetchXML, SQL, Flow Diagnostics &amp; Security." />
   <meta name="twitter:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
   <!-- SSR_ANALYTICS_START --><!-- SSR_ANALYTICS_END -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Dataverse Open Tools","url":"https://dataverseopentools.github.io/","potentialAction":{"@type":"SearchAction","target":"https://dataverseopentools.github.io/tools/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"SoftwareApplication","name":"Dataverse Open Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser, macOS, Windows, Linux)","description":"Free, zero-trust, single-file HTML workbench with 42+ Microsoft Dataverse & Power Platform tools.","url":"https://dataverseopentools.github.io/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is Dataverse Open Tools different from desktop tools like XrmToolBox?","acceptedAnswer":{"@type":"Answer","text":"Dataverse Open Tools runs directly in any modern browser across macOS, Linux, and Windows with zero installation. Upload the single All-in-One HTML file into Dynamics 365 as a Web Resource, or open the online workbench and paste an in-memory Bearer token."}},{"@type":"Question","name":"Are Dataverse credentials or OAuth tokens stored in the browser?","acceptedAnswer":{"@type":"Answer","text":"No. Inside Dynamics 365, the workbench uses your active browser session. Online with Direct Token, pasted Bearer tokens live strictly in page RAM and clear when the tab closes - never saved to localStorage, sessionStorage, or cookies."}},{"@type":"Question","name":"How do Zero Trust and Safe Mode protect production Dataverse environments?","acceptedAnswer":{"@type":"Answer","text":"The Host Security Gateway intercepts every tool fetch() call in the browser - requiring explicit approval on every read and write in Zero Trust mode, or on writes in Safe Mode."}},{"@type":"Question","name":"How do I deploy Dataverse Open Tools within Dataverse Web Resource size limits?","acceptedAnswer":{"@type":"Answer","text":"Download the single compressed All-in-One HTML file (dvot_all_in_one.html, ~369 KB, ~7% of Dataverse's 5 MB Web Resource limit) and upload it once into your Solution."}}]}]}</script>
+  <script>
+    (function () {
+      const p = new URLSearchParams(location.search);
+      const h = location.hash;
+      if (p.has('q') || p.has('tools') || p.has('mode') || p.has('cat') || h === '#tools' || h === '#bundle-builder' || h === '#custom-bundle-details') {
+        const nextHash = (h === '#bundle-builder' || h === '#custom-bundle-details') ? '#custom-bundle-details' : '';
+        location.replace('tools/' + location.search + nextHash);
+      }
+    })();
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Dataverse Open Tools","url":"https://dataverseopentools.github.io/","potentialAction":{"@type":"SearchAction","target":"https://dataverseopentools.github.io/tools/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"SoftwareApplication","name":"Dataverse Open Tools","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser, macOS, Windows, Linux)","description":"42 free, zero-trust, single-file HTML tools for Microsoft Dataverse & Power Platform. Deploy as a single ~369 KB Dynamics 365 Web Resource or run online via Direct Token.","url":"https://dataverseopentools.github.io/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is Dataverse Open Tools different from desktop tools like XrmToolBox?","acceptedAnswer":{"@type":"Answer","text":"Dataverse Open Tools runs directly in any modern browser across macOS, Linux, and Windows with zero installation. Upload the single All-in-One HTML file into Dynamics 365 as a Web Resource, or open the online workbench and paste an in-memory Bearer token."}},{"@type":"Question","name":"Are Dataverse credentials or OAuth tokens stored in the browser?","acceptedAnswer":{"@type":"Answer","text":"No. Inside Dynamics 365, the workbench uses your active browser session. Online with Direct Token, pasted Bearer tokens live strictly in page RAM and clear when the tab closes - never saved to localStorage, sessionStorage, or cookies."}},{"@type":"Question","name":"How do Zero Trust and Safe Mode protect production Dataverse environments?","acceptedAnswer":{"@type":"Answer","text":"The Host Security Gateway intercepts every tool fetch() call in the browser - requiring explicit approval on every read and write in Zero Trust mode, or on writes in Safe Mode."}},{"@type":"Question","name":"How do I deploy Dataverse Open Tools within Dataverse Web Resource size limits?","acceptedAnswer":{"@type":"Answer","text":"Download the single compressed All-in-One HTML file (dvot_all_in_one.html, ~369 KB, ~7% of Dataverse's 5 MB Web Resource limit) and upload it once into your Solution."}}]}]}</script>
   <style>
     :root {
       --bg: #f5f7fb;
@@ -212,7 +223,6 @@
     }
     .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
     .card p { font-size: 13.5px; color: var(--text-sec); }
-    .card-steps { margin-top: 10px; padding-left: 18px; font-size: 13px; color: var(--text-sec); display: flex; flex-direction: column; gap: 4px; }
     .card-link { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 600; }
 
     .pro-code-note {
@@ -285,7 +295,7 @@
               <span>☁️ Inside Dynamics 365</span>
               <span class="hero-path-badge">Recommended · No CLI</span>
             </div>
-            <button type="button" id="btn-hero-dl-aio" class="btn btn-primary hero-path-btn" title="Single HTML Web Resource with all 42 built-in tools"><span>📦 Download D365 Web Resource (<span id="hero-aio-size-lbl">~369 KB</span>)</span></button>
+            <button type="button" id="btn-hero-dl-aio" class="btn btn-primary hero-path-btn" title="Single HTML Web Resource with all 42 built-in tools" data-umami-event="download-all-in-one"><span>📦 Download D365 Web Resource (<span id="hero-aio-size-lbl">~369 KB</span>)</span></button>
             <p class="hero-path-sub">Upload 1 HTML file inside Dynamics 365 - uses your existing D365 login with zero tokens or terminal setup.</p>
             <div class="hero-path-meta"><a href="setup/#power-platform">How to upload in 30s →</a></div>
           </div>
@@ -295,7 +305,7 @@
               <span>🌐 Directly Online</span>
               <span class="hero-path-badge">Zero Upload</span>
             </div>
-            <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn hero-path-btn">🌐 Run Online Without Upload →</a>
+            <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn hero-path-btn" data-umami-event="launch-online">🌐 Run Online Without Upload →</a>
             <p class="hero-path-sub">Connect from your browser to any Dev, UAT, or Prod org using an in-memory Bearer token - nothing uploaded to Dataverse.</p>
             <div class="hero-path-meta"><a href="setup/#hosted-direct">Online setup guide →</a></div>
           </div>
