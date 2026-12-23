@@ -248,8 +248,8 @@
     "name": "FetchXML Runner",
     "icon": "🔍",
     "category": "Query",
-    "version": "1.3.1",
-    "sizeBytes": 18765,
+    "version": "1.3.2",
+    "sizeBytes": 19489,
     "description": "Execute FetchXML queries (with paging-cookie pagination, aggregates, $batch fallback, sortable/resizable grid, XML formatting, JS/Xrm snippets, and CSV/JSON export)."
   },
   {
@@ -259,8 +259,8 @@
     "name": "OData Web API",
     "icon": "🌐",
     "category": "Query",
-    "version": "1.1.1",
-    "sizeBytes": 17725,
+    "version": "1.1.2",
+    "sizeBytes": 18445,
     "description": "Execute GET, POST, PATCH, PUT, and DELETE Dataverse OData Web API requests with custom headers, JSON body editor, @odata.nextLink paging, sortable/resizable grid, JS/C# code snippets, and CSV/JSON export."
   },
   {
@@ -281,8 +281,8 @@
     "name": "SQL Query",
     "icon": "🗄️",
     "category": "Query",
-    "version": "1.1.1",
-    "sizeBytes": 26652,
+    "version": "1.1.2",
+    "sizeBytes": 27372,
     "description": "Execute read-only T-SQL SELECT queries via Dataverse Web API (?sql=), auto-resolve FROM tables, expand SELECT * from metadata, sortable/resizable grid, follow @odata.nextLink paging, generate snippets, and export CSV/JSON."
   },
   {
