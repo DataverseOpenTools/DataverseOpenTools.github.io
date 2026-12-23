@@ -1763,11 +1763,26 @@ function buildToolsCatalogPage(orderedTools, categories) {
     return `<button type="button" class="cat-pill${c === 'All' ? ' active' : ''}" data-cat="${esc(c)}">${esc(c)} (${count})</button>`;
   }).join('');
 
+  const SUITE_LABEL = {
+    'wr-manager': 'Web Resources suite', 'wr-code-search': 'Web Resources suite',
+    'solution-inspector': 'Solutions Explorer suite', 'solution-layers': 'Solutions Explorer suite',
+    'personal-views': 'Views & User Settings suite', 'user-settings': 'Views & User Settings suite',
+    'table-map': 'Automation & Cascade Map suite', 'process-chain': 'Automation & Cascade Map suite',
+    'schema-browser': 'Schema & Metadata suite', 'label-explorer': 'Schema & Metadata suite', 'erd-visualizer': 'Schema & Metadata suite',
+    'row-counter': 'Table Stats & Storage suite', 'storage-analyzer': 'Table Stats & Storage suite',
+    'plugin-manager': 'Plugins & Webhooks suite', 'plugin-traces': 'Plugins & Webhooks suite', 'webhook-inspector': 'Plugins & Webhooks suite',
+    'access-checker': 'Security & Access suite', 'role-matrix': 'Security & Access suite', 'field-security': 'Security & Access suite',
+    'record-inspector': 'Record Inspector & Audit suite', 'audit-history': 'Record Inspector & Audit suite',
+    'flow-schedules': 'Flow Schedules & Connections suite', 'conn-refs': 'Flow Schedules & Connections suite'
+  };
+
   const ssrCards = orderedTools.map(t => {
     const fileName = t.wrName;
     const sizeLbl = formatBytes(t.sizeBytes);
     const launchUrl = `${CORE_ORIGIN}/dvot_host.html?tool=${encodeURIComponent(t.id)}`;
     const fileUrl = `${CORE_ORIGIN}/${t.file}`;
+    const suiteLbl = SUITE_LABEL[t.id] || '';
+    const suiteBadge = suiteLbl ? `<span class="tool-size" title="Opens inside a unified multi-tab suite in the workbench">${esc(suiteLbl)}</span>` : '';
     return `
         <article class="tool-card">
           <div>
@@ -1777,7 +1792,7 @@ function buildToolsCatalogPage(orderedTools, categories) {
                 <div class="tool-title-row">
                   <span class="tool-title">${esc(t.name)}</span>
                   <span class="tool-cat">${esc(t.category)}</span>
-                  <span class="tool-size">${esc(sizeLbl)}</span>
+                  <span class="tool-size">${esc(sizeLbl)}</span>${suiteBadge}
                 </div>
                 <p class="tool-desc">${esc(t.description)}</p>
               </div>
@@ -1933,7 +1948,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
             <span class="badge badge-safe">Zero Trust · Zero Install</span>
           </div>
           <h1 style="margin:6px 0 4px;">All ${orderedTools.length} Included Tools</h1>
-          <p class="lead" style="margin:0;">Every tool below is already included inside the 1-file D365 Web Resource and the Online Workbench - filter, read guides, or open directly.</p>
+          <p class="lead" style="margin:0;">Every module below is grouped into 29 unified tools (10 multi-tab suites + 19 standalone tools) inside the 1-file D365 Web Resource and Online Workbench, with collapsible categories, Recents, and a Task Launchpad.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" id="btn-dl-all-in-one" class="btn btn-primary" data-umami-event="download-all-in-one"><span>📦 Download D365 Web Resource (<span id="all-in-one-size-lbl" data-locked="1">~369 KB</span>)</span></button>
