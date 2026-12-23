@@ -28,8 +28,8 @@
     "name": "Views & User Settings",
     "icon": "🔭",
     "category": "Configuration",
-    "version": "2.0.0",
-    "sizeBytes": 138875,
+    "version": "2.0.1",
+    "sizeBytes": 139348,
     "description": "Discover, run FetchXML + LayoutXML, edit, share, reassign, clone, or promote Personal Views/Charts/Dashboards to System Views, and bulk-update User Settings."
   },
   {
@@ -39,8 +39,8 @@
     "name": "Bulk Operations",
     "icon": "♻️",
     "category": "Data",
-    "version": "1.0.0",
-    "sizeBytes": 11333,
+    "version": "1.0.1",
+    "sizeBytes": 11505,
     "description": "Preview records with FetchXML and execute throttled bulk PATCH, state activation/deactivation, or DELETE operations safely under Host Security Gateway."
   },
   {
@@ -61,8 +61,8 @@
     "name": "Duplicate Rules Auditor",
     "icon": "👯",
     "category": "Data",
-    "version": "1.0.0",
-    "sizeBytes": 14289,
+    "version": "1.0.1",
+    "sizeBytes": 14375,
     "description": "Inspect all Dataverse Duplicate Detection Rules, match conditions, operator parameters, case-sensitivity, and test records via RetrieveDuplicates."
   },
   {
@@ -72,8 +72,8 @@
     "name": "Record Inspector & Audit",
     "icon": "🔎",
     "category": "Data",
-    "version": "2.0.0",
-    "sizeBytes": 39333,
+    "version": "2.0.1",
+    "sizeBytes": 39421,
     "description": "Inspect and edit all fields (including hidden attributes) on any record by URL or GUID, and browse field-level RetrieveRecordChangeHistory audit diffs."
   },
   {
@@ -105,8 +105,8 @@
     "name": "Environment Timeline",
     "icon": "🕒",
     "category": "Diagnostics",
-    "version": "1.0.3",
-    "sizeBytes": 171503,
+    "version": "1.0.4",
+    "sizeBytes": 171759,
     "description": "Unified chronological event timeline across Dataverse & Power Automate: Audits, Plugin Traces, Flow Runs (+ opt-in live Running flows via api.powerplatform.com), System Jobs, Solution Operations, and Sync Logs."
   },
   {
@@ -127,8 +127,8 @@
     "name": "Command Bar & Ribbon",
     "icon": "🎀",
     "category": "Extensibility",
-    "version": "1.0.0",
-    "sizeBytes": 17647,
+    "version": "1.0.1",
+    "sizeBytes": 17913,
     "description": "Inspect Modern Command Bar buttons (appactions Power Fx & JavaScript) and Classic RibbonDiffXml diffs (ribbondiffs) per table."
   },
   {
@@ -138,8 +138,8 @@
     "name": "Custom API & Action Runner",
     "icon": "🧰",
     "category": "Extensibility",
-    "version": "1.0.0",
-    "sizeBytes": 14456,
+    "version": "1.0.1",
+    "sizeBytes": 14660,
     "description": "Browse Custom APIs (with Request Parameters, Response Properties & linked Plugin Types) and Classic Actions, auto-build inputs, execute GET/POST requests, and copy snippets."
   },
   {
@@ -160,8 +160,8 @@
     "name": "Web Resources",
     "icon": "🗂️",
     "category": "Extensibility",
-    "version": "2.0.0",
-    "sizeBytes": 80456,
+    "version": "2.0.1",
+    "sizeBytes": 81420,
     "description": "Browse Web Resources in a virtual folder tree, edit inline or upload, preview images/SVGs, diff, publish, and full-text / regex search across JS, HTML, CSS, XML, and ResX."
   },
   {
@@ -171,8 +171,8 @@
     "name": "Flow Calendar",
     "icon": "📅",
     "category": "Flow",
-    "version": "1.0.1",
-    "sizeBytes": 51025,
+    "version": "1.0.2",
+    "sizeBytes": 51161,
     "description": "Visualise Power Automate cloud flow run history across a 7-day hourly timeline with response headers inspection."
   },
   {
@@ -182,8 +182,8 @@
     "name": "Flow CodeView Reader",
     "icon": "🧬",
     "category": "Flow",
-    "version": "1.0.1",
-    "sizeBytes": 82980,
+    "version": "1.0.2",
+    "sizeBytes": 83195,
     "description": "Decode Cloud Flow clientdata or Peek-Code JSON into a readable action tree by resolving OptionSet integer codes to labels and GUIDs to actual Dataverse record names."
   },
   {
@@ -193,8 +193,8 @@
     "name": "Flow Schedules & Connections",
     "icon": "⏰",
     "category": "Flow",
-    "version": "2.0.0",
-    "sizeBytes": 70502,
+    "version": "2.0.1",
+    "sizeBytes": 70638,
     "description": "List Scheduled Cloud Flows by Solution with recurrence timelines and audit Connection References, dependent Cloud Flows, and disconnected references."
   },
   {
@@ -215,8 +215,8 @@
     "name": "Form & View XML",
     "icon": "📋",
     "category": "Metadata",
-    "version": "1.0.0",
-    "sizeBytes": 11191,
+    "version": "1.0.1",
+    "sizeBytes": 11359,
     "description": "Audit FormXML JavaScript libraries, OnLoad/OnSave/OnChange handlers, tabs & fields, plus SavedQuery view layouts and FetchXML."
   },
   {
@@ -237,8 +237,8 @@
     "name": "Advanced Find",
     "icon": "🔎",
     "category": "Query",
-    "version": "3.2.2",
-    "sizeBytes": 164314,
+    "version": "3.2.3",
+    "sizeBytes": 164379,
     "description": "Classic OOTB-style Advanced Find for Dataverse: grouped command ribbon, tabular filter grid with inline Select row, vertical AND/OR brackets, horizontal Edit Columns + Configure Sorting designer, System/Personal Views, clickable Results grid, and toggleable FetchXML/SQL drawer."
   },
   {
@@ -248,8 +248,8 @@
     "name": "FetchXML Runner",
     "icon": "🔍",
     "category": "Query",
-    "version": "1.3.0",
-    "sizeBytes": 18919,
+    "version": "1.3.1",
+    "sizeBytes": 18765,
     "description": "Execute FetchXML queries (with paging-cookie pagination, aggregates, $batch fallback, sortable/resizable grid, XML formatting, JS/Xrm snippets, and CSV/JSON export)."
   },
   {
@@ -259,8 +259,8 @@
     "name": "OData Web API",
     "icon": "🌐",
     "category": "Query",
-    "version": "1.1.0",
-    "sizeBytes": 17326,
+    "version": "1.1.1",
+    "sizeBytes": 17725,
     "description": "Execute GET, POST, PATCH, PUT, and DELETE Dataverse OData Web API requests with custom headers, JSON body editor, @odata.nextLink paging, sortable/resizable grid, JS/C# code snippets, and CSV/JSON export."
   },
   {
@@ -270,8 +270,8 @@
     "name": "Power Platform API",
     "icon": "☁️",
     "category": "Query",
-    "version": "1.1.0",
-    "sizeBytes": 46856,
+    "version": "1.1.1",
+    "sizeBytes": 47282,
     "description": "Test modern Microsoft Power Platform REST API endpoints (api.powerplatform.com) using a pasted Bearer token (e.g. pac auth token): cloudFlows, flowRuns, flowActions, Environments, Connections, Governance, AppManagement, sortable/resizable grid, and Licensing."
   },
   {
@@ -281,8 +281,8 @@
     "name": "SQL Query",
     "icon": "🗄️",
     "category": "Query",
-    "version": "1.1.0",
-    "sizeBytes": 26368,
+    "version": "1.1.1",
+    "sizeBytes": 26652,
     "description": "Execute read-only T-SQL SELECT queries via Dataverse Web API (?sql=), auto-resolve FROM tables, expand SELECT * from metadata, sortable/resizable grid, follow @odata.nextLink paging, generate snippets, and export CSV/JSON."
   },
   {
@@ -314,8 +314,8 @@
     "name": "Solutions Explorer",
     "icon": "📦",
     "category": "Solutions",
-    "version": "2.0.0",
-    "sizeBytes": 38850,
+    "version": "2.0.1",
+    "sizeBytes": 39008,
     "description": "Unified Solutions hub: inspect Solutions, Components, Missing Dependencies, History/ImportJobs, Export ZIP, Managed vs Active Solution Layers, and Delete Blockers."
   }
 ]
