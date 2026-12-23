@@ -276,7 +276,7 @@
       </div>
       <div class="nav-actions">
         <button id="theme-toggle" class="btn icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">🌙</button>
-        <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn btn-primary">Open Host →</a>
+        <a href="https://dataverseopentools.github.io/dvot/" data-core-href="" class="btn btn-primary">Open Host →</a>
       </div>
     </div>
   </header>
@@ -305,7 +305,7 @@
               <span>🌐 Directly Online</span>
               <span class="hero-path-badge">Zero Upload</span>
             </div>
-            <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn hero-path-btn" data-umami-event="launch-online">🌐 Run Online Without Upload →</a>
+            <a href="https://dataverseopentools.github.io/dvot/" data-core-href="" class="btn hero-path-btn" data-umami-event="launch-online">🌐 Run Online Without Upload →</a>
             <p class="hero-path-sub">Connect from your browser to any Dev, UAT, or Prod org using an in-memory Bearer token - nothing uploaded to Dataverse.</p>
             <div class="hero-path-meta"><a href="setup/#hosted-direct">Online setup guide →</a></div>
           </div>
@@ -468,7 +468,7 @@
         <a href="setup/">Setup &amp; Usage Guide</a>
         <a href="guides/">All Tool Guides</a>
         <a href="updates/">Check for Updates</a>
-        <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html">Host Workbench</a>
+        <a href="https://dataverseopentools.github.io/dvot/" data-core-href="">Host Workbench</a>
         <a href="https://github.com/DataverseOpenTools/dvot/blob/main/tools/dvot_template.html" target="_blank" rel="noopener">Tool Template</a>
         <a href="https://github.com/DataverseOpenTools/dvot/blob/main/dev-server/README.md" target="_blank" rel="noopener">Local Proxy Servers</a>
         <a href="https://github.com/DataverseOpenTools/dvot/blob/main/DV-Open-Tools-Developer-Guide.md" target="_blank" rel="noopener">Developer Guide</a>
@@ -480,7 +480,7 @@
   <script src="data/search-index.js"></script>
   <script src="data/bundle.js"></script>
   <script>
-    let HOST_SIZE_BYTES = 274904;
+    let HOST_SIZE_BYTES = 273151;
     const CORE_BASE = (() => {
       const qp = new URLSearchParams(location.search).get('core');
       if (qp) return qp.replace(/\/+$/, '');
@@ -583,7 +583,7 @@
           </div>
           <div class="nav-search-links">
             <a href="tools/${encodeURIComponent(t.id)}/">Guide</a>
-            <a href="${esc(coreUrl(`dvot_host.html?tool=${encodeURIComponent(t.id)}`))}">Open →</a>
+            <a href="${esc(coreUrl(`?tool=${encodeURIComponent(t.id)}`))}">Open →</a>
           </div>
         </div>`).join('');
       const foot = `<a href="tools/?q=${encodeURIComponent(rawQ.trim())}" class="nav-search-foot">Show ${matches.length} match${matches.length === 1 ? '' : 'es'} in All Tools →</a>`;

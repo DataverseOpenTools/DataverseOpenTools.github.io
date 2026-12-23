@@ -287,7 +287,7 @@
       </div>
       <div class="nav-actions">
         <button id="theme-toggle" class="btn icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">🌙</button>
-        <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" class="btn btn-primary">Open Host →</a>
+        <a href="https://dataverseopentools.github.io/dvot/" data-core-href="" class="btn btn-primary">Open Host →</a>
       </div>
     </div>
   </header>
@@ -393,7 +393,7 @@
         <details style="margin-top:14px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--bg);">
           <summary style="cursor:pointer;font-weight:600;font-size:13px;color:var(--text-sec);">Optional: Prefer Slim Host + Custom Subset Bundle or Individual Tools?</summary>
           <div style="margin-top:10px;font-size:13px;color:var(--text-sec);">
-            <p>You can download <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html">slim <code>dvot_host.html</code> (268.5 KB)</a> alongside a smaller subset built in the <a href="../tools/#custom-bundle-details">Custom Bundle Builder</a>, or save individual <code>tools/dvot_*.html</code> files directly.</p>
+            <p>You can download <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html">slim <code>dvot_host.html</code> (266.7 KB)</a> alongside a smaller subset built in the <a href="../tools/#custom-bundle-details">Custom Bundle Builder</a>, or save individual <code>tools/dvot_*.html</code> files directly.</p>
             <p style="margin-top:6px;">If you deploy separate modular Web Resources under a non-<code>dvot</code> publisher prefix (e.g. <code>new_dvot_host.html</code> + <code>new_dvot_bundle_custom.html</code>), open <strong>⚙️ Settings</strong> in the Host, set <strong>Tool Web Resource Prefix</strong> to <code>new_dvot_</code>, and click <strong>Save &amp; Apply</strong> (or click <strong>↻</strong> in the sidebar).</p>
           </div>
         </details>
@@ -401,7 +401,7 @@
 
       <section id="hosted-direct" class="card">
         <h2>🌐 3. Way 2 - Grab a Bearer Token &amp; Run Online (HTTPS · Zero Upload)</h2>
-        <p style="color:var(--text-sec);margin-bottom:12px;">Use <strong>https://dataverseopentools.github.io/dvot/dvot_host.html</strong> directly from your browser without installing a local server or uploading Web Resources.</p>
+        <p style="color:var(--text-sec);margin-bottom:12px;">Use <strong>https://dataverseopentools.github.io/dvot/</strong> directly from your browser without installing a local server or uploading Web Resources.</p>
         <ol class="step-list">
           <li><div>
             <strong>Step 1 - Grab an org-scoped Dataverse Bearer token:</strong>
@@ -418,7 +418,7 @@ az account get-access-token --resource https://yourorg.crm.dynamics.com --query 
           </div></li>
           <li><div>
             <strong>Step 2 - Paste into the Online Workbench:</strong>
-            <div style="margin-top:6px;margin-bottom:6px;"><a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html">🌐 Launch Online Workbench →</a></div>
+            <div style="margin-top:6px;margin-bottom:6px;"><a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/" data-core-href="">🌐 Launch Online Workbench →</a></div>
             <ul class="bullet-list" style="font-size:13px;">
               <li>Stay on the default <strong>🌐 Direct Token (Online)</strong> tab and paste your token (accepts raw JWT, <code>Bearer &lt;jwt&gt;</code>, or JSON output from <code>az</code>).</li>
               <li>Your <strong>Dataverse Environment URL</strong> auto-fills directly from the token's <code>aud</code> claim.</li>
@@ -460,7 +460,7 @@ node dev-server.js --env https://yourorg.crm.dynamics.com        # Node.js 18+</
           </div></li>
           <li><div>
             <strong>Step 3 - Connect the Host:</strong>
-            <div style="margin-top:6px;margin-bottom:6px;"><a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html">Launch Hosted Workbench →</a></div>
+            <div style="margin-top:6px;margin-bottom:6px;"><a class="btn btn-sm btn-primary" href="https://dataverseopentools.github.io/dvot/" data-core-href="">Launch Hosted Workbench →</a></div>
             <ul class="bullet-list" style="font-size:13px;">
               <li>Switch to the <strong>🔌 Local Proxy (Pro-Code)</strong> tab, keep <code>http://127.0.0.1:8787</code>, and click <strong>Test &amp; Connect</strong>.</li>
               <li>If Chrome or Edge asks <em>"Look for and connect to any device on your local network"</em>, click <strong>Allow</strong>.</li>
@@ -580,7 +580,7 @@ node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com</code></pre
             </tr>
             <tr>
               <td><strong><code>404 Not Found</code> at <code>http://127.0.0.1:8787/dvot_host.html</code></strong></td>
-              <td>You downloaded only the <code>dev-server</code> proxy files without cloning the full <code>dvot</code> repository. Keep your proxy running in the terminal and open the hosted workbench at <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html">https://dataverseopentools.github.io/dvot/dvot_host.html</a> instead!</td>
+              <td>You downloaded only the <code>dev-server</code> proxy files without cloning the full <code>dvot</code> repository. Keep your proxy running in the terminal and open the hosted workbench at <a href="https://dataverseopentools.github.io/dvot/" data-core-href="">https://dataverseopentools.github.io/dvot/</a> instead!</td>
             </tr>
             <tr>
               <td><strong><code>dev-server.ps1</code> cannot be loaded (running scripts is disabled)</strong></td>
@@ -608,7 +608,7 @@ node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com</code></pre
         <a href="../setup/">Setup &amp; Usage Guide</a>
         <a href="../guides/">All Tool Guides</a>
         <a href="../updates/">Check for Updates</a>
-        <a href="https://dataverseopentools.github.io/dvot/dvot_host.html" data-core-href="dvot_host.html">Host Workbench</a>
+        <a href="https://dataverseopentools.github.io/dvot/" data-core-href="">Host Workbench</a>
         <a href="https://github.com/DataverseOpenTools/dvot/blob/main/tools/dvot_template.html" target="_blank" rel="noopener">Tool Template</a>
         <a href="https://github.com/DataverseOpenTools/dvot/blob/main/dev-server/README.md" target="_blank" rel="noopener">Local Proxy Servers</a>
         <a href="https://github.com/DataverseOpenTools/dvot/blob/main/DV-Open-Tools-Developer-Guide.md" target="_blank" rel="noopener">Developer Guide</a>
@@ -680,7 +680,7 @@ node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com</code></pre
             '</div>' +
             '<div class="nav-search-links">' +
               '<a href="' + hEsc(rootPrefix) + 'tools/' + encodeURIComponent(t.id) + '/">Guide</a>' +
-              '<a href="' + hEsc(coreUrl('dvot_host.html?tool=' + encodeURIComponent(t.id))) + '">Open →</a>' +
+              '<a href="' + hEsc(coreUrl('?tool=' + encodeURIComponent(t.id))) + '">Open →</a>' +
             '</div>' +
           '</div>'
         ).join('');

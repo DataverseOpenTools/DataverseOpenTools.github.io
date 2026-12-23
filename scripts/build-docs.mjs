@@ -487,7 +487,7 @@ function renderThemeAndCoreScript(prefixToRoot) {
             '</div>' +
             '<div class="nav-search-links">' +
               '<a href="' + hEsc(rootPrefix) + 'tools/' + encodeURIComponent(t.id) + '/">Guide</a>' +
-              '<a href="' + hEsc(coreUrl('dvot_host.html?tool=' + encodeURIComponent(t.id))) + '">Open →</a>' +
+              '<a href="' + hEsc(coreUrl('?tool=' + encodeURIComponent(t.id))) + '">Open →</a>' +
             '</div>' +
           '</div>'
         ).join('');
@@ -545,7 +545,7 @@ function renderNav(prefixToRoot, activeKey) {
       </div>
       <div class="nav-actions">
         <button id="theme-toggle" class="btn icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">🌙</button>
-        <a href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" class="btn btn-primary">Open Host →</a>
+        <a href="${CORE_ORIGIN}/" data-core-href="" class="btn btn-primary">Open Host →</a>
       </div>
     </div>
   </header>`;
@@ -560,7 +560,7 @@ function renderFooter(prefixToRoot) {
         <a href="${prefixToRoot}setup/">Setup &amp; Usage Guide</a>
         <a href="${prefixToRoot}guides/">All Tool Guides</a>
         <a href="${prefixToRoot}updates/">Check for Updates</a>
-        <a href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html">Host Workbench</a>
+        <a href="${CORE_ORIGIN}/" data-core-href="">Host Workbench</a>
         <a href="${GITHUB_DVOT_BLOB}/tools/dvot_template.html" target="_blank" rel="noopener">Tool Template</a>
         <a href="${GITHUB_DVOT_BLOB}/dev-server/README.md" target="_blank" rel="noopener">Local Proxy Servers</a>
         <a href="${GITHUB_DVOT_BLOB}/DV-Open-Tools-Developer-Guide.md" target="_blank" rel="noopener">Developer Guide</a>
@@ -582,7 +582,7 @@ function buildToolPage(tool, guide, index, orderedTools, byId) {
   const sizeLabel = formatBytes(tool.sizeBytes);
   const catSlug = categorySlug(tool.category);
   const canonicalUrl = `${SITE_ORIGIN}/tools/${tool.id}/`;
-  const launchRel = `dvot_host.html?tool=${encodeURIComponent(tool.id)}`;
+  const launchRel = `?tool=${encodeURIComponent(tool.id)}`;
   const seoTitle = `${tool.name} - Free Dataverse ${tool.category} Tool & Guide | Dataverse Open Tools`;
   const seoDesc = `${tool.description} Free, zero-trust Dataverse browser & Web Resource tool.`;
 
@@ -779,7 +779,7 @@ function buildCategoryPage(category, toolsInCat, allCategories, guides) {
   const cardsHtml = toolsInCat.map(t => {
     const g = guides[t.id];
     const isReadOnly = g.securityMode === 'Read-Only';
-    const launchRel = `dvot_host.html?tool=${encodeURIComponent(t.id)}`;
+    const launchRel = `?tool=${encodeURIComponent(t.id)}`;
     return `
       <article class="guide-card">
         <div>
@@ -899,7 +899,7 @@ function buildGuidesIndex(orderedTools, guides) {
   const cardsHtml = orderedTools.map(t => {
     const g = guides[t.id];
     const isReadOnly = g.securityMode === 'Read-Only';
-    const launchRel = `dvot_host.html?tool=${encodeURIComponent(t.id)}`;
+    const launchRel = `?tool=${encodeURIComponent(t.id)}`;
     return `
       <article class="card guide-card" data-cat="${esc(t.category)}" data-mode="${isReadOnly ? 'read' : 'write'}" data-search="${esc(`${t.name} ${t.category} ${t.description} ${g.summary} ${t.wrName}`.toLowerCase())}">
         <div>
@@ -1178,7 +1178,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
 
       <section id="hosted-direct" class="card">
         <h2>🌐 3. Way 2 - Grab a Bearer Token &amp; Run Online (HTTPS · Zero Upload)</h2>
-        <p style="color:var(--text-sec);margin-bottom:12px;">Use <strong>https://dataverseopentools.github.io/dvot/dvot_host.html</strong> directly from your browser without installing a local server or uploading Web Resources.</p>
+        <p style="color:var(--text-sec);margin-bottom:12px;">Use <strong>https://dataverseopentools.github.io/dvot/</strong> directly from your browser without installing a local server or uploading Web Resources.</p>
         <ol class="step-list">
           <li><div>
             <strong>Step 1 - Grab an org-scoped Dataverse Bearer token:</strong>
@@ -1195,7 +1195,7 @@ az account get-access-token --resource https://yourorg.crm.dynamics.com --query 
           </div></li>
           <li><div>
             <strong>Step 2 - Paste into the Online Workbench:</strong>
-            <div style="margin-top:6px;margin-bottom:6px;"><a class="btn btn-sm btn-primary" href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html">🌐 Launch Online Workbench →</a></div>
+            <div style="margin-top:6px;margin-bottom:6px;"><a class="btn btn-sm btn-primary" href="${CORE_ORIGIN}/" data-core-href="">🌐 Launch Online Workbench →</a></div>
             <ul class="bullet-list" style="font-size:13px;">
               <li>Stay on the default <strong>🌐 Direct Token (Online)</strong> tab and paste your token (accepts raw JWT, <code>Bearer &lt;jwt&gt;</code>, or JSON output from <code>az</code>).</li>
               <li>Your <strong>Dataverse Environment URL</strong> auto-fills directly from the token's <code>aud</code> claim.</li>
@@ -1237,7 +1237,7 @@ node dev-server.js --env https://yourorg.crm.dynamics.com        # Node.js 18+</
           </div></li>
           <li><div>
             <strong>Step 3 - Connect the Host:</strong>
-            <div style="margin-top:6px;margin-bottom:6px;"><a class="btn btn-sm btn-primary" href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html">Launch Hosted Workbench →</a></div>
+            <div style="margin-top:6px;margin-bottom:6px;"><a class="btn btn-sm btn-primary" href="${CORE_ORIGIN}/" data-core-href="">Launch Hosted Workbench →</a></div>
             <ul class="bullet-list" style="font-size:13px;">
               <li>Switch to the <strong>🔌 Local Proxy (Pro-Code)</strong> tab, keep <code>http://127.0.0.1:8787</code>, and click <strong>Test &amp; Connect</strong>.</li>
               <li>If Chrome or Edge asks <em>"Look for and connect to any device on your local network"</em>, click <strong>Allow</strong>.</li>
@@ -1357,7 +1357,7 @@ node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com</code></pre
             </tr>
             <tr>
               <td><strong><code>404 Not Found</code> at <code>http://127.0.0.1:8787/dvot_host.html</code></strong></td>
-              <td>You downloaded only the <code>dev-server</code> proxy files without cloning the full <code>dvot</code> repository. Keep your proxy running in the terminal and open the hosted workbench at <a href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html">https://dataverseopentools.github.io/dvot/dvot_host.html</a> instead!</td>
+              <td>You downloaded only the <code>dev-server</code> proxy files without cloning the full <code>dvot</code> repository. Keep your proxy running in the terminal and open the hosted workbench at <a href="${CORE_ORIGIN}/" data-core-href="">https://dataverseopentools.github.io/dvot/</a> instead!</td>
             </tr>
             <tr>
               <td><strong><code>dev-server.ps1</code> cannot be loaded (running scripts is disabled)</strong></td>
@@ -1766,7 +1766,7 @@ function buildToolsCatalogPage(orderedTools, categories) {
   const ssrCards = orderedTools.map(t => {
     const fileName = t.wrName;
     const sizeLbl = formatBytes(t.sizeBytes);
-    const launchUrl = `${CORE_ORIGIN}/dvot_host.html?tool=${encodeURIComponent(t.id)}`;
+    const launchUrl = `${CORE_ORIGIN}/?tool=${encodeURIComponent(t.id)}`;
     const fileUrl = `${CORE_ORIGIN}/${t.file}`;
     return `
         <article class="tool-card">
@@ -1937,7 +1937,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" id="btn-dl-all-in-one" class="btn btn-primary" data-umami-event="download-all-in-one"><span>📦 Download D365 Web Resource (<span id="all-in-one-size-lbl" data-locked="1">~419 KB</span>)</span></button>
-          <a href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" class="btn" data-umami-event="launch-online">🌐 Run Online Without Upload →</a>
+          <a href="${CORE_ORIGIN}/" data-core-href="" class="btn" data-umami-event="launch-online">🌐 Run Online Without Upload →</a>
         </div>
       </div>
       <div id="catalog-aio-status" class="bundle-status" style="display:none;margin-top:10px;"></div>
@@ -2084,7 +2084,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
               '<div class="tool-links">' +
                 '<a class="btn btn-sm" href="' + encodeURIComponent(t.id) + '/" title="Read user guide">📖 Guide</a>' +
                 '<a class="btn btn-sm" href="' + hEsc(coreUrl(t.file)) + '" download="' + hEsc(fileName) + '" title="Download single HTML file (' + hEsc(sizeLbl) + ')">⬇ Save</a>' +
-                '<a class="btn btn-sm btn-primary" href="' + hEsc(coreUrl('dvot_host.html?tool=' + encodeURIComponent(t.id))) + '">Open →</a>' +
+                '<a class="btn btn-sm btn-primary" href="' + hEsc(coreUrl('?tool=' + encodeURIComponent(t.id))) + '">Open →</a>' +
               '</div></div></article>';
         }).join('');
 
@@ -2247,14 +2247,14 @@ function buildLlmsTxt(orderedTools, categories) {
     `- Setup & Usage Guide: ${SITE_ORIGIN}/setup/`,
     `- All Tool Guides: ${SITE_ORIGIN}/guides/`,
     `- Update Checker: ${SITE_ORIGIN}/updates/`,
-    `- Hosted Workbench: ${CORE_ORIGIN}/dvot_host.html`,
+    `- Hosted Workbench: ${CORE_ORIGIN}/`,
     `- Core Source Repository: https://github.com/DataverseOpenTools/dvot`,
     '',
     '## Categories',
     ...categories.map(c => `- [${c}](${SITE_ORIGIN}/categories/${categorySlug(c)}/): ${CATEGORY_INFO[c]?.summary || ''}`),
     '',
     '## Tools',
-    ...orderedTools.map(t => `- [${t.name}](${SITE_ORIGIN}/tools/${t.id}/) (${t.category}) - ${t.description} | Launch: ${CORE_ORIGIN}/dvot_host.html?tool=${t.id}`)
+    ...orderedTools.map(t => `- [${t.name}](${SITE_ORIGIN}/tools/${t.id}/) (${t.category}) - ${t.description} | Launch: ${CORE_ORIGIN}/?tool=${t.id}`)
   ];
   return lines.join('\n') + '\n';
 }
