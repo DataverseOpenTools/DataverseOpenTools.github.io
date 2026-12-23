@@ -172,7 +172,7 @@ function renderSeoMeta({ title, description, canonical, ogType = 'website', forc
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${esc(canonical)}" />
   <meta property="og:image" content="${OG_IMAGE_URL}" />
-  <meta property="og:image:alt" content="Dataverse Open Tools - 42 zero-trust single-file HTML tools for Microsoft Dataverse" />
+  <meta property="og:image:alt" content="Dataverse Open Tools - 40+ zero-trust single-file HTML utilities for Microsoft Dataverse" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -861,8 +861,8 @@ function buildGuidesIndex(orderedTools, guides) {
   const categories = ['All', ...new Set(orderedTools.map(t => t.category))];
   const realCategories = categories.filter(c => c !== 'All');
   const canonicalUrl = `${SITE_ORIGIN}/guides/`;
-  const seoTitle = `Tool User Guides (All ${orderedTools.length} Dataverse Tools) | Dataverse Open Tools`;
-  const seoDesc = `Step-by-step user guides, required Dataverse security privileges, and Zero-Trust / Safe Mode notes for all ${orderedTools.length} free browser-based Dataverse Open Tools.`;
+  const seoTitle = `Tool User Guides (40+ Dataverse Utilities) | Dataverse Open Tools`;
+  const seoDesc = `Step-by-step user guides, required Dataverse security privileges, and Zero-Trust / Safe Mode notes for 40+ free browser-based Dataverse Open Tools utilities across ${orderedTools.length} unified tools.`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -954,7 +954,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
 
     <section class="guide-hero">
       <h1>Dataverse Open Tools - User Guides</h1>
-      <p class="lead">Step-by-step documentation, required Dataverse security privileges, Zero-Trust &amp; Safe Mode Security Gateway notes, and troubleshooting tips for all ${orderedTools.length} single-file tools.</p>
+      <p class="lead">Step-by-step documentation, required Dataverse security privileges, Zero-Trust &amp; Safe Mode Security Gateway notes, and troubleshooting tips for 40+ utilities organized into ${orderedTools.length} unified single-file tools.</p>
       <div class="callout tip" style="margin-top:14px;margin-bottom:0;">
         <strong>First time here?</strong> Looking for how to install, authenticate, or connect to your Dataverse org? Read the <a href="../setup/"><strong>Setup &amp; Usage Guide →</strong></a>
       </div>
@@ -965,7 +965,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
     </div>
 
     <div class="guides-toolbar">
-      <input id="guide-search" class="search-box" type="search" placeholder="Search ${orderedTools.length} tool guides by name, API, or keyword…" />
+      <input id="guide-search" class="search-box" type="search" placeholder="Search tool guides by name, API, or keyword..." />
       <div class="pill-group" id="guide-cats">
         ${categories.map((c, idx) => `<button type="button" class="cat-btn${idx === 0 ? ' active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('\n        ')}
       </div>
@@ -1018,7 +1018,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
 function buildSetupPage(orderedTools) {
   const canonicalUrl = `${SITE_ORIGIN}/setup/`;
   const seoTitle = 'Setup & Usage Guide - How to Install, Connect & Use Dataverse Open Tools';
-  const seoDesc = `Setup guide for Dataverse Open Tools: upload 1 ~369 KB HTML Web Resource with all ${orderedTools.length} tools in Dynamics 365, or run online using an in-memory Bearer token (plus optional Pro-Code local proxy).`;
+  const seoDesc = `Setup guide for Dataverse Open Tools: upload 1 ~412 KB HTML Web Resource with 40+ utilities in Dynamics 365, or run online using an in-memory Bearer token (plus optional Pro-Code local proxy).`;
 
   let hostSizeLabel = '163 KB';
   if (fs.existsSync(CORE_SITE_META_PATH)) {
@@ -1042,7 +1042,7 @@ function buildSetupPage(orderedTools) {
         name: 'How to set up Dataverse Open Tools',
         description: seoDesc,
         step: [
-          { '@type': 'HowToStep', position: 1, name: 'Choose how to run', text: 'Upload the 1-file ~369 KB Web Resource inside Dynamics 365 (zero tokens or CLI), or open the Online Workbench in your browser with a Bearer token.' },
+          { '@type': 'HowToStep', position: 1, name: 'Choose how to run', text: 'Upload the 1-file ~412 KB Web Resource inside Dynamics 365 (zero tokens or CLI), or open the Online Workbench in your browser with a Bearer token.' },
           { '@type': 'HowToStep', position: 2, name: 'Connect to Dataverse', text: 'Inside Dynamics 365, open the published Web Resource URL. Online, paste an org-scoped Bearer token from Azure Cloud Shell or Azure CLI to auto-fill your org URL (or connect a Pro-Code local proxy).' },
           { '@type': 'HowToStep', position: 3, name: 'Run tools safely', text: 'Use the sidebar or Ctrl+K Command Palette to open tools under Safe Mode or Zero Trust Security Gateway protection.' }
         ]
@@ -1082,12 +1082,12 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
           <div class="meta-row">
             <span class="badge badge-brand">Getting Started</span>
             <span class="badge badge-safe">Zero Build Steps · Zero Browser Tokens</span>
-            <span class="badge">${orderedTools.length} Tools Included</span>
+            <span class="badge">40+ Utilities Included</span>
           </div>
           <h1>Setup &amp; Usage Guide</h1>
           <p class="lead">Dataverse Open Tools runs two easy ways: upload <strong>1 All-in-One HTML file</strong> inside Dynamics 365, or run <strong>online in your browser</strong> with a pasted Bearer token. Pro-code local proxy &amp; custom bundle options are tucked neatly below.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="${CORE_ORIGIN}/dvot_all_in_one.html" data-core-href="dvot_all_in_one.html" download="dvot_all_in_one.html">📦 1. Download D365 Web Resource (~369 KB)</a>
+            <a class="btn btn-primary" href="${CORE_ORIGIN}/dvot_all_in_one.html" data-core-href="dvot_all_in_one.html" download="dvot_all_in_one.html">📦 1. Download D365 Web Resource (~412 KB)</a>
             <a href="#power-platform" class="btn">☁️ Option A: Inside Dynamics 365</a>
             <a href="#hosted-direct" class="btn">🌐 Option B: Grab Token &amp; Run Online</a>
             <a href="#hosted-proxy" class="btn">👩‍💻 Pro-Code: Local Proxy &amp; Repo</a>
@@ -1111,14 +1111,14 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
     <div class="guide-grid">
       <section id="choose" class="card">
         <h2>🧭 1. Two Main Ways to Use Dataverse Open Tools</h2>
-        <p style="color:var(--text-sec);margin-bottom:12px;">Both run the exact same workbench and ${orderedTools.length} tools - pick whichever fits your environment best:</p>
+        <p style="color:var(--text-sec);margin-bottom:12px;">Both run the exact same workbench and 40+ utilities - pick whichever fits your environment best:</p>
         <div class="setup-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
           <div class="setup-card">
             <div>
               <h3>📦 Way 1 - 1-File All-in-One (Inside Dynamics 365)</h3>
               <p><strong>Easiest for teams &amp; makers</strong> - zero CLI, zero tokens, zero CORS.</p>
               <ul class="bullet-list" style="margin-top:8px;font-size:12.5px;">
-                <li>Download 1 compressed file (<code>dvot_all_in_one.html</code>, ~369 KB)</li>
+                <li>Download 1 compressed file (<code>dvot_all_in_one.html</code>, ~412 KB)</li>
                 <li>Upload as a single HTML Web Resource &amp; Publish</li>
                 <li>Uses your active Dynamics 365 browser session</li>
               </ul>
@@ -1145,14 +1145,14 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
 
       <section id="power-platform" class="card">
         <h2>📦 2. Way 1 - Single-File All-in-One Inside Dynamics 365</h2>
-        <p style="color:var(--text-sec);margin-bottom:12px;">No terminal, no CLI, and no local server required. Deploy the entire suite as <strong>one single HTML Web Resource</strong> (<code>dvot_all_in_one.html</code>, ~369 KB - ~7% of Dataverse's 5 MB limit).</p>
+        <p style="color:var(--text-sec);margin-bottom:12px;">No terminal, no CLI, and no local server required. Deploy the entire suite as <strong>one single HTML Web Resource</strong> (<code>dvot_all_in_one.html</code>, ~412 KB - ~8% of Dataverse's 5 MB limit).</p>
         <ol class="step-list">
           <li><div>
             <strong>Download All-in-One HTML:</strong>
             <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;">
-              <a class="btn btn-sm btn-primary" href="${CORE_ORIGIN}/dvot_all_in_one.html" data-core-href="dvot_all_in_one.html" download="dvot_all_in_one.html">📦 Download D365 Web Resource (~369 KB)</a>
+              <a class="btn btn-sm btn-primary" href="${CORE_ORIGIN}/dvot_all_in_one.html" data-core-href="dvot_all_in_one.html" download="dvot_all_in_one.html">📦 Download D365 Web Resource (~412 KB)</a>
             </div>
-            <p style="margin-top:6px;font-size:13px;color:var(--text-sec);">All ${orderedTools.length} tools are gzip-compressed inside <code>dvot_all_in_one.html</code>. It works under any solution publisher prefix with zero settings changes.</p>
+            <p style="margin-top:6px;font-size:13px;color:var(--text-sec);">All 40+ utilities (${orderedTools.length} unified single-file tools) are gzip-compressed inside <code>dvot_all_in_one.html</code>. It works under any solution publisher prefix with zero settings changes.</p>
           </div></li>
           <li><div>
             <strong>Upload as an HTML Web Resource in Power Apps:</strong>
@@ -1261,7 +1261,7 @@ node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com</code></pre
 
       <section id="using-workbench" class="card">
         <h2>🧭 6. How to Use the Workbench</h2>
-        <p style="color:var(--text-sec);margin-bottom:12px;">Once connected (green status in the bottom bar and header), all ${orderedTools.length} tools load in the left sidebar grouped by category.</p>
+        <p style="color:var(--text-sec);margin-bottom:12px;">Once connected (green status in the bottom bar and header), all 40+ utilities (${orderedTools.length} unified tools) load in the left sidebar grouped by collapsible category.</p>
         <table class="doc-table">
           <thead><tr><th>Feature</th><th>How to Use It</th></tr></thead>
           <tbody>
@@ -1403,7 +1403,7 @@ node dev-server/dev-server.js --env https://yourorg.crm.dynamics.com</code></pre
 function buildUpdatesPage(orderedTools) {
   const canonicalUrl = `${SITE_ORIGIN}/updates/`;
   const seoTitle = 'Check for Updates - Host & Tool Versions | Dataverse Open Tools';
-  const seoDesc = `Compare your installed Dataverse Open Tools Host and tool versions against the latest ${orderedTools.length} releases and download updated Web Resources or custom bundles.`;
+  const seoDesc = `Compare your installed Dataverse Open Tools Host and tool versions against the latest releases (40+ utilities across ${orderedTools.length} unified tools) and download updated Web Resources or custom bundles.`;
   const siteMeta = fs.existsSync(CORE_SITE_META_PATH)
     ? JSON.parse(fs.readFileSync(CORE_SITE_META_PATH, 'utf8'))
     : { hostVersion: '2025.11.1', hostSizeBytes: 0, toolCount: orderedTools.length };
@@ -1751,8 +1751,8 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
 
 function buildToolsCatalogPage(orderedTools, categories) {
   const canonicalUrl = `${SITE_ORIGIN}/tools/`;
-  const seoTitle = `All ${orderedTools.length} Dataverse & Power Platform Tools | Dataverse Open Tools`;
-  const seoDesc = `Search, filter, launch online, or bundle all ${orderedTools.length} single-file HTML tools for Microsoft Dataverse and Power Platform.`;
+  const seoTitle = `All 40+ Dataverse & Power Platform Utilities | Dataverse Open Tools`;
+  const seoDesc = `Search, filter, launch online, or bundle 40+ utilities packaged into ${orderedTools.length} single-file HTML tools for Microsoft Dataverse and Power Platform.`;
   const siteMeta = fs.existsSync(CORE_SITE_META_PATH)
     ? JSON.parse(fs.readFileSync(CORE_SITE_META_PATH, 'utf8'))
     : { hostSizeBytes: 236255 };
@@ -1763,26 +1763,11 @@ function buildToolsCatalogPage(orderedTools, categories) {
     return `<button type="button" class="cat-pill${c === 'All' ? ' active' : ''}" data-cat="${esc(c)}">${esc(c)} (${count})</button>`;
   }).join('');
 
-  const SUITE_LABEL = {
-    'wr-manager': 'Web Resources suite', 'wr-code-search': 'Web Resources suite',
-    'solution-inspector': 'Solutions Explorer suite', 'solution-layers': 'Solutions Explorer suite',
-    'personal-views': 'Views & User Settings suite', 'user-settings': 'Views & User Settings suite',
-    'table-map': 'Automation & Cascade Map suite', 'process-chain': 'Automation & Cascade Map suite',
-    'schema-browser': 'Schema & Metadata suite', 'label-explorer': 'Schema & Metadata suite', 'erd-visualizer': 'Schema & Metadata suite',
-    'row-counter': 'Table Stats & Storage suite', 'storage-analyzer': 'Table Stats & Storage suite',
-    'plugin-manager': 'Plugins & Webhooks suite', 'plugin-traces': 'Plugins & Webhooks suite', 'webhook-inspector': 'Plugins & Webhooks suite',
-    'access-checker': 'Security & Access suite', 'role-matrix': 'Security & Access suite', 'field-security': 'Security & Access suite',
-    'record-inspector': 'Record Inspector & Audit suite', 'audit-history': 'Record Inspector & Audit suite',
-    'flow-schedules': 'Flow Schedules & Connections suite', 'conn-refs': 'Flow Schedules & Connections suite'
-  };
-
   const ssrCards = orderedTools.map(t => {
     const fileName = t.wrName;
     const sizeLbl = formatBytes(t.sizeBytes);
     const launchUrl = `${CORE_ORIGIN}/dvot_host.html?tool=${encodeURIComponent(t.id)}`;
     const fileUrl = `${CORE_ORIGIN}/${t.file}`;
-    const suiteLbl = SUITE_LABEL[t.id] || '';
-    const suiteBadge = suiteLbl ? `<span class="tool-size" title="Opens inside a unified multi-tab suite in the workbench">${esc(suiteLbl)}</span>` : '';
     return `
         <article class="tool-card">
           <div>
@@ -1792,7 +1777,7 @@ function buildToolsCatalogPage(orderedTools, categories) {
                 <div class="tool-title-row">
                   <span class="tool-title">${esc(t.name)}</span>
                   <span class="tool-cat">${esc(t.category)}</span>
-                  <span class="tool-size">${esc(sizeLbl)}</span>${suiteBadge}
+                  <span class="tool-size">${esc(sizeLbl)}</span>
                 </div>
                 <p class="tool-desc">${esc(t.description)}</p>
               </div>
@@ -1830,7 +1815,7 @@ function buildToolsCatalogPage(orderedTools, categories) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: `Dataverse Open Tools - All ${orderedTools.length} Tools`,
+    name: `Dataverse Open Tools - 40+ Utilities`,
     description: seoDesc,
     url: canonicalUrl,
     mainEntity: {
@@ -1944,14 +1929,14 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
       <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;">
         <div>
           <div class="meta-row">
-            <span class="badge badge-brand">${orderedTools.length} Single-File HTML Tools</span>
+            <span class="badge badge-brand">40+ Utilities · ${orderedTools.length} Unified Tools</span>
             <span class="badge badge-safe">Zero Trust · Zero Install</span>
           </div>
-          <h1 style="margin:6px 0 4px;">All ${orderedTools.length} Included Tools</h1>
-          <p class="lead" style="margin:0;">Every module below is grouped into 29 unified tools (10 multi-tab suites + 19 standalone tools) inside the 1-file D365 Web Resource and Online Workbench, with collapsible categories, Recents, and a Task Launchpad.</p>
+          <h1 style="margin:6px 0 4px;">40+ Included Utilities</h1>
+          <p class="lead" style="margin:0;">Packaged into ${orderedTools.length} clean single-file HTML tools (10 multi-tab suites + 19 standalone tools) inside both the 1-file D365 Web Resource and Online Workbench, with collapsible categories, Recents, and a Task Launchpad.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="btn-dl-all-in-one" class="btn btn-primary" data-umami-event="download-all-in-one"><span>📦 Download D365 Web Resource (<span id="all-in-one-size-lbl" data-locked="1">~369 KB</span>)</span></button>
+          <button type="button" id="btn-dl-all-in-one" class="btn btn-primary" data-umami-event="download-all-in-one"><span>📦 Download D365 Web Resource (<span id="all-in-one-size-lbl" data-locked="1">~412 KB</span>)</span></button>
           <a href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" class="btn" data-umami-event="launch-online">🌐 Run Online Without Upload →</a>
         </div>
       </div>
@@ -1991,7 +1976,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
             <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-sec);cursor:pointer;white-space:nowrap;" title="Deflate + Base91 compress the bundle payload"><input id="chk-bundle-gzip" type="checkbox" checked /> Compress (Deflate+B91)</label>
             <input id="bundle-name" class="bundle-name-input" type="text" value="dvot_all_in_one_custom" title="Web Resource filename (saved as .html)" aria-label="Bundle filename" />
             <button type="button" id="btn-dl-selected" class="btn btn-sm btn-primary" disabled>📦 Download Selected (<span id="btn-sel-size">0 KB</span>)</button>
-            <button type="button" id="btn-dl-all" class="btn btn-sm"><span>📥 <span id="btn-all-mode-lbl">Download D365 Web Resource</span> (<span id="all-size-lbl">~369 KB</span>)</span></button>
+            <button type="button" id="btn-dl-all" class="btn btn-sm"><span>📥 <span id="btn-all-mode-lbl">Download D365 Web Resource</span> (<span id="all-size-lbl">~412 KB</span>)</span></button>
             <a id="download-host-btn" href="${CORE_ORIGIN}/dvot_host.html" data-core-href="dvot_host.html" download="dvot_host.html" class="btn btn-sm">⬇️ Slim Host (<span id="host-size-lbl">${esc(formatBytes(hostSizeBytes))}</span>)</a>
           </div>
         </div>
@@ -2255,7 +2240,7 @@ function buildLlmsTxt(orderedTools, categories) {
   const lines = [
     '# Dataverse Open Tools',
     '',
-    `> ${orderedTools.length} free, zero-trust single-file HTML developer tools for Microsoft Dataverse & Power Platform.`,
+    `> 40+ free, zero-trust browser utilities (packaged in ${orderedTools.length} single-file HTML tools) for Microsoft Dataverse & Power Platform.`,
     '',
     `- Public Site: ${SITE_ORIGIN}/`,
     `- Tools Catalog & Custom Bundle Builder: ${SITE_ORIGIN}/tools/`,
@@ -2283,8 +2268,8 @@ function syncHomeHtml(orderedTools, guides, categories) {
     /<!-- SSR_ANALYTICS_START -->[\s\S]*?<!-- SSR_ANALYTICS_END -->/,
     `<!-- SSR_ANALYTICS_START -->${analyticsTag}<!-- SSR_ANALYTICS_END -->`
   );
-  html = html.replace(/(<strong id="hero-tools-count">)[^<]*(<\/strong>)/, `$1${orderedTools.length}$2`);
-  html = html.replace(/(<span id="tools-count">)[^<]*(<\/span>)/, `$1${orderedTools.length}$2`);
+  html = html.replace(/(<strong id="hero-tools-count">)[^<]*(<\/strong>)/, `$140+$2`);
+  html = html.replace(/(<span id="tools-count">)[^<]*(<\/span>)/, `$140+$2`);
 
   if (fs.existsSync(CORE_SITE_META_PATH)) {
     const meta = JSON.parse(fs.readFileSync(CORE_SITE_META_PATH, 'utf8'));

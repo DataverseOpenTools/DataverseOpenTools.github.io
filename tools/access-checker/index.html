@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Access Diagnostics - Free Dataverse Security Tool &amp; Guide | Dataverse Open Tools</title>
+  <title>Security &amp; Access - Free Dataverse Security Tool &amp; Guide | Dataverse Open Tools</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2316213e'/%3E%3Cstop offset='100%25' stop-color='%230078d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M36 8L14 36h15l-3 20 24-28H35z' fill='%2360b4ff' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <meta name="description" content="Diagnose effective record permissions via RetrievePrincipalAccess and inspect Security Roles, Team memberships, and record ownership. Free, zero-trust Dataverse browser &amp; Web Resource tool." />
+  <meta name="description" content="Diagnose effective record permissions (RetrievePrincipalAccess), compare Security Role table privileges side-by-side, and edit Column Security Profiles. Free, zero-trust Dataverse browser &amp; Web Resource tool." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0078d4" />
   <link rel="canonical" href="https://dataverseopentools.github.io/tools/access-checker/" />
   <meta property="og:site_name" content="Dataverse Open Tools" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Access Diagnostics - Free Dataverse Security Tool &amp; Guide | Dataverse Open Tools" />
-  <meta property="og:description" content="Diagnose effective record permissions via RetrievePrincipalAccess and inspect Security Roles, Team memberships, and record ownership. Free, zero-trust Dataverse browser &amp; Web Resource tool." />
+  <meta property="og:title" content="Security &amp; Access - Free Dataverse Security Tool &amp; Guide | Dataverse Open Tools" />
+  <meta property="og:description" content="Diagnose effective record permissions (RetrievePrincipalAccess), compare Security Role table privileges side-by-side, and edit Column Security Profiles. Free, zero-trust Dataverse browser &amp; Web Resource tool." />
   <meta property="og:url" content="https://dataverseopentools.github.io/tools/access-checker/" />
   <meta property="og:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
-  <meta property="og:image:alt" content="Dataverse Open Tools - 42 zero-trust single-file HTML tools for Microsoft Dataverse" />
+  <meta property="og:image:alt" content="Dataverse Open Tools - 40+ zero-trust single-file HTML utilities for Microsoft Dataverse" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Access Diagnostics - Free Dataverse Security Tool &amp; Guide | Dataverse Open Tools" />
-  <meta name="twitter:description" content="Diagnose effective record permissions via RetrievePrincipalAccess and inspect Security Roles, Team memberships, and record ownership. Free, zero-trust Dataverse browser &amp; Web Resource tool." />
+  <meta name="twitter:title" content="Security &amp; Access - Free Dataverse Security Tool &amp; Guide | Dataverse Open Tools" />
+  <meta name="twitter:description" content="Diagnose effective record permissions (RetrievePrincipalAccess), compare Security Role table privileges side-by-side, and edit Column Security Profiles. Free, zero-trust Dataverse browser &amp; Web Resource tool." />
   <meta name="twitter:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Access Diagnostics - Dataverse Open Tools","applicationCategory":"DeveloperApplication","applicationSubCategory":"Microsoft Dataverse Security","operatingSystem":"Any (Web Browser)","softwareVersion":"1.1.0","description":"Diagnose effective record permissions via RetrievePrincipalAccess and inspect Security Roles, Team memberships, and record ownership.","url":"https://dataverseopentools.github.io/tools/access-checker/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"HowTo","name":"How to use Access Diagnostics in Microsoft Dataverse","description":"Diagnose effective Dataverse record permissions (Read, Write, Delete, Append, AppendTo, Assign, Share) for any User or Team via RetrievePrincipalAccess, while inspecting record ownership, Business Unit alignment, Security Roles, and Team memberships.","step":[{"@type":"HowToStep","position":1,"name":"Step 1","text":"Choose User or Team in Principal and select the target person/team (Filter users/teams…), or test with 🧪 Sample offline."},{"@type":"HowToStep","position":2,"name":"Step 2","text":"Select the Target Table, enter the target Record GUID (or click Pick Recent to choose from recent records), and click 🛡️ Check Access."},{"@type":"HowToStep","position":3,"name":"Step 3","text":"Inspect the effective permissions matrix (Read, Write, Delete, Append, AppendTo, Assign, Share), record Owner, and Owning Business Unit."},{"@type":"HowToStep","position":4,"name":"Step 4","text":"Review the principal's assigned Security Roles and Team memberships below to see why access was granted or denied."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataverseopentools.github.io/"},{"@type":"ListItem","position":2,"name":"Tool Guides","item":"https://dataverseopentools.github.io/guides/"},{"@type":"ListItem","position":3,"name":"Security","item":"https://dataverseopentools.github.io/categories/security/"},{"@type":"ListItem","position":4,"name":"Access Diagnostics","item":"https://dataverseopentools.github.io/tools/access-checker/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Security & Access - Dataverse Open Tools","applicationCategory":"DeveloperApplication","applicationSubCategory":"Microsoft Dataverse Security","operatingSystem":"Any (Web Browser)","softwareVersion":"2.0.0","description":"Diagnose effective record permissions (RetrievePrincipalAccess), compare Security Role table privileges side-by-side, and edit Column Security Profiles.","url":"https://dataverseopentools.github.io/tools/access-checker/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"HowTo","name":"How to use Security & Access in Microsoft Dataverse","description":"Unified multi-tab tool combining Access Diagnostics, Role Matrix, Column Security: Diagnose effective Dataverse record permissions (Read, Write, Delete, Append, AppendTo, Assign, Share) for any User or Team via RetrievePrincipalAccess, while inspecting record ownership, Business Unit alignment, Security Roles, and Team memberships.","step":[{"@type":"HowToStep","position":1,"name":"Step 1","text":"[Access Diagnostics] Choose User or Team in Principal and select the target person/team (Filter users/teams…), or test with 🧪 Sample offline."},{"@type":"HowToStep","position":2,"name":"Step 2","text":"[Access Diagnostics] Select the Target Table, enter the target Record GUID (or click Pick Recent to choose from recent records), and click 🛡️ Check Access."},{"@type":"HowToStep","position":3,"name":"Step 3","text":"[Access Diagnostics] Inspect the effective permissions matrix (Read, Write, Delete, Append, AppendTo, Assign, Share), record Owner, and Owning Business Unit."},{"@type":"HowToStep","position":4,"name":"Step 4","text":"[Access Diagnostics] Review the principal's assigned Security Roles and Team memberships below to see why access was granted or denied."},{"@type":"HowToStep","position":5,"name":"Step 5","text":"[Role Matrix] Open Role Matrix; environment Security Roles and table metadata load automatically."},{"@type":"HowToStep","position":6,"name":"Step 6","text":"[Role Matrix] Choose a Primary Role and Compare Against Role, then click 🎭 Analyze Matrix."},{"@type":"HowToStep","position":7,"name":"Step 7","text":"[Role Matrix] Toggle Differences Only or filter by table name (Filter table name…) to pinpoint exact privilege depth mismatches (None, User, BU, Parent: Child BU, Org)."},{"@type":"HowToStep","position":8,"name":"Step 8","text":"[Role Matrix] Click 📥 CSV to export the side-by-side privilege comparison."},{"@type":"HowToStep","position":9,"name":"Step 9","text":"[Column Security] Open Column Security Profiles (↻ Reload to refresh); profiles load automatically alongside existing fieldpermissions."},{"@type":"HowToStep","position":10,"name":"Step 10","text":"[Column Security] Click 🔎 Find Secured Columns to scan environment EntityDefinitions concurrently for all columns with IsSecured eq true (optionally narrow by the Tables dropdown)."},{"@type":"HowToStep","position":11,"name":"Step 11","text":"[Column Security] Filter by table, column, or profile, select any secured column + profile cell, set Can Read / Can Create / Can Update, and click 💾 Update Permission or 💾 Create Permission."},{"@type":"HowToStep","position":12,"name":"Step 12","text":"[Column Security] Inspect Assigned Users & Teams per profile, or export the full matrix via 📥 Export Matrix CSV."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataverseopentools.github.io/"},{"@type":"ListItem","position":2,"name":"Tool Guides","item":"https://dataverseopentools.github.io/guides/"},{"@type":"ListItem","position":3,"name":"Security","item":"https://dataverseopentools.github.io/categories/security/"},{"@type":"ListItem","position":4,"name":"Security & Access","item":"https://dataverseopentools.github.io/tools/access-checker/"}]}]}</script>
   <style>
     :root {
       --bg: #f5f7fb;
@@ -297,7 +297,7 @@
       <a href="../../">Home</a><span class="sep">/</span>
       <a href="../../guides/">Tool Guides</a><span class="sep">/</span>
       <a href="../../categories/security/">Security</a><span class="sep">/</span>
-      <strong>Access Diagnostics</strong>
+      <strong>Security &amp; Access</strong>
     </nav>
 
     <section class="guide-hero">
@@ -306,14 +306,14 @@
         <div>
           <div class="meta-row">
             <a class="badge badge-brand" href="../../categories/security/">Security</a>
-            <span class="badge badge-safe">🟢 Read-Only</span>
-            <span class="badge"><code>dvot_accesschecker.html</code> · v1.1.0 · 15.0 KB</span>
+            <span class="badge badge-write">🟡 Read + Controlled Write</span>
+            <span class="badge"><code>dvot_accesschecker.html</code> · v2.0.0 · 45.9 KB</span>
           </div>
-          <h1>Access Diagnostics User Guide</h1>
-          <p class="lead">Diagnose effective Dataverse record permissions (<code>Read</code>, <code>Write</code>, <code>Delete</code>, <code>Append</code>, <code>AppendTo</code>, <code>Assign</code>, <code>Share</code>) for any User or Team via <code>RetrievePrincipalAccess</code>, while inspecting record ownership, Business Unit alignment, Security Roles, and Team memberships.</p>
+          <h1>Security &amp; Access User Guide</h1>
+          <p class="lead">Unified multi-tab tool combining <strong>Access Diagnostics</strong>, <strong>Role Matrix</strong>, <strong>Column Security</strong>: Diagnose effective Dataverse record permissions (<code>Read</code>, <code>Write</code>, <code>Delete</code>, <code>Append</code>, <code>AppendTo</code>, <code>Assign</code>, <code>Share</code>) for any User or Team via <code>RetrievePrincipalAccess</code>, while inspecting record ownership, Business Unit alignment, Security Roles, and Team memberships.</p>
           <div class="hero-actions">
             <a href="https://dataverseopentools.github.io/dvot/dvot_host.html?tool=access-checker" data-core-href="dvot_host.html?tool=access-checker" class="btn btn-primary">🚀 Open in Workbench →</a>
-            <a href="https://dataverseopentools.github.io/dvot/tools/dvot_accesschecker.html" data-core-href="tools/dvot_accesschecker.html" download="dvot_accesschecker.html" class="btn">⬇ Download dvot_accesschecker.html (15.0 KB)</a>
+            <a href="https://dataverseopentools.github.io/dvot/tools/dvot_accesschecker.html" data-core-href="tools/dvot_accesschecker.html" download="dvot_accesschecker.html" class="btn">⬇ Download dvot_accesschecker.html (45.9 KB)</a>
             <a href="https://github.com/DataverseOpenTools/dvot/blob/main/tools/dvot_accesschecker.html" target="_blank" rel="noopener" class="btn">View Source on GitHub</a>
           </div>
         </div>
@@ -334,40 +334,61 @@
         <h2>🔑 Prerequisites &amp; Dataverse Privileges</h2>
         <ul class="bullet-list">
           <li>Read privileges on <code>systemuser</code>, <code>team</code>, <code>role</code>, <code>principalobjectaccess</code>, and <code>EntityDefinitions</code>, plus <code>RetrievePrincipalAccess</code> (System Administrator recommended).</li>
+          <li>Read privileges on <code>role</code>, <code>privilege</code>, and <code>EntityDefinitions</code>.</li>
+          <li>Read privileges on <code>fieldsecurityprofile</code>, <code>fieldpermission</code>, <code>systemuser</code>, <code>team</code>, and <code>EntityDefinitions</code>.</li>
+          <li>Write/Create privilege on <code>fieldpermission</code> when modifying column permissions.</li>
         </ul>
       </section>
 
       <section id="steps" class="card">
         <h2>🧭 Step-by-Step Usage</h2>
         <ol class="step-list">
-          <li><div>Choose <code>User</code> or <code>Team</code> in <strong>Principal</strong> and select the target person/team (<code>Filter users/teams…</code>), or test with <code>🧪 Sample</code> offline.</div></li>
-          <li><div>Select the <strong>Target Table</strong>, enter the target <code>Record GUID</code> (or click <code>Pick Recent</code> to choose from recent records), and click <code>🛡️ Check Access</code>.</div></li>
-          <li><div>Inspect the effective permissions matrix (<code>Read</code>, <code>Write</code>, <code>Delete</code>, <code>Append</code>, <code>AppendTo</code>, <code>Assign</code>, <code>Share</code>), record Owner, and Owning Business Unit.</div></li>
-          <li><div>Review the principal's assigned Security Roles and Team memberships below to see why access was granted or denied.</div></li>
+          <li><div><strong>[Access Diagnostics]</strong> Choose <code>User</code> or <code>Team</code> in <strong>Principal</strong> and select the target person/team (<code>Filter users/teams…</code>), or test with <code>🧪 Sample</code> offline.</div></li>
+          <li><div><strong>[Access Diagnostics]</strong> Select the <strong>Target Table</strong>, enter the target <code>Record GUID</code> (or click <code>Pick Recent</code> to choose from recent records), and click <code>🛡️ Check Access</code>.</div></li>
+          <li><div><strong>[Access Diagnostics]</strong> Inspect the effective permissions matrix (<code>Read</code>, <code>Write</code>, <code>Delete</code>, <code>Append</code>, <code>AppendTo</code>, <code>Assign</code>, <code>Share</code>), record Owner, and Owning Business Unit.</div></li>
+          <li><div><strong>[Access Diagnostics]</strong> Review the principal's assigned Security Roles and Team memberships below to see why access was granted or denied.</div></li>
+          <li><div><strong>[Role Matrix]</strong> Open <strong>Role Matrix</strong>; environment Security Roles and table metadata load automatically.</div></li>
+          <li><div><strong>[Role Matrix]</strong> Choose a <strong>Primary Role</strong> and <strong>Compare Against Role</strong>, then click <code>🎭 Analyze Matrix</code>.</div></li>
+          <li><div><strong>[Role Matrix]</strong> Toggle <code>Differences Only</code> or filter by table name (<code>Filter table name…</code>) to pinpoint exact privilege depth mismatches (<code>None</code>, <code>User</code>, <code>BU</code>, <code>Parent: Child BU</code>, <code>Org</code>).</div></li>
+          <li><div><strong>[Role Matrix]</strong> Click <code>📥 CSV</code> to export the side-by-side privilege comparison.</div></li>
+          <li><div><strong>[Column Security]</strong> Open <strong>Column Security Profiles</strong> (<code>↻ Reload</code> to refresh); profiles load automatically alongside existing <code>fieldpermissions</code>.</div></li>
+          <li><div><strong>[Column Security]</strong> Click <code>🔎 Find Secured Columns</code> to scan environment <code>EntityDefinitions</code> concurrently for all columns with <code>IsSecured eq true</code> (optionally narrow by the <strong>Tables</strong> dropdown).</div></li>
+          <li><div><strong>[Column Security]</strong> Filter by table, column, or profile, select any secured column + profile cell, set <code>Can Read</code> / <code>Can Create</code> / <code>Can Update</code>, and click <code>💾 Update Permission</code> or <code>💾 Create Permission</code>.</div></li>
+          <li><div><strong>[Column Security]</strong> Inspect Assigned Users &amp; Teams per profile, or export the full matrix via <code>📥 Export Matrix CSV</code>.</div></li>
         </ol>
       </section>
 
       <section id="features" class="card">
         <h2>✨ Key Features &amp; Controls</h2>
         <ul class="bullet-list">
-          <li>Calls Dataverse <code>RetrievePrincipalAccess</code> for exact effective access evaluation.</li>
-          <li>Shows ownership (<code>Principal IS Owner</code>), Owning BU vs. User BU, Security Roles, and Team memberships together.</li>
-          <li>Receives deep-links directly from <strong>Record Inspector</strong> (<code>🛡️ Check Access</code>).</li>
+          <li><strong>[Access Diagnostics]</strong> Calls Dataverse <code>RetrievePrincipalAccess</code> for exact effective access evaluation.</li>
+          <li><strong>[Access Diagnostics]</strong> Shows ownership (<code>Principal IS Owner</code>), Owning BU vs. User BU, Security Roles, and Team memberships together.</li>
+          <li><strong>[Access Diagnostics]</strong> Receives deep-links directly from <strong>Record Inspector</strong> (<code>🛡️ Check Access</code>).</li>
+          <li><strong>[Role Matrix]</strong> Side-by-side comparison of all 8 core table privilege operations (<code>CRUDAASS</code>) with color-coded depth indicators.</li>
+          <li><strong>[Role Matrix]</strong> <code>Differences Only</code> toggle isolates mismatched tables instantly.</li>
+          <li><strong>[Role Matrix]</strong> CSV export for security design &amp; audit sign-off.</li>
+          <li><strong>[Column Security]</strong> Parallel metadata scanner (<code>🔎 Find Secured Columns</code>) discovers every secured field across tables.</li>
+          <li><strong>[Column Security]</strong> Matrix view comparing <code>Read / Create / Update</code> flags across every Column Security Profile.</li>
+          <li><strong>[Column Security]</strong> Inline permission editor (<code>PATCH</code>/<code>POST</code> on <code>fieldpermissions</code>) and User/Team membership viewer.</li>
         </ul>
       </section>
 
       <section id="security" class="card">
         <h2>🛡️ Security Gateway &amp; Write Safety</h2>
-        <div class="security-box">
-          <strong>Read-Only:</strong> Uses read-only <code>GET</code> queries and <code>RetrievePrincipalAccess</code>. Never modifies roles, sharing, or record ownership.
+        <div class="security-box write">
+          <strong>Read + Controlled Write:</strong> <strong>Access Diagnostics (Read-Only):</strong> Uses read-only <code>GET</code> queries and <code>RetrievePrincipalAccess</code>. Never modifies roles, sharing, or record ownership. <strong>Role Matrix (Read-Only):</strong> Performs only <code>GET</code> calls against <code>roles</code>, <code>roleprivilegescollection</code>, and <code>EntityDefinitions</code>. Does not modify Security Roles. <strong>Column Security (Read + Controlled Write):</strong> Scanning secured columns and viewing profiles/members is <code>GET</code>-only. Clicking <code>💾 Update Permission</code> or <code>💾 Create Permission</code> sends a <code>PATCH</code>/<code>POST</code> to <code>fieldpermissions</code> under Host Safe Mode.
         </div>
       </section>
 
       <section id="tips" class="card">
         <h2>💡 Tips &amp; Troubleshooting</h2>
         <ul class="bullet-list">
-          <li>If a user lacks <code>Write</code> or <code>Read</code> despite having a Security Role, compare their BU against the record's <strong>Owning BU</strong> and verify role depth in <strong>Role Matrix</strong>.</li>
-          <li>Check <strong>Personal Views</strong> if the issue involves sharing personal views/dashboards (<code>GrantAccess</code>).</li>
+          <li><strong>[Access Diagnostics]</strong> If a user lacks <code>Write</code> or <code>Read</code> despite having a Security Role, compare their BU against the record's <strong>Owning BU</strong> and verify role depth in <strong>Role Matrix</strong>.</li>
+          <li><strong>[Access Diagnostics]</strong> Check <strong>Personal Views</strong> if the issue involves sharing personal views/dashboards (<code>GrantAccess</code>).</li>
+          <li><strong>[Role Matrix]</strong> Always compare a custom role against an out-of-the-box base role with <code>Differences Only</code> enabled to spot accidentally elevated <code>Org</code>-level Delete or Write privileges.</li>
+          <li><strong>[Role Matrix]</strong> Verify effective record-level inheritance alongside teams using <strong>Access Diagnostics</strong>.</li>
+          <li><strong>[Column Security]</strong> Remember that even System Administrators can view/update secured columns ONLY through the built-in System Administrator Field Security Profile (read-only membership rules apply per Dataverse security).</li>
+          <li><strong>[Column Security]</strong> Export the matrix CSV before and after security reviews for compliance evidence.</li>
         </ul>
       </section>
 
@@ -376,26 +397,26 @@
         <div class="related-grid">
           
       <a class="rel-card" href="../record-inspector/">
-        <div class="rel-title"><span>🔎</span><span>Record Inspector</span></div>
-        <div class="rel-desc">Inspect all fields (including hidden attributes) on any Dataverse record by pasting a URL or GUID, edit updatable values, or jump to Access Diagnostics.</div>
-      </a>
-
-      <a class="rel-card" href="../role-matrix/">
-        <div class="rel-title"><span>🎭</span><span>Role Matrix</span></div>
-        <div class="rel-desc">Compare Dataverse Security Role table privileges side-by-side (Create, Read, Write, Delete, Append, Assign, Share) and export security audit CSVs.</div>
+        <div class="rel-title"><span>🔎</span><span>Record Inspector &amp; Audit</span></div>
+        <div class="rel-desc">Inspect and edit all fields (including hidden attributes) on any record by URL or GUID, and browse field-level RetrieveRecordChangeHistory audit diffs.</div>
       </a>
 
       <a class="rel-card" href="../bu-queues/">
         <div class="rel-title"><span>🏢</span><span>BU &amp; Queue Explorer</span></div>
         <div class="rel-desc">Visualize Business Unit hierarchy trees, default teams &amp; divisions, plus inspect Public/Private Queues, email routing, and queue members.</div>
       </a>
+
+      <a class="rel-card" href="../schema-browser/">
+        <div class="rel-title"><span>📖</span><span>Schema &amp; Metadata</span></div>
+        <div class="rel-desc">Explore EntityDefinitions, columns, OptionSets, Relationships, Keys, multi-language Display Labels/translations, and interactive SVG/Mermaid ERD diagrams.</div>
+      </a>
         </div>
       </section>
     </div>
 
     <div class="pager">
-      <div><a class="btn" href="../sql-playground/">← 🗄️ SQL Query</a></div>
-      <div><a class="btn" href="../bu-queues/">🏢 BU &amp; Queue Explorer →</a></div>
+      <div><a class="btn" href="../bu-queues/">← 🏢 BU &amp; Queue Explorer</a></div>
+      <div><a class="btn" href="../solution-inspector/">📦 Solutions Explorer →</a></div>
     </div>
   </main>
 
