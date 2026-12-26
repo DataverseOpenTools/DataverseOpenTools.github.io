@@ -1,4 +1,4 @@
-# Dataverse Open Tools - Public Website & Documentation (`DataverseOpenTools.github.io`)
+# <img src="assets/logo.svg" alt="" width="28" height="28" align="absmiddle" /> Dataverse Open Tools - Public Website & Documentation (`DataverseOpenTools.github.io`)
 
 Public landing page (`/`), interactive tool catalog & custom bundle builder (`/tools/`), setup guide (`/setup/`), and SEO documentation site for **Dataverse Open Tools**, hosted at **https://dataverseopentools.github.io/**.
 

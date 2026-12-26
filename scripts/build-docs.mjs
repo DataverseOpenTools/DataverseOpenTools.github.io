@@ -20,7 +20,7 @@ const SITE_ORIGIN = 'https://dataverseopentools.github.io';
 const CORE_ORIGIN = 'https://dataverseopentools.github.io/dvot';
 const GITHUB_DVOT_BLOB = 'https://github.com/DataverseOpenTools/dvot/blob/main';
 const OG_IMAGE_URL = `${SITE_ORIGIN}/assets/og-cover.png`;
-const FAVICON_TAG = `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2316213e'/%3E%3Cstop offset='100%25' stop-color='%230078d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M36 8L14 36h15l-3 20 24-28H35z' fill='%2360b4ff' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />`;
+const FAVICON_TAG = `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23066fcb'/%3E%3Cstop offset='100%25' stop-color='%230e7679'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cg fill='%23f59f0c'%3E%3Cpath d='M19 18L5 32l14 14v-4l-10-10 10-10z'/%3E%3Cpath d='M45 18l14 14-14 14v-4l10-10-10-10z'/%3E%3Cpath d='M41 8L18 35.5h12.8L22.5 56 46 28.5H33.2z'/%3E%3C/g%3E%3C/svg%3E" />`;
 
 const CATEGORY_INFO = {
   Configuration: {
@@ -247,10 +247,11 @@ const SHARED_CSS = `
     .brand:hover { text-decoration: none; }
     .brand-icon {
       width: 32px; height: 32px; border-radius: 8px;
-      background: linear-gradient(135deg, #0078d4, #0f766e);
-      color: #fff; display: grid; place-items: center; font-size: 17px;
-      box-shadow: 0 4px 12px rgba(0, 120, 212, 0.25);
+      display: inline-flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(6, 111, 203, 0.25);
     }
+    .brand-icon img { width: 100%; height: 100%; display: block; }
     .nav-links { display: flex; align-items: center; gap: 16px; font-size: 13.5px; font-weight: 500; flex-shrink: 0; }
     .nav-links a { color: var(--text-sec); }
     .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
@@ -527,7 +528,7 @@ function renderNav(prefixToRoot, activeKey) {
   <header class="nav" data-root="${prefixToRoot}">
     <div class="container nav-inner">
       <a href="${prefixToRoot}" class="brand">
-        <span class="brand-icon">⚡</span>
+        <span class="brand-icon"><img src="${prefixToRoot}assets/logo.svg" alt="" width="32" height="32" /></span>
         <span class="brand-text">Dataverse Open Tools</span>
       </a>
       <nav class="nav-links">
@@ -555,7 +556,7 @@ function renderFooter(prefixToRoot) {
   return `
   <footer>
     <div class="container footer-inner">
-      <div>⚡ <strong>Dataverse Open Tools</strong> · Zero-trust open workbench for Dataverse</div>
+      <div><img src="${prefixToRoot}assets/logo.svg" alt="" width="18" height="18" style="vertical-align:-3px;border-radius:4px;margin-right:5px;" /><strong>Dataverse Open Tools</strong> · Zero-trust open workbench for Dataverse</div>
       <div class="footer-links">
         <a href="${prefixToRoot}setup/">Setup &amp; Usage Guide</a>
         <a href="${prefixToRoot}guides/">All Tool Guides</a>
