@@ -61,8 +61,8 @@
     "name": "Data Quality Studio",
     "icon": "🧹",
     "category": "Data",
-    "version": "1.0.0",
-    "sizeBytes": 9937,
+    "version": "1.0.1",
+    "sizeBytes": 9926,
     "description": "Configure column-level data quality rules (required, regex, email, URL, phone, numeric range, duplicate check), run paged FetchXML scans, drill into failing records, and export CSV reports."
   },
   {
@@ -83,8 +83,8 @@
     "name": "Record Inspector & Audit",
     "icon": "🔎",
     "category": "Data",
-    "version": "2.1.0",
-    "sizeBytes": 48941,
+    "version": "2.1.1",
+    "sizeBytes": 49213,
     "description": "Inspect and edit all fields (including hidden attributes) on any record by URL or GUID, and browse field-level RetrieveRecordChangeHistory audit diffs."
   },
   {
@@ -138,8 +138,8 @@
     "name": "Morning Health Check",
     "icon": "🩺",
     "category": "Diagnostics",
-    "version": "1.0.0",
-    "sizeBytes": 11036,
+    "version": "1.0.1",
+    "sizeBytes": 11033,
     "description": "One-click read-only daily ops scan: failed flows and system jobs, plugin trace exceptions, disabled steps, disconnected connection references, missing environment variables, and solution import failures."
   },
   {
@@ -226,8 +226,8 @@
     "name": "Flow Schedules & Connections",
     "icon": "⏰",
     "category": "Flow",
-    "version": "2.1.0",
-    "sizeBytes": 77579,
+    "version": "2.1.1",
+    "sizeBytes": 77595,
     "description": "List Scheduled Cloud Flows by Solution with recurrence timelines and audit Connection References, dependent Cloud Flows, and disconnected references."
   },
   {
@@ -259,8 +259,8 @@
     "name": "Schema & Metadata",
     "icon": "📖",
     "category": "Metadata",
-    "version": "2.1.0",
-    "sizeBytes": 58370,
+    "version": "2.1.1",
+    "sizeBytes": 58525,
     "description": "Explore EntityDefinitions, columns, OptionSets, Relationships, Keys, multi-language Display Labels/translations, and interactive SVG/Mermaid ERD diagrams."
   },
   {
@@ -336,8 +336,8 @@
     "name": "Security & Access",
     "icon": "🛡️",
     "category": "Security",
-    "version": "2.1.0",
-    "sizeBytes": 56689,
+    "version": "2.1.1",
+    "sizeBytes": 56935,
     "description": "Diagnose effective record permissions (RetrievePrincipalAccess), compare Security Role table privileges side-by-side, and edit Column Security Profiles."
   },
   {
