@@ -55,15 +55,26 @@
     "description": "Load a CSV or JSON file, map columns to Dataverse attributes (with Lookup @odata.bind wrapping, boolean/number parsing, and Alternate Key upserts), dry-run validate, and execute throttled creates or updates."
   },
   {
-    "id": "data-quality",
-    "wrName": "dvot_dataquality.html",
-    "file": "tools/dvot_dataquality.html",
-    "name": "Data Quality Studio",
+    "id": "data-hygiene",
+    "wrName": "dvot_datahygiene.html",
+    "file": "tools/dvot_datahygiene.html",
+    "name": "Data Hygiene Check",
     "icon": "🧹",
     "category": "Data",
-    "version": "1.0.1",
-    "sizeBytes": 9926,
+    "version": "1.0.2",
+    "sizeBytes": 9917,
     "description": "Configure column-level data quality rules (required, regex, email, URL, phone, numeric range, duplicate check), run paged FetchXML scans, drill into failing records, and export CSV reports."
+  },
+  {
+    "id": "duplicate-merger",
+    "wrName": "dvot_dupmerger.html",
+    "file": "tools/dvot_dupmerger.html",
+    "name": "Duplicate Merger",
+    "icon": "🔀",
+    "category": "Data",
+    "version": "1.0.1",
+    "sizeBytes": 6433,
+    "description": "Compare 2 Dataverse records (account, contact, lead, or incident) side-by-side, pick winning field values, preview the payload, and execute the native Merge action."
   },
   {
     "id": "dup-rules",
@@ -83,20 +94,9 @@
     "name": "Record Inspector & Audit",
     "icon": "🔎",
     "category": "Data",
-    "version": "2.1.1",
-    "sizeBytes": 49213,
+    "version": "2.1.2",
+    "sizeBytes": 49285,
     "description": "Inspect and edit all fields (including hidden attributes) on any record by URL or GUID, and browse field-level RetrieveRecordChangeHistory audit diffs."
-  },
-  {
-    "id": "record-merge",
-    "wrName": "dvot_merge.html",
-    "file": "tools/dvot_merge.html",
-    "name": "Record Merger",
-    "icon": "🔀",
-    "category": "Data",
-    "version": "1.0.0",
-    "sizeBytes": 6420,
-    "description": "Compare 2 Dataverse records (account, contact, lead, or incident) side-by-side, pick winning field values, preview the payload, and execute the native Merge action."
   },
   {
     "id": "row-counter",
@@ -121,6 +121,17 @@
     "description": "Flat table automation inventory (Plugins, Business Rules, Workflows, BPFs, Flows, Custom APIs) plus interactive multi-hop Cascade Flowchart, Tree, Edge Table, and loop detection."
   },
   {
+    "id": "environment-pulse",
+    "wrName": "dvot_envpulse.html",
+    "file": "tools/dvot_envpulse.html",
+    "name": "Environment Pulse",
+    "icon": "🩺",
+    "category": "Diagnostics",
+    "version": "1.0.2",
+    "sizeBytes": 11031,
+    "description": "One-click read-only daily ops scan: failed flows and system jobs, plugin trace exceptions, disabled steps, disconnected connection references, missing environment variables, and solution import failures."
+  },
+  {
     "id": "env-timeline",
     "wrName": "dvot_envtimeline.html",
     "file": "tools/dvot_envtimeline.html",
@@ -130,17 +141,6 @@
     "version": "1.0.5",
     "sizeBytes": 171868,
     "description": "Unified chronological event timeline across Dataverse & Power Automate: Audits, Plugin Traces, Flow Runs (+ opt-in live Running flows via api.powerplatform.com), System Jobs, Solution Operations, and Sync Logs."
-  },
-  {
-    "id": "health-check",
-    "wrName": "dvot_healthcheck.html",
-    "file": "tools/dvot_healthcheck.html",
-    "name": "Morning Health Check",
-    "icon": "🩺",
-    "category": "Diagnostics",
-    "version": "1.0.1",
-    "sizeBytes": 11033,
-    "description": "One-click read-only daily ops scan: failed flows and system jobs, plugin trace exceptions, disabled steps, disconnected connection references, missing environment variables, and solution import failures."
   },
   {
     "id": "team-changes",
@@ -341,14 +341,14 @@
     "description": "Diagnose effective record permissions (RetrievePrincipalAccess), compare Security Role table privileges side-by-side, and edit Column Security Profiles."
   },
   {
-    "id": "solution-xray",
-    "wrName": "dvot_solutionxray.html",
-    "file": "tools/dvot_solutionxray.html",
-    "name": "Solution ZIP X-Ray",
+    "id": "solution-zip-diff",
+    "wrName": "dvot_solutiondiff.html",
+    "file": "tools/dvot_solutiondiff.html",
+    "name": "Solution ZIP Diff",
     "icon": "🩻",
     "category": "Solutions",
-    "version": "1.0.0",
-    "sizeBytes": 11391,
+    "version": "1.0.1",
+    "sizeBytes": 11396,
     "description": "Inspect and diff 1 or 2 exported Dataverse solution .zip files completely offline in the browser (using DecompressionStream): inventory components, compare versions, and flag upgrade risks with zero uploads."
   },
   {

@@ -960,13 +960,13 @@
       "form-view"
     ]
   },
-  "health-check": {
+  "environment-pulse": {
     "summary": "Run 8 parallel read-only Dataverse operational checks in one morning sweep - failed Async System Jobs, recent Plugin Trace exceptions, disconnected Connection References, failed Import Jobs, disabled Cloud Flows, Bulk Delete failures, and more - with click-through links directly to the right diagnostic tool and Markdown report export.",
     "prerequisites": [
       "Read privileges on `asyncoperation`, `plugintracelog`, `connectionreference`, `importjob`, `workflow`, and `bulkdeleteoperation` (System Administrator or Environment Maker / Auditor recommended)."
     ],
     "steps": [
-      "Open **Morning Health Check**; click `↻ Run Health Check` to execute all 8 parallel read-only checks.",
+      "Open **Environment Pulse**; click `↻ Run Pulse Check` to execute all 8 parallel read-only checks.",
       "Review status cards (`OK` / `Warn` / `Error`) and issue counts for each operational area.",
       "Click any card's deep-link action to jump directly into the corresponding tool (e.g. **Plugin Traces**, **Environment Timeline**, **Flow Schedules & Connections**, or **Solution Inspector**).",
       "Click `📄 Export MD` to download a shareable Markdown morning ops report."
@@ -989,14 +989,14 @@
       "solution-inspector"
     ]
   },
-  "solution-xray": {
+  "solution-zip-diff": {
     "summary": "Inspect Dataverse solution `.zip` packages 100% client-side in your browser using native `DecompressionStream('deflate-raw')` - inventory components from a single ZIP, diff two solution ZIPs side-by-side, surface upgrade risk flags, and inspect live `importjobs` progress.",
     "prerequisites": [
       "A local unmanaged or managed Dataverse solution `.zip` file (works fully offline with no server upload).",
       "Optional: Read privilege on `importjob` when checking live import status."
     ],
     "steps": [
-      "Open **Solution ZIP X-Ray** and load **ZIP A** (Base / Single Solution).",
+      "Open **Solution ZIP Diff** and load **ZIP A** (Base / Single Solution).",
       "Optionally load **ZIP B** (Target / New Solution) to compute an added/removed/changed component diff.",
       "Review solution metadata (`UniqueName`, version, Managed/Unmanaged flag), component breakdown, and upgrade risk flags.",
       "Optionally click to query live `importjobs` from the connected Dataverse environment."
@@ -1018,14 +1018,14 @@
       "env-vars"
     ]
   },
-  "record-merge": {
+  "duplicate-merger": {
     "summary": "Compare two Dataverse duplicate records (`account`, `contact`, `lead`, or `incident`) side-by-side, pick the winning master record and field-by-field values with radio buttons, and execute the native Dataverse `POST /Merge` action safely under Host Safe Mode.",
     "prerequisites": [
       "Read, Write, Merge, and Delete/Append privileges on `account`, `contact`, `lead`, or `incident`.",
       "Host Safe Mode recommended so the exact `POST /Merge` payload is reviewed before execution."
     ],
     "steps": [
-      "Open **Record Merger** and select the target table (`account`, `contact`, `lead`, or `incident`).",
+      "Open **Duplicate Merger** and select the target table (`account`, `contact`, `lead`, or `incident`).",
       "Paste the GUIDs for **Record A (Master candidate)** and **Record B (Subordinate candidate)** and load both records side-by-side.",
       "Choose which record is the surviving Master and select the winning field value for each differing column.",
       "Confirm and run **Merge** to call the native Dataverse `POST /Merge` action."
@@ -1044,16 +1044,16 @@
     "related": [
       "dup-rules",
       "record-inspector",
-      "data-quality"
+      "data-hygiene"
     ]
   },
-  "data-quality": {
+  "data-hygiene": {
     "summary": "Define reusable column-level data quality rules (`required`, `email`, `url`, `phone`, `regex`, `min`, `max`, `unique`), persist them locally via `DV.store`, run paged FetchXML scans across any Dataverse table, jump straight from failing rows to **Record Inspector**, and export violations to CSV.",
     "prerequisites": [
       "Metadata read privilege (`EntityDefinitions`) and Read privilege on the scanned table."
     ],
     "steps": [
-      "Open **Data Quality Studio**, pick a target table, and add one or more column rules (`required`, `email`, `url`, `phone`, `regex`, `min`, `max`, or `unique`).",
+      "Open **Data Hygiene Check**, pick a target table, and add one or more column rules (`required`, `email`, `url`, `phone`, `regex`, `min`, `max`, or `unique`).",
       "Click **Run Scan** to evaluate records with paged FetchXML queries.",
       "Inspect per-rule pass/fail counts and click any failing record to open it directly in **Record Inspector**.",
       "Click **Export CSV** to share the violations list with data stewards."
@@ -1067,10 +1067,10 @@
     "securityNote": "Executes read-only FetchXML queries against Dataverse. Rules are saved locally in browser storage only.",
     "tips": [
       "Start with `required`, `email`, and `unique` rules on `account` or `contact` before migrating or running bulk updates.",
-      "Use **Record Merger** or **Bulk Operations** to remediate violations exported in CSV."
+      "Use **Duplicate Merger** or **Bulk Operations** to remediate violations exported in CSV."
     ],
     "related": [
-      "record-merge",
+      "duplicate-merger",
       "dup-rules",
       "bulk-ops",
       "record-inspector"

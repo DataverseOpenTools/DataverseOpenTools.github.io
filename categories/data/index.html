@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="Dataverse Data Import, Bulk Operations &amp; Storage Analysis Tools | Dataverse Open Tools" />
   <meta name="twitter:description" content="Inspect any hidden record fields, count rows across custom and standard tables, detect duplicates, import CSV/JSON records, analyze storage bloat, and execute safe bulk updates." />
   <meta name="twitter:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Dataverse Data Import, Bulk Operations & Storage Analysis Tools","description":"Inspect any hidden record fields, count rows across custom and standard tables, detect duplicates, import CSV/JSON records, analyze storage bloat, and execute safe bulk updates.","url":"https://dataverseopentools.github.io/categories/data/"},{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bulk Operations","url":"https://dataverseopentools.github.io/tools/bulk-ops/"},{"@type":"ListItem","position":2,"name":"CSV / JSON Data Importer","url":"https://dataverseopentools.github.io/tools/data-importer/"},{"@type":"ListItem","position":3,"name":"Data Quality Studio","url":"https://dataverseopentools.github.io/tools/data-quality/"},{"@type":"ListItem","position":4,"name":"Duplicate Rules Auditor","url":"https://dataverseopentools.github.io/tools/dup-rules/"},{"@type":"ListItem","position":5,"name":"Record Inspector & Audit","url":"https://dataverseopentools.github.io/tools/record-inspector/"},{"@type":"ListItem","position":6,"name":"Record Merger","url":"https://dataverseopentools.github.io/tools/record-merge/"},{"@type":"ListItem","position":7,"name":"Table Stats & Storage","url":"https://dataverseopentools.github.io/tools/row-counter/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataverseopentools.github.io/"},{"@type":"ListItem","position":2,"name":"Tool Guides","item":"https://dataverseopentools.github.io/guides/"},{"@type":"ListItem","position":3,"name":"Data","item":"https://dataverseopentools.github.io/categories/data/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Dataverse Data Import, Bulk Operations & Storage Analysis Tools","description":"Inspect any hidden record fields, count rows across custom and standard tables, detect duplicates, import CSV/JSON records, analyze storage bloat, and execute safe bulk updates.","url":"https://dataverseopentools.github.io/categories/data/"},{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bulk Operations","url":"https://dataverseopentools.github.io/tools/bulk-ops/"},{"@type":"ListItem","position":2,"name":"CSV / JSON Data Importer","url":"https://dataverseopentools.github.io/tools/data-importer/"},{"@type":"ListItem","position":3,"name":"Data Hygiene Check","url":"https://dataverseopentools.github.io/tools/data-hygiene/"},{"@type":"ListItem","position":4,"name":"Duplicate Merger","url":"https://dataverseopentools.github.io/tools/duplicate-merger/"},{"@type":"ListItem","position":5,"name":"Duplicate Rules Auditor","url":"https://dataverseopentools.github.io/tools/dup-rules/"},{"@type":"ListItem","position":6,"name":"Record Inspector & Audit","url":"https://dataverseopentools.github.io/tools/record-inspector/"},{"@type":"ListItem","position":7,"name":"Table Stats & Storage","url":"https://dataverseopentools.github.io/tools/row-counter/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataverseopentools.github.io/"},{"@type":"ListItem","position":2,"name":"Tool Guides","item":"https://dataverseopentools.github.io/guides/"},{"@type":"ListItem","position":3,"name":"Data","item":"https://dataverseopentools.github.io/categories/data/"}]}]}</script>
   <style>
     :root {
       --bg: #f5f7fb;
@@ -373,18 +373,38 @@
           <div class="meta-row" style="justify-content:space-between;">
             <div style="display:flex;align-items:center;gap:8px;">
               <span style="font-size:22px;">🧹</span>
-              <h2 style="font-size:16px;margin:0;">Data Quality Studio</h2>
+              <h2 style="font-size:16px;margin:0;">Data Hygiene Check</h2>
             </div>
             <span class="badge badge-safe">Read-Only</span>
           </div>
           <div class="meta-row" style="margin-top:8px;">
-            <span class="badge"><code>dvot_dataquality.html</code> · 9.7 KB</span>
+            <span class="badge"><code>dvot_datahygiene.html</code> · 9.7 KB</span>
           </div>
           <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Configure column-level data quality rules (required, regex, email, URL, phone, numeric range, duplicate check), run paged FetchXML scans, drill into failing records, and export CSV reports.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="btn btn-sm btn-primary" href="../../tools/data-quality/">📖 Read User Guide</a>
-          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/?tool=data-quality" data-core-href="?tool=data-quality">Open Tool →</a>
+          <a class="btn btn-sm btn-primary" href="../../tools/data-hygiene/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/?tool=data-hygiene" data-core-href="?tool=data-hygiene">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="guide-card">
+        <div>
+          <div class="meta-row" style="justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:22px;">🔀</span>
+              <h2 style="font-size:16px;margin:0;">Duplicate Merger</h2>
+            </div>
+            <span class="badge badge-write">Read + Destructive Write (Native Merge)</span>
+          </div>
+          <div class="meta-row" style="margin-top:8px;">
+            <span class="badge"><code>dvot_dupmerger.html</code> · 6.3 KB</span>
+          </div>
+          <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Compare 2 Dataverse records (account, contact, lead, or incident) side-by-side, pick winning field values, preview the payload, and execute the native Merge action.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../../tools/duplicate-merger/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/?tool=duplicate-merger" data-core-href="?tool=duplicate-merger">Open Tool →</a>
         </div>
       </article>
 
@@ -425,26 +445,6 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn btn-sm btn-primary" href="../../tools/record-inspector/">📖 Read User Guide</a>
           <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/?tool=record-inspector" data-core-href="?tool=record-inspector">Open Tool →</a>
-        </div>
-      </article>
-
-      <article class="guide-card">
-        <div>
-          <div class="meta-row" style="justify-content:space-between;">
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span style="font-size:22px;">🔀</span>
-              <h2 style="font-size:16px;margin:0;">Record Merger</h2>
-            </div>
-            <span class="badge badge-write">Read + Destructive Write (Native Merge)</span>
-          </div>
-          <div class="meta-row" style="margin-top:8px;">
-            <span class="badge"><code>dvot_merge.html</code> · 6.3 KB</span>
-          </div>
-          <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">Compare 2 Dataverse records (account, contact, lead, or incident) side-by-side, pick winning field values, preview the payload, and execute the native Merge action.</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="btn btn-sm btn-primary" href="../../tools/record-merge/">📖 Read User Guide</a>
-          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/?tool=record-merge" data-core-href="?tool=record-merge">Open Tool →</a>
         </div>
       </article>
 

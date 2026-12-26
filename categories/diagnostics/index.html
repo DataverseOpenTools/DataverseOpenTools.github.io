@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="Dataverse Audit History, Plugin Traces &amp; Automation Diagnostics Tools | Dataverse Open Tools" />
   <meta name="twitter:description" content="Trace multi-hop automation cascades, correlate Audits, Plugin Traces, Flow Runs, and System Jobs on a unified timeline, and map all automation per table." />
   <meta name="twitter:image" content="https://dataverseopentools.github.io/assets/og-cover.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Dataverse Audit History, Plugin Traces & Automation Diagnostics Tools","description":"Trace multi-hop automation cascades, correlate Audits, Plugin Traces, Flow Runs, and System Jobs on a unified timeline, and map all automation per table.","url":"https://dataverseopentools.github.io/categories/diagnostics/"},{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Automation & Cascade Map","url":"https://dataverseopentools.github.io/tools/process-chain/"},{"@type":"ListItem","position":2,"name":"Environment Timeline","url":"https://dataverseopentools.github.io/tools/env-timeline/"},{"@type":"ListItem","position":3,"name":"Morning Health Check","url":"https://dataverseopentools.github.io/tools/health-check/"},{"@type":"ListItem","position":4,"name":"Team Change Radar","url":"https://dataverseopentools.github.io/tools/team-changes/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataverseopentools.github.io/"},{"@type":"ListItem","position":2,"name":"Tool Guides","item":"https://dataverseopentools.github.io/guides/"},{"@type":"ListItem","position":3,"name":"Diagnostics","item":"https://dataverseopentools.github.io/categories/diagnostics/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Dataverse Audit History, Plugin Traces & Automation Diagnostics Tools","description":"Trace multi-hop automation cascades, correlate Audits, Plugin Traces, Flow Runs, and System Jobs on a unified timeline, and map all automation per table.","url":"https://dataverseopentools.github.io/categories/diagnostics/"},{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Automation & Cascade Map","url":"https://dataverseopentools.github.io/tools/process-chain/"},{"@type":"ListItem","position":2,"name":"Environment Pulse","url":"https://dataverseopentools.github.io/tools/environment-pulse/"},{"@type":"ListItem","position":3,"name":"Environment Timeline","url":"https://dataverseopentools.github.io/tools/env-timeline/"},{"@type":"ListItem","position":4,"name":"Team Change Radar","url":"https://dataverseopentools.github.io/tools/team-changes/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataverseopentools.github.io/"},{"@type":"ListItem","position":2,"name":"Tool Guides","item":"https://dataverseopentools.github.io/guides/"},{"@type":"ListItem","position":3,"name":"Diagnostics","item":"https://dataverseopentools.github.io/categories/diagnostics/"}]}]}</script>
   <style>
     :root {
       --bg: #f5f7fb;
@@ -352,6 +352,26 @@
         <div>
           <div class="meta-row" style="justify-content:space-between;">
             <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:22px;">🩺</span>
+              <h2 style="font-size:16px;margin:0;">Environment Pulse</h2>
+            </div>
+            <span class="badge badge-safe">Read-Only</span>
+          </div>
+          <div class="meta-row" style="margin-top:8px;">
+            <span class="badge"><code>dvot_envpulse.html</code> · 10.8 KB</span>
+          </div>
+          <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">One-click read-only daily ops scan: failed flows and system jobs, plugin trace exceptions, disabled steps, disconnected connection references, missing environment variables, and solution import failures.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="../../tools/environment-pulse/">📖 Read User Guide</a>
+          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/?tool=environment-pulse" data-core-href="?tool=environment-pulse">Open Tool →</a>
+        </div>
+      </article>
+
+      <article class="guide-card">
+        <div>
+          <div class="meta-row" style="justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:8px;">
               <span style="font-size:22px;">🕒</span>
               <h2 style="font-size:16px;margin:0;">Environment Timeline</h2>
             </div>
@@ -365,26 +385,6 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn btn-sm btn-primary" href="../../tools/env-timeline/">📖 Read User Guide</a>
           <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/?tool=env-timeline" data-core-href="?tool=env-timeline">Open Tool →</a>
-        </div>
-      </article>
-
-      <article class="guide-card">
-        <div>
-          <div class="meta-row" style="justify-content:space-between;">
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span style="font-size:22px;">🩺</span>
-              <h2 style="font-size:16px;margin:0;">Morning Health Check</h2>
-            </div>
-            <span class="badge badge-safe">Read-Only</span>
-          </div>
-          <div class="meta-row" style="margin-top:8px;">
-            <span class="badge"><code>dvot_healthcheck.html</code> · 10.8 KB</span>
-          </div>
-          <p style="font-size:13.5px;color:var(--text-sec);margin:8px 0 14px;">One-click read-only daily ops scan: failed flows and system jobs, plugin trace exceptions, disabled steps, disconnected connection references, missing environment variables, and solution import failures.</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="btn btn-sm btn-primary" href="../../tools/health-check/">📖 Read User Guide</a>
-          <a class="btn btn-sm" href="https://dataverseopentools.github.io/dvot/?tool=health-check" data-core-href="?tool=health-check">Open Tool →</a>
         </div>
       </article>
 

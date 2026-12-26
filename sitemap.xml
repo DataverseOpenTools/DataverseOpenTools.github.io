@@ -115,7 +115,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://dataverseopentools.github.io/tools/data-quality/</loc>
+    <loc>https://dataverseopentools.github.io/tools/data-hygiene/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dataverseopentools.github.io/tools/duplicate-merger/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -133,12 +139,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://dataverseopentools.github.io/tools/record-merge/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://dataverseopentools.github.io/tools/row-counter/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -151,13 +151,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://dataverseopentools.github.io/tools/env-timeline/</loc>
+    <loc>https://dataverseopentools.github.io/tools/environment-pulse/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://dataverseopentools.github.io/tools/health-check/</loc>
+    <loc>https://dataverseopentools.github.io/tools/env-timeline/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -271,7 +271,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://dataverseopentools.github.io/tools/solution-xray/</loc>
+    <loc>https://dataverseopentools.github.io/tools/solution-zip-diff/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
