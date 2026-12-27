@@ -587,9 +587,28 @@ function buildToolPage(tool, guide, index, orderedTools, byId) {
   const seoTitle = `${tool.name} - Microsoft Dataverse ${tool.category} Tool & Guide | Dataverse Open Tools`;
   const seoDesc = `${tool.description} Free, zero-trust Microsoft Dataverse & Power Platform browser/Web Resource tool.`;
 
+  const validYtId = /^[A-Za-z0-9_-]{11}$/.test(String(guide.youtubeId || '').trim()) ? String(guide.youtubeId).trim() : '';
+  const videoTitle = String(guide.youtubeTitle || `${tool.name} Walkthrough - Microsoft Dataverse`).trim();
+  const videoLd = validYtId ? [{
+    '@type': 'VideoObject',
+    name: videoTitle,
+    description: stripMd(guide.summary),
+    thumbnailUrl: `https://i.ytimg.com/vi/${validYtId}/hqdefault.jpg`,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${validYtId}`,
+    contentUrl: `https://www.youtube.com/watch?v=${validYtId}`
+  }] : [];
+  const videoSectionHtml = validYtId ? `<section id="video" class="card" style="grid-column: 1 / -1;">
+        <h2>🎬 Video Walkthrough</h2>
+        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;border:1px solid var(--border);background:#000;">
+          <iframe src="https://www.youtube-nocookie.com/embed/${esc(validYtId)}?rel=0" title="${esc(videoTitle)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>
+        </div>
+      </section>
+      ` : '';
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
+      ...videoLd,
       {
         '@type': 'SoftwareApplication',
         name: `${tool.name} - Dataverse Open Tools`,
@@ -682,7 +701,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
     </section>
 
     <div class="jump-bar">
-      <a class="jump-link" href="#prerequisites">Prerequisites</a>
+      ${validYtId ? '<a class="jump-link" href="#video">Video</a>\n      ' : ''}<a class="jump-link" href="#prerequisites">Prerequisites</a>
       <a class="jump-link" href="#steps">Step-by-Step</a>
       <a class="jump-link" href="#features">Key Features</a>
       <a class="jump-link" href="#security">Security &amp; Permissions</a>
@@ -691,7 +710,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
     </div>
 
     <div class="guide-grid">
-      <section id="prerequisites" class="card">
+      ${videoSectionHtml}<section id="prerequisites" class="card">
         <h2>🔑 Prerequisites &amp; Dataverse Privileges</h2>
         <ul class="bullet-list">
           ${guide.prerequisites.map(p => `<li>${renderInline(p)}</li>`).join('\n          ')}
