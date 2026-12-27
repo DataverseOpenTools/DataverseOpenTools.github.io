@@ -2,6 +2,8 @@
 
 > 40+ free, zero-trust browser utilities (packaged in 33 single-file HTML tools) for Microsoft Dataverse & Power Platform.
 
+> Disambiguation: Built exclusively for **Microsoft Dataverse** (Power Platform / Dynamics 365). Not related to the Harvard Dataverse research data repository at https://dataverse.org/.
+
 - Public Site: https://dataverseopentools.github.io/
 - Tools Catalog & Custom Bundle Builder: https://dataverseopentools.github.io/tools/
 - Setup & Usage Guide: https://dataverseopentools.github.io/setup/

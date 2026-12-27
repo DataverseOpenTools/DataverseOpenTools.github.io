@@ -26,25 +26,25 @@ const CATEGORY_INFO = {
   Configuration: {
     slug: 'configuration',
     icon: '⚙️',
-    headline: 'Dataverse Configuration, Apps, Views & Environment Variables Tools',
+    headline: 'Microsoft Dataverse Configuration, Apps, Views & Environment Variables Tools',
     summary: 'Inspect and manage Model-Driven Apps, SiteMaps, Environment Variables, User Settings, and cross-user Personal Views, Charts, and Dashboards in Microsoft Dataverse.'
   },
   Data: {
     slug: 'data',
     icon: '📊',
-    headline: 'Dataverse Data Import, Bulk Operations & Storage Analysis Tools',
+    headline: 'Microsoft Dataverse Data Import, Bulk Operations & Storage Analysis Tools',
     summary: 'Inspect any hidden record fields, count rows across custom and standard tables, detect duplicates, import CSV/JSON records, analyze storage bloat, and execute safe bulk updates.'
   },
   Diagnostics: {
     slug: 'diagnostics',
     icon: '🕵️',
-    headline: 'Dataverse Audit History, Plugin Traces & Automation Diagnostics Tools',
+    headline: 'Microsoft Dataverse Audit History, Plugin Traces & Automation Diagnostics Tools',
     summary: 'Trace multi-hop automation cascades, correlate Audits, Plugin Traces, Flow Runs, and System Jobs on a unified timeline, and map all automation per table.'
   },
   Extensibility: {
     slug: 'extensibility',
     icon: '🧩',
-    headline: 'Dataverse Plugins, Custom APIs, Webhooks & Web Resource Tools',
+    headline: 'Microsoft Dataverse Plugins, Custom APIs, Webhooks & Web Resource Tools',
     summary: 'Manage SDK Message Processing Steps, run Custom APIs and Actions, search or edit Web Resources inline, inspect Command Bar & Ribbon XML, and debug Webhooks.'
   },
   Flow: {
@@ -56,25 +56,25 @@ const CATEGORY_INFO = {
   Metadata: {
     slug: 'metadata',
     icon: '📐',
-    headline: 'Dataverse Schema Browser, ERD Diagram, FormXML & Translation Tools',
+    headline: 'Microsoft Dataverse Schema Browser, ERD Diagram, FormXML & Translation Tools',
     summary: 'Explore EntityDefinitions and Global OptionSets, render pure-SVG ERD diagrams (or copy Mermaid), audit FormXML & ViewXML, and export multi-language labels.'
   },
   Query: {
     slug: 'query',
     icon: '🔍',
-    headline: 'Dataverse FetchXML, SQL Query & OData Web API Tools',
+    headline: 'Microsoft Dataverse FetchXML, SQL Query & OData Web API Tools',
     summary: 'Build FetchXML visually, execute FetchXML with paging-cookie pagination, run read-only T-SQL queries (?sql=), and test CRUD OData Web API requests with snippets.'
   },
   Security: {
     slug: 'security',
     icon: '🛡️',
-    headline: 'Dataverse Security Role Matrix, Access Checker & Column Security Tools',
+    headline: 'Microsoft Dataverse Security Role Matrix, Access Checker & Column Security Tools',
     summary: 'Diagnose effective record permissions via RetrievePrincipalAccess, compare Security Role privilege matrices side-by-side, manage Column Security Profiles, and explore Business Units & Queues.'
   },
   Solutions: {
     slug: 'solutions',
     icon: '📦',
-    headline: 'Dataverse Solution Inspector, Missing Dependencies & Solution Layers Tools',
+    headline: 'Microsoft Dataverse Solution Inspector, Missing Dependencies & Solution Layers Tools',
     summary: 'Inspect Managed vs. Active Unmanaged solution component layers, check delete blockers and missing dependencies, audit Solution History, and export solution ZIPs.'
   }
 };
@@ -584,8 +584,8 @@ function buildToolPage(tool, guide, index, orderedTools, byId) {
   const catSlug = categorySlug(tool.category);
   const canonicalUrl = `${SITE_ORIGIN}/tools/${tool.id}/`;
   const launchRel = `?tool=${encodeURIComponent(tool.id)}`;
-  const seoTitle = `${tool.name} - Free Dataverse ${tool.category} Tool & Guide | Dataverse Open Tools`;
-  const seoDesc = `${tool.description} Free, zero-trust Dataverse browser & Web Resource tool.`;
+  const seoTitle = `${tool.name} - Microsoft Dataverse ${tool.category} Tool & Guide | Dataverse Open Tools`;
+  const seoDesc = `${tool.description} Free, zero-trust Microsoft Dataverse & Power Platform browser/Web Resource tool.`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -596,6 +596,12 @@ function buildToolPage(tool, guide, index, orderedTools, byId) {
         applicationCategory: 'DeveloperApplication',
         applicationSubCategory: `Microsoft Dataverse ${tool.category}`,
         operatingSystem: 'Any (Web Browser)',
+        keywords: `Microsoft Dataverse, Power Platform, Dynamics 365, ${tool.category}, ${tool.name}`,
+        about: {
+          '@type': 'Thing',
+          name: 'Microsoft Dataverse',
+          sameAs: 'https://www.microsoft.com/en-us/power-platform/products/dataverse'
+        },
         softwareVersion: tool.version,
         description: tool.description,
         url: canonicalUrl,
@@ -1752,7 +1758,7 @@ ${renderSeoMeta({ title: seoTitle, description: seoDesc, canonical: canonicalUrl
 
 function buildToolsCatalogPage(orderedTools, categories) {
   const canonicalUrl = `${SITE_ORIGIN}/tools/`;
-  const seoTitle = `All 40+ Dataverse & Power Platform Utilities | Dataverse Open Tools`;
+  const seoTitle = `All 40+ Microsoft Dataverse & Power Platform Utilities | Dataverse Open Tools`;
   const seoDesc = `Search, filter, launch online, or bundle 40+ utilities packaged into ${orderedTools.length} single-file HTML tools for Microsoft Dataverse and Power Platform.`;
   const siteMeta = fs.existsSync(CORE_SITE_META_PATH)
     ? JSON.parse(fs.readFileSync(CORE_SITE_META_PATH, 'utf8'))
@@ -2242,6 +2248,8 @@ function buildLlmsTxt(orderedTools, categories) {
     '# Dataverse Open Tools',
     '',
     `> 40+ free, zero-trust browser utilities (packaged in ${orderedTools.length} single-file HTML tools) for Microsoft Dataverse & Power Platform.`,
+    '',
+    '> Disambiguation: Built exclusively for **Microsoft Dataverse** (Power Platform / Dynamics 365). Not related to the Harvard Dataverse research data repository at https://dataverse.org/.',
     '',
     `- Public Site: ${SITE_ORIGIN}/`,
     `- Tools Catalog & Custom Bundle Builder: ${SITE_ORIGIN}/tools/`,
